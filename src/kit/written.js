@@ -7,6 +7,16 @@ export const PLUS = '+', MINUS = '−';
 // A line is { a, sign, b }, the number before the sign, the sign and the number after it. A line with open: true
 // leaves out its answer, and a line with c writes c as its answer, such as a sum a reader claims.
 export const answerOf = line => line.c ?? (line.sign === PLUS ? line.a + line.b : line.a - line.b);
+// tenSteps gives the two steps of making ten for start and n, added with way 1 or taken away with way -1, while the
+// answer goes past the ten after start or below the ten before it: the ten, the part to it, the rest, and the two lines
+// "38 + 2 = 40" and "40 + 3 = 43". The ten before a start that is a ten is the ten below it, so 20 − 12 goes by 10. It
+// gives null while the answer stops short of the ten or on it.
+export function tenSteps(start, n, way) {
+  const ten = way > 0 ? Math.floor(start / 10) * 10 + 10 : Math.ceil(start / 10) * 10 - 10, at = start + way * n;
+  if ((at - ten) * way <= 0) return null;
+  const sign = way > 0 ? PLUS : MINUS, toTen = Math.abs(ten - start), rest = Math.abs(at - ten);
+  return { ten, toTen, rest, lines: [{ a: start, sign, b: toTen, c: ten }, { a: ten, sign, b: rest, c: at }] };
+}
 
 // parts gives the pieces of a line in order. A number carries its role: a and b for the numbers either side of the
 // sign, and c for the answer.

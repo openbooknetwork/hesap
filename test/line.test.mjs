@@ -43,7 +43,7 @@ const PAGES = {
 const link = (page, s, id) => counts(page, s)[id];
 const presses = (page, s, dir, n) => { for (let i = 0; i < n; i++) s = jump(page, s, dir) ?? s; return s; };
 
-test('line: the family has one scene, named line', () => assert.deepEqual(line.scenes, ['line']));
+test('line: the family has the scenes line and square', () => assert.deepEqual(line.scenes, ['line', 'square']));
 
 test('line: the pages of in-order link what they show as they open', () => {
   assert.deepEqual(start(PAGES[110], ['jumps', 'point', 'second', 'reading']), ['0', '0', null, null]);

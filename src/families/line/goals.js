@@ -162,7 +162,90 @@ export const GOALS = {
       return { key: 'note-jump-many', vars: { done, n: t.n } };
     },
   },
+  // The goal draws a size and its line, from 0 to ten jumps of that size in ones with only the ends labelled, and a
+  // target 2 to 9 jumps from the start but never 5, so no label and no middle gives it away. With back half the draws
+  // start at the right end and count back. The point moves by the jump buttons alone, and the count and the labels
+  // of its landings show once the goal holds.
+  'land-on': {
+    fields: ['size', 'back'],
+    draws: true,
+    // A wrong Check takes the jumps back to the start, so the reader counts them again.
+    restarts: true,
+    problem(c) {
+      if (!Array.isArray(c.size) || !c.size.length || !c.size.every(v => LAND_SIZES.includes(v))) return `size is ${JSON.stringify(c.size ?? null)}, write a list of sizes from ${LAND_SIZES.join(', ')}, such as [2, 10]`;
+      if (c.back !== undefined && typeof c.back !== 'boolean') return `back is ${JSON.stringify(c.back)}, write true or false`;
+      return null;
+    },
+    noLine: () => 'it names no size',
+    lines: c => c.size.map(size => ({ size })),
+    draw(c, spec, dice) {
+      const size = dice.pick(c.size), back = !!c.back && dice.pick([false, true]), to = LAND_JUMPS * size, start = back ? to : 0;
+      const n = dice.pick(LAND_COUNTS);
+      return { size, back, to, start, n, target: back ? to - n * size : n * size };
+    },
+    page: t => ({ from: 0, to: t.to, step: 1, labels: 'ends', start: t.start, sized: true, size: t.size, jump: t.size, count: true, reveal: t.size, way: t.back ? -1 : 1 }),
+    // The point is short of the target while it has not reached it the way the count goes, and past it after.
+    holds(state, spec, c, t) {
+      if (!state.checked) return { done: false };
+      if (state.point === t.target) return { done: true };
+      return { done: false, note: (state.point - t.target) * (t.back ? -1 : 1) < 0 ? 'short' : 'past' };
+    },
+    reach: (spec, c, t) => t.target < 0 || t.target > t.to || (t.target - t.start) % t.size ? `the target ${t.target} is no landing of jumps of ${t.size} from ${t.start}` : null,
+    // The goal line names the count and the target, as a count in twos from 0 or a count back in fives from 50.
+    goal: t => ({ key: `goal-land-on${t.back ? '-back' : ''}-${t.size}`, vars: { start: t.start, target: t.target } }),
+    // The hint gives the first numbers of the count, up to three and never the target itself.
+    hint(t) {
+      const dir = t.back ? -1 : 1, first = Array.from({ length: Math.min(3, t.n - 1) }, (_, i) => t.start + dir * t.size * (i + 1));
+      // Two jumps say one number before the target, which a hint of its own words.
+      if (t.n === 2) return { key: `hint-land-on${t.back ? '-back' : ''}-${t.size}-two`, vars: { start: t.start, first: first[0], target: t.target } };
+      return { key: `hint-land-on${t.back ? '-back' : ''}-${t.size}`, vars: { first, target: t.target } };
+    },
+    note: (t, note) => ({ key: `note-land-on-${note}`, vars: { target: t.target } }),
+  },
+  // The goal draws a start under 100 and a target with the same last digit a hundreds and b tens away, a and b each 1
+  // or more and a + b at most most, so every draw takes jumps of both sizes. With back half the draws swap the two.
+  // The line runs from the start's last digit in steps of 10, labelled at its ends and every hundredth number from
+  // its left end. The size is a segment of 10 and 100 with mixed, the jump button of the count's way rests at most
+  // jumps, and the count shows once the goal holds.
+  'few-jumps': {
+    fields: ['start', 'most', 'back'],
+    draws: true,
+    restarts: true,
+    problem(c) {
+      if (!range(c.start) || c.start[0] < 1 || c.start[1] > 99) return `start is ${JSON.stringify(c.start ?? null)}, write the range of the start as [low, high] from 1 to 99, such as [11, 99]`;
+      if (!Number.isInteger(c.most) || c.most < 2) return `most is ${JSON.stringify(c.most ?? null)}, write the most jumps a count may take, 2 or more, such as 9`;
+      if (c.back !== undefined && typeof c.back !== 'boolean') return `back is ${JSON.stringify(c.back)}, write true or false`;
+      return null;
+    },
+    noLine: () => 'it draws no start',
+    lines: c => span(c.start[0], c.start[1]).map(start => ({ start })),
+    // pairs gives every hundreds a and tens b the count may take from a start below 100 to a target under 1000.
+    pairs: (c, start) => span(1, c.most - 1).flatMap(a => span(1, c.most - a).map(b => ({ a, b }))).filter(({ a, b }) => start + 100 * a + 10 * b < 1000),
+    draw(c, spec, dice) {
+      const low = dice.pick(span(c.start[0], c.start[1])), { a, b } = dice.pick(GOALS['few-jumps'].pairs(c, low)), high = low + 100 * a + 10 * b;
+      const back = !!c.back && dice.pick([false, true]), from = low % 10, to = from + 10 * Math.floor((1000 - from) / 10);
+      return { from, to, start: back ? high : low, target: back ? low : high, back, a, b, most: c.most };
+    },
+    page: t => ({ from: t.from, to: t.to, step: 10, labels: [...new Set([...span(0, Math.floor((t.to - t.from) / 100)).map(k => t.from + 100 * k), t.to])], start: t.start, sized: true, size: 10,
+      sizeCtl: { kind: 'segment', items: [10, 100] }, jump: { segment: [10, 100], start: 10 }, mixed: true, count: true, most: t.most, way: t.back ? -1 : 1 }),
+    holds(state, spec, c, t) {
+      if (!state.checked) return { done: false };
+      if (state.point === t.target) return { done: true };
+      const short = (state.point - t.target) * (t.back ? -1 : 1) < 0;
+      return { done: false, note: short && state.jumps >= t.most ? 'most' : short ? 'short' : 'past' };
+    },
+    reach: (spec, c, t) => t.target < t.from || t.target > t.to || (t.target - t.from) % 10 || t.a + t.b > t.most ? `the target ${t.target} is not reached from ${t.start} in ${t.most} jumps of 10 and 100` : null,
+    goal: t => ({ key: 'goal-few-jumps', vars: { start: t.start, target: t.target, most: t.most } }),
+    // The hint names the hundreds of the count from the start, then the jumps of 10 to the target.
+    hint(t) {
+      const dir = t.back ? -1 : 1, hundreds = span(1, t.a).map(i => t.start + dir * 100 * i);
+      return { key: `hint-few-jumps${t.back ? '-back' : ''}`, vars: { start: t.start, target: t.target, hundreds } };
+    },
+    note: (t, note) => note === 'most' ? { key: 'note-few-jumps-most', vars: { most: t.most, target: t.target } } : { key: `note-land-on-${note}`, vars: { target: t.target } },
+  },
 };
+// land-on draws a line of ten jumps of a size, and a target this many jumps from the start.
+export const LAND_SIZES = [2, 5, 10], LAND_JUMPS = 10, LAND_COUNTS = [2, 3, 4, 6, 7, 8, 9];
 
 // The reader's state as a challenge opens: the point on its start and nothing checked.
 export const challengeStart = (spec, t) => ({ checked: false, point: t?.start ?? spec.point ?? spec.from });

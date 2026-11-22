@@ -42,6 +42,7 @@ export default function order({ host, stage, panel, T, lang, moving, motion: fx 
     fig = isCards(spec) ? cardsFig() : spec.show === 'count' ? countFig() : blocksFig();
     const scale = Math.min(fig.max, (area.w - 2 * PAD) / fig.w, (area.h - 2 * PAD) / fig.h);
     svg.setAttribute('viewBox', `${fig.w / 2 - area.w / 2 / scale} ${fig.h / 2 - area.h / 2 / scale} ${area.w / scale} ${area.h / scale}`);
+    svg.style.setProperty('--counters-k', scale); // The pixels of a unit, which keep a label 14px on a figure drawn small.
     svg.replaceChildren(...fig.nodes);
     fig.paint(false); refresh();
   }

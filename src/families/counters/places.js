@@ -23,6 +23,10 @@ export function heap(i, gap) {
   return { x: (left - (n - 1) / 2 + shift) * gap * 0.86, y: -row * gap * 0.64 };
 }
 
+// nearest gives the one of ids whose counter stands nearest the point q, or null when ids is empty. at gives the
+// place of an id's counter.
+export const nearest = (ids, at, q) => ids.reduce((best, id) => best === null || Math.hypot(at(id).x - q.x, at(id).y - q.y) < Math.hypot(at(best).x - q.x, at(best).y - q.y) ? id : best, null);
+
 // The gap between two blocks of a figure.
 const SPACE = 28;
 // arrange tries each way to set out the blocks, one under another, side by side, or the last block beside the

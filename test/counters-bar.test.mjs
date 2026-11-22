@@ -152,6 +152,7 @@ test('bar-for-two: it draws two different numbers, opens unsolved at 0, and both
     const t = g.draw(c, page, dice(seed));
     seen.add(`${t.greater}:${t.less}`);
     assert.ok(t.less >= 2 && t.greater <= 12 && t.less < t.greater && t.greater + t.less <= 20);
+    assert.notEqual(t.greater, 2 * t.less, 'a missing part equal to the known part is not drawn');
     for (const use of USES) assert.equal(g.holds({ ...barStart(t), use, checked: true }, page, c, t).done, false, 'the page opens unsolved in either use');
     assert.equal(g.reach(page, c, t), null);
     // Every setting of the segment and the stepper: the sum and the difference each solve the goal whatever the
@@ -162,7 +163,7 @@ test('bar-for-two: it draws two different numbers, opens unsolved at 0, and both
     assert.deepEqual(ways, [`parts:${diff}:whole`, `parts:${sum}:parts`, `whole:${diff}:whole`, `whole:${sum}:parts`]);
   }
   let pairs = 0;
-  for (let a = 2; a <= 12; a++) for (let b = a + 1; b <= 12; b++) if (a + b <= 20) pairs++;
+  for (let a = 2; a <= 12; a++) for (let b = a + 1; b <= 12; b++) if (a + b <= 20 && b !== 2 * a) pairs++;
   assert.equal(seen.size, pairs, 'every pair of the range is drawn');
   const t = { greater: 7, less: 4 }, int = String;
   const at = (use, third) => g.holds({ use, third, checked: true }, page, c, t);
@@ -217,6 +218,7 @@ test('bar: a page with a field out of place is told what to write', () => {
   fails({ challenge: { goal: 'bar-for-two', numbers: [0, 12] } }, /from 1 to 19/);
   fails({ challenge: { goal: 'bar-for-two', numbers: [12, 12] } }, /leave no two different numbers/);
   fails({ challenge: { goal: 'bar-for-two', numbers: [11, 19] } }, /whose sum is 20 at most/);
+  fails({ challenge: { goal: 'bar-for-two', numbers: [1, 2] } }, /greater is not twice the less/);
   fails({ written: 'family', end: [6, 12], challenge: PAGES[730].challenge }, /end is set by challenge.goal/);
   fails({ challenge: { goal: 'find-sum', whole: [6, 18] } }, /the goals are bar-for-fact, bar-for-two/);
   assert.deepEqual(OPEN, { whole: 10, first: 5 });

@@ -1,7 +1,7 @@
 // Checks the kit's written line: its words, its reading aloud in both languages and the pieces a figure draws.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PLUS, MINUS, answerOf, parts, words, reading, readingKey, FACTS, FACT_IDS, readingOf, factsOf, factLine, sameFact, shownFacts, takenBy, finding } from '../src/kit/written.js';
+import { PLUS, MINUS, answerOf, parts, words, reading, readingKey, FACTS, FACT_IDS, readingOf, factsOf, factLine, sameFact, shownFacts, takenBy, finding, tenSteps } from '../src/kit/written.js';
 import { numbers } from '../src/kit/format.js';
 import { string } from '../src/node.mjs';
 
@@ -59,4 +59,24 @@ test('facts: the calculation that finds a covered number, open while it is cover
   assert.deepEqual([words(finding(4, 3, 'first', true), int), words(finding(4, 3, 'first', false), int)], ['7 − 3', '7 − 3 = 4']);
   assert.equal(words(finding(4, 3, 'whole', false), int), '4 + 3 = 7');
   assert.equal(say(finding(4, 3, 'second', true), 'tr'), '7 eksi 4');
+});
+
+test('written: tenSteps splits an addition or a take away at the ten it crosses, and gives null short of it or on it', () => {
+  const said = st => st && st.lines.map(l => words(l, String));
+  assert.deepEqual(said(tenSteps(38, 5, 1)), ['38 + 2 = 40', '40 + 3 = 43']);
+  assert.deepEqual(said(tenSteps(43, 5, -1)), ['43 − 3 = 40', '40 − 2 = 38']);
+  assert.deepEqual(said(tenSteps(8, 5, 1)), ['8 + 2 = 10', '10 + 3 = 13']);
+  assert.deepEqual(said(tenSteps(20, 12, -1)), ['20 − 10 = 10', '10 − 2 = 8'], 'the ten before a ten is the ten below it');
+  assert.deepEqual([tenSteps(38, 2, 1), tenSteps(38, 1, 1), tenSteps(43, 3, -1)], [null, null, null]);
+  const st = tenSteps(36, 37, 1);
+  assert.deepEqual([st.ten, st.toTen, st.rest], [40, 4, 33]);
+  // Every addition and take away of the counters from 0 to 20 keeps the steps it had before the kit took them over.
+  for (let a = 0; a <= 20; a++) for (let b = 0; a + b <= 20; b++) {
+    const add = tenSteps(a, b, 1), was = a < 10 && a + b > 10 ? [`${a} + ${10 - a} = 10`, `10 + ${a + b - 10} = ${a + b}`] : null;
+    assert.deepEqual(add?.ten === 10 ? said(add) : null, was, `${a} + ${b}`);
+  }
+  for (let a = 0; a <= 20; a++) for (let b = 0; b <= a; b++) {
+    const take = tenSteps(a, b, -1), was = a > 10 && a - b < 10 ? [`${a} − ${a - 10} = 10`, `10 − ${10 - (a - b)} = ${a - b}`] : null;
+    assert.deepEqual(take?.ten === 10 ? said(take) : null, was, `${a} − ${b}`);
+  }
 });

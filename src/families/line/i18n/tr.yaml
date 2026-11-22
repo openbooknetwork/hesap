@@ -62,3 +62,58 @@ line_note-jump-few-none: Zıplamalar az.
 # The Turkish words wait for the term "jump (number line)", which the book's i18n/terms/tr.yaml has not sourced yet.
 line_size: Size of a jump
 line_size-short: Size
+line_group-counters-1: Bir sayaç
+line_group-socks-1: Bir çorap
+line_group-bikes-2: Bir bisiklet
+line_group-gone: "{x}, ayrıldı"
+# waits: line_groups, for "group of 2, 5, 10, 100 (objects)" in the book's i18n/terms/tr.yaml
+# waits: line_left-over, for "even, odd (numbers)"
+# waits: line_group-counters-2, for "group of 2, 5, 10, 100 (objects)"
+# waits: line_group-counters-5, for "group of 2, 5, 10, 100 (objects)"
+# waits: line_group-counters-10, for "group of 2, 5, 10, 100 (objects)"
+# waits: line_group-counters-100, for "group of 2, 5, 10, 100 (objects)"
+# waits: line_group-socks-2, for "pair (things that come in twos)"
+line_group-pencils-1: Bir kalem
+line_group-pencils-10: 10 kalemlik bir kutu
+# waits: line_goal-land-on-2, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_goal-land-on-back-2, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-2, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-back-2, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_goal-land-on-5, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_goal-land-on-back-5, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-5, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-back-5, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_goal-land-on-10, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_goal-land-on-back-10, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-10, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-back-10, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_note-land-on-short, for "jump (number line)"
+# waits: line_note-land-on-past, for "jump (number line)"
+# waits: line_square, for "hundred square (figure)"
+# waits: line_square-jump, for "jump (number line)"
+# waits: line_square-jump-back, for "jump (number line)"
+# waits: line_fill-2, for "count in tens, fives, twos (number line)"
+# waits: line_fill-5, for "count in tens, fives, twos (number line)"
+# waits: line_fill-10, for "count in tens, fives, twos (number line)"
+# waits: line_shared, for "count in tens, fives, twos (number line)"
+# waits: line_shared-all, for "count in tens, fives, twos (number line)"
+line_group-hands-5: 5 parmaklı bir el
+# waits: line_goal-few-jumps, for "jump (number line)"
+# waits: line_hint-few-jumps, for "jump (number line)"
+# waits: line_hint-few-jumps-back, for "jump (number line)"
+# waits: line_note-few-jumps-most, for "jump (number line)"
+line_group-paper-100: 100 yapraklık bir paket kâğıt
+# waits: line_tag-plus, for "jump (number line)"
+# waits: line_tag-minus, for "jump (number line)"
+line_lead-challenge: "Noktayı istenen sayının üzerine getirin, sonra Kontrol et düğmesine basın."
+# waits: line_lead-count, for "jump (number line)"
+# waits: line_lead-square, for "jump (number line)" and "cell (hundred square)"
+# waits: line_lead-fill, for "count in tens, fives, twos (number line)"
+# waits: line_lead-cells, for "hundred square (figure)" and its rows and columns
+# waits: line_lead-square-fixed, for "jump (number line)"
+# waits: line_hint-land-on-2-two, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-back-2-two, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-5-two, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-back-5-two, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-10-two, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-back-10-two, for "jump (number line)" and "count in tens, fives, twos (number line)"

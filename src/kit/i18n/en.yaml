@@ -21,3 +21,8 @@ hesap_written-minus: "{a} minus {b} is equal to {c}"
 hesap_written-plus-open: "{a} plus {b}"
 hesap_written-minus-open: "{a} minus {b}"
 hesap_facts: Facts of the family
+hesap_to-ten: Makes ten
+hesap_take-to-ten: Down to ten
+hesap_rest: The rest
+hesap_ten-more: Ten more
+hesap_ten-less: Ten less

@@ -70,9 +70,10 @@ function glyph(kind, r) {
 const PAINTS = 6;
 
 // counter makes the elements of one counter. g takes the place in the figure, and pop takes the motion, because a
-// CSS transform on an element would override its transform attribute. n is the counter's number among its kind.
-export function counter(kind, colour, r = R, n = 0) {
-  const pop = el('g', { class: 'counters-pop a' }, [el('circle', { class: 'counters-hit', r: Math.max(r, HIT) }), ...glyph(kind, r)]);
+// CSS transform on an element would override its transform attribute. n is the counter's number among its kind, and
+// hit the reach of its touch target.
+export function counter(kind, colour, r = R, n = 0, hit = HIT) {
+  const pop = el('g', { class: 'counters-pop a' }, [el('circle', { class: 'counters-hit', r: Math.max(r, hit) }), ...glyph(kind, r)]);
   const paint = kind === 'car' || kind === 'person' ? ` counters-paint-${n % PAINTS}` : '';
   const g = el('g', { class: `counters-counter counters-${colour} counters-${kind}${paint}` }, [pop]);
   return { g, pop, at: { x: 0, y: 0 }, colour };

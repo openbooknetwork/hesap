@@ -12,6 +12,8 @@ const CELL = 60; // A loose object has a cell this wide of its own, and lies som
 export const ROW = 36; // Counters in rows of ten stand this far apart.
 const FIVE = 8; // The extra gap after the fifth counter of a row.
 const PAD = 18; // The edge of a tray or a table round its objects.
+const LABEL = 26; // The room over a pile or a basket for its name, which grows to 14px on a figure drawn small.
+const HX = 28, HY = 23; // Objects in a heap stand this far apart across and up, overlapping a little.
 const near = (b, m = 20) => q => q.x > b.x - m && q.x < b.x + b.w + m && q.y > b.y - m && q.y < b.y + b.h + m;
 
 // scatter lays n objects loose. Each takes a cell of a grid with cells to spare and lies off the cell's middle, and
@@ -46,17 +48,23 @@ function awning(x, y, w, h) {
   return out;
 }
 
-// line is a wire between two poles with birds on it.
+// line is a wire between two poles with birds on it, or two or three wires one above the other, whichever draws the
+// birds largest, so on a phone each bird keeps a touch target a finger wide. The birds sit on the top wire first.
 function line(look, n) {
-  const gap = 54, w = n * gap + 2 * PAD + 24, h = 120;
-  return [{ w, h, draw(x, y) {
-    const l = x + 12, r = x + w - 12, spots = [];
-    const nodes = [];
-    nodes.push(el('line', { class: 'counters-pole', x1: l, y1: y + 30, x2: l, y2: y + h }), el('line', { class: 'counters-pole', x1: r, y1: y + 30, x2: r, y2: y + h }),
-        el('path', { class: 'counters-wire', d: `M ${l} ${y + 48} Q ${(l + r) / 2} ${y + 76} ${r} ${y + 48}` }));
-    for (let i = 0; i < n; i++) { const bx = l + PAD + (i + 0.5) * gap, t = (bx - l) / (r - l); spots.push({ x: bx, y: y + 48 + 28 * t * (1 - t) - R * 0.85 }); }
-    return { nodes, places: { slots: { pos: i => spots[i], all: spots } } };
-  } }];
+  const gap = 54, h = 104, space = 16, edge = 8;
+  return [1, 2, 3].filter(k => k === 1 || Math.ceil(n / (k - 1)) > 2).map(k => {
+    const per = Math.ceil(n / k), w = per * gap + 2 * edge + 24;
+    return { w, h: k * h + (k - 1) * space, draw(x, y) {
+      const l = x + 12, r = x + w - 12, spots = [], nodes = [];
+      for (let j = 0; j < k; j++) {
+        const top = y + j * (h + space), on = Math.min(per, n - j * per);
+        nodes.push(el('line', { class: 'counters-pole', x1: l, y1: top + 30, x2: l, y2: top + h }), el('line', { class: 'counters-pole', x1: r, y1: top + 30, x2: r, y2: top + h }),
+          el('path', { class: 'counters-wire', d: `M ${l} ${top + 48} Q ${(l + r) / 2} ${top + 76} ${r} ${top + 48}` }));
+        for (let i = 0; i < on; i++) { const bx = l + edge + (i + 0.5) * gap, t = (bx - l) / (r - l); spots.push({ x: bx, y: top + 48 + 28 * t * (1 - t) - R * 0.85 }); }
+      }
+      return { nodes, places: { slots: { pos: i => spots[i], all: spots } } };
+    } };
+  });
 }
 
 // tenPlace gives the place of counter i in rows of ten, with a gap after the fifth of each row. Every scene that
@@ -92,8 +100,9 @@ export function sides(less, more) {
   } }];
 }
 
-// boxRow is a closed box with its number on the front, and room beside it for cap counters in rows of six.
-export function boxRow(cap) {
+// boxRow is a closed box with its number on the front, and room beside it for cap counters in rows of six. Where the
+// counters come and go, open makes that room take a press anywhere on it.
+export function boxRow(cap, open = false) {
   const bw = 96, bh = 84, cols = Math.min(6, cap), lines = Math.ceil(cap / 6), g = 42, sw = cols * g, sh = lines * g;
   const ways = [{ w: bw + 28 + sw + 12, h: Math.max(bh + 18, sh + 12), side: true }, { w: Math.max(bw, sw + 12), h: bh + 18 + 28 + sh + 12, side: false }];
   return ways.map(way => ({ w: way.w, h: way.h, draw(x, y) {
@@ -107,38 +116,57 @@ export function boxRow(cap) {
       el('rect', { class: 'counters-beside', x: strip.x, y: strip.y, width: strip.w, height: strip.h, rx: 10 })];
     const spots = Array.from({ length: cap }, (_, i) => ({ x: sx + (i % cols + 0.5) * g, y: sy + (Math.floor(i / cols) + 0.5) * g }));
     const beside = { pos: i => spots[i], all: spots, hit: near(strip) };
-    return { nodes, places: { beside, slots: beside }, refs: { num } };
+    const press = open ? [el('rect', { class: 'counters-press', x: strip.x, y: strip.y, width: strip.w, height: strip.h, 'data-place': 'beside' })] : [];
+    return { nodes: [...nodes, ...press], places: { beside, slots: beside }, refs: { num, press } };
   } }));
 }
 
-// pile heaps up n objects, widest at the bottom. A tap anywhere on it takes the top one.
-export function pile(n, label) {
-  let wide = 1;
-  while (wide * (wide + 1) / 2 < n) wide++;
+// heapRows gives the objects in each row of a heap of n, from the bottom. The rows narrow by one every row, or every
+// second row for a taller and narrower heap.
+export function heapRows(n, every) {
+  let base = 1;
+  while (every * base * (base + 1) / 2 < n) base++;
   const counts = [];
-  for (let k = wide, left = n; left > 0; k--) { counts.push(Math.min(k, left)); left -= k; }
-  const gx = ROW * 0.92, gy = ROW * 0.72, w = wide * gx + 2 * R + 8, h = 24 + (counts.length - 1) * gy + 2 * R + 14;
-  return [{ w, h, draw(x, y) {
-    const base = { x: x + w / 2, y: y + h - R - 8 }, spots = [];
-    counts.forEach((c, row) => { for (let j = 0; j < c; j++) spots.push({ x: base.x + (j - (c - 1) / 2) * gx, y: base.y - row * gy }); });
-    const area = { x, y: y + 24, w, h: h - 24 };
-    const press = el('rect', { class: 'counters-press', x: area.x, y: area.y, width: area.w, height: area.h, tabindex: 0, role: 'button', 'data-place': 'pile', 'aria-label': label });
-    const nodes = [txt('counters-tray-label', x + w / 2, y + 8, label), el('ellipse', { class: 'counters-heap-floor', cx: base.x, cy: base.y + R + 2, rx: w / 2, ry: 7 }), press];
-    return { nodes, places: { pile: { pos: i => spots[i], hit: near(area) } }, refs: { press: [press] } };
-  } }];
+  for (let r = 0, left = n; left > 0; r++) { const k = base - Math.floor(r / every); counts.push(Math.min(k, left)); left -= k; }
+  return counts;
 }
 
-// basket holds up to cap apples in rows of six.
+// heapShifts gives how far each row of a heap stands off the middle, in steps, so that each object lies over a gap of
+// the row below. A row one shorter than the row below lies on its gaps as it is, and any other row moves half a step.
+export function heapShifts(counts) {
+  const out = [counts[1] === counts[0] ? -0.25 : 0];
+  for (let r = 1; r < counts.length; r++) out.push((counts[r - 1] - counts[r]) % 2 ? out[r - 1] : out[r - 1] + (out[r - 1] > 0 ? -0.5 : 0.5));
+  return out;
+}
+
+// pile heaps up n objects, widest at the bottom, as a wide heap or a tall one, and the figure keeps the one that draws
+// it larger. A press anywhere on it takes one of its objects.
+export function pile(n, label) {
+  return [1, 2].map(every => {
+    const counts = heapRows(n, every), shifts = heapShifts(counts), half = Math.max(...counts.map((c, r) => (c - 1) / 2 + Math.abs(shifts[r])));
+    const w = 2 * half * HX + 2 * R + 8, h = LABEL + (counts.length - 1) * HY + 2 * R + 14;
+    return { w, h, draw(x, y) {
+      const base = { x: x + w / 2, y: y + h - R - 8 }, spots = [];
+      counts.forEach((c, row) => { for (let j = 0; j < c; j++) spots.push({ x: base.x + (j - (c - 1) / 2 + shifts[row]) * HX, y: base.y - row * HY }); });
+      const area = { x, y: y + LABEL, w, h: h - LABEL };
+      const press = el('rect', { class: 'counters-press', x: area.x, y: area.y, width: area.w, height: area.h, tabindex: 0, role: 'button', 'data-place': 'pile', 'aria-label': label });
+      const nodes = [txt('counters-tray-label', x + w / 2, y + 11, label), el('ellipse', { class: 'counters-heap-floor', cx: base.x, cy: base.y + R + 2, rx: w / 2, ry: 7 }), press];
+      return { nodes, places: { pile: { pos: i => spots[i], hit: near(area) } }, refs: { press: [press] } };
+    } };
+  });
+}
+
+// basket holds up to cap apples in rows of five.
 export function basket(cap, label) {
-  const cols = 6, g = 36, lines = Math.ceil(cap / cols), w = cols * g + 32, h = 24 + lines * g + 30;
+  const cols = 5, g = 36, lines = Math.ceil(cap / cols), w = cols * g + 32, h = LABEL + lines * g + 30;
   return [{ w, h, draw(x, y) {
-    const top = y + 24, area = { x, y: top, w, h: h - 24 };
+    const top = y + LABEL, area = { x, y: top, w, h: h - LABEL }, band = (h - LABEL - 10) / 4;
     const body = el('path', { class: 'counters-basket', d: `M ${x} ${top + 10} H ${x + w} L ${x + w - 12} ${y + h} H ${x + 12} Z` });
     const weave = [];
-    for (let k = 1; k < 4; k++) weave.push(el('line', { class: 'counters-weave', x1: x + 3 * k, y1: top + 10 + k * (h - 34) / 4, x2: x + w - 3 * k, y2: top + 10 + k * (h - 34) / 4 }));
+    for (let k = 1; k < 4; k++) weave.push(el('line', { class: 'counters-weave', x1: x + 3 * k, y1: top + 10 + k * band, x2: x + w - 3 * k, y2: top + 10 + k * band }));
     const press = el('rect', { class: 'counters-press', x: area.x, y: area.y, width: area.w, height: area.h, tabindex: 0, role: 'button', 'data-place': 'basket', 'aria-label': label });
     const spots = Array.from({ length: cap }, (_, i) => ({ x: x + 16 + (i % cols + 0.5) * g, y: top + 18 + (Math.floor(i / cols) + 0.5) * g }));
-    const nodes = [txt('counters-tray-label', x + w / 2, y + 8, label), body, ...weave, el('rect', { class: 'counters-rim', x: x - 4, y: top + 4, width: w + 8, height: 12, rx: 6 }), press];
+    const nodes = [txt('counters-tray-label', x + w / 2, y + 11, label), body, ...weave, el('rect', { class: 'counters-rim', x: x - 4, y: top + 4, width: w + 8, height: 12, rx: 6 }), press];
     return { nodes, places: { basket: { pos: i => spots[i], hit: near(area) } }, refs: { press: [press] } };
   } }];
 }
@@ -168,7 +196,8 @@ export function bus(sign) {
 }
 
 // stairs is a staircase of STEPS steps that climbs to the right, with each step's number on its front. A narrow
-// stage takes the steep way, so a phone shows the numbers large enough to read.
+// stage takes the steep way, so a phone shows the numbers large enough to read. A number starts at its step's riser
+// and runs to the right under the tread, where a two digit number is wider than the step and crosses no line.
 export function stairs() {
   return [[21, 15], [15, 19]].map(([tread, rise]) => ({ w: (STEPS + 2) * tread, h: STEPS * rise + 72, draw(x, y) {
     const w = (STEPS + 2) * tread, h = STEPS * rise + 72;
@@ -176,7 +205,7 @@ export function stairs() {
     for (let k = 1; k <= STEPS; k++) pts.push(`${x0 + k * tread},${y0 - (k - 1) * rise}`, `${x0 + k * tread},${y0 - k * rise}`);
     pts.push(`${x0 + (STEPS + 2) * tread},${y0 - STEPS * rise}`, `${x0 + (STEPS + 2) * tread},${y0}`);
     const labels = [];
-    for (let k = 1; k <= STEPS; k++) labels.push({ t: txt('counters-step-num', x0 + (k + 0.5) * tread, y0 - k * rise + 8), n: k });
+    for (let k = 1; k <= STEPS; k++) labels.push({ t: txt('counters-step-num', x0 + k * tread + 3, y0 - k * rise + 10), n: k });
     const nodes = [el('polygon', { class: 'counters-stairs', points: pts.join(' ') }), el('line', { class: 'counters-kerb', x1: x0, y1: y0, x2: x0 + w, y2: y0 }), ...labels.map(l => l.t)];
     const spot = k => ({ x: x0 + (k + 0.5) * tread, y: y0 - k * rise });
     // at gives the step under a point, so the walker follows a drag one step at a time.

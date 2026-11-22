@@ -2,8 +2,8 @@
 // a closed box, takes counters out of a tray, steps a marker through rows of ten, fills a bus and climbs a staircase.
 import { modeOf, sizeOf, counts, contextOf, measuresOf, SEATS, STEPS, SIDES } from './count-model.js';
 import { COUNT_GOALS, APPLES, LOOSE, countStart } from './count-goals.js';
-import { counter, show, put, R } from './counter.js';
-import { arrange } from './places.js';
+import { counter, show, put, R, HIT } from './counter.js';
+import { arrange, nearest } from './places.js';
 import { place, rows, boxRow, pile, basket, bus, stairs, sides } from './count-figures.js';
 import { carry, press } from './move.js';
 import { driver } from './driver.js';
@@ -17,6 +17,8 @@ import { dice, fresh, another } from '../../kit/random.js';
 
 const MAX = 1.7; // A figure grows to at most this scale on a wide stage.
 const PAD = 14; // The figure keeps this far from the stage's edges, in pixels.
+const FINGER = 44; // A touch target a finger wide is this wide on the screen, in pixels.
+const TAG = 14 / 12; // A number on an object is 12 units, as client.css sets it, and at least 14px on the screen.
 // The object each look counts, and the colour it takes.
 const KIND = { tray: 'disc', stall: 'apple', wire: 'bird', sand: 'shell', bus: 'person', stairs: 'walker' };
 const COLOUR = { apple: 'a' };
@@ -29,8 +31,8 @@ export default function count({ host, stage, panel, T, lang, moving, motion: fx 
   stage.appendChild(svg);
   // spec is the page. s holds its objects: the ids of the fixed places and whether each object is there, the ids of
   // each list, the seats of the bus, the numbers on each object and where the reader dragged one. geo holds the places
-  // of the figure as drawn, nodes the drawn object of each id and gaps the empty place of each fixed place. target
-  // is a challenge's draw, and cs the reader's answer to it.
+  // of the figure as drawn and k, its pixels on the screen per unit. nodes holds the drawn object of each id and gaps
+  // the empty place of each fixed place. target is a challenge's draw, and cs the reader's answer to it.
   let spec = null, s = null, geo = null, area = { w: 0, h: 0 }, nodes = new Map(), gaps = [], seq = 0, hold = null;
   let goal = null, chips = [], target = null, cs = null;
 
@@ -79,11 +81,11 @@ export default function count({ host, stage, panel, T, lang, moving, motion: fx 
   function blocksOf() {
     const mode = modeNow();
     if (mode === 'fill-basket') return [basket(APPLES, T('basket')), pile(APPLES, T('pile'))];
-    if (mode === 'count-on') return [boxRow(LOOSE), pile(LOOSE, T('pile'))];
+    if (mode === 'count-on') return [boxRow(LOOSE, true), pile(LOOSE, T('pile'))];
     if (mode === 'count-back') return [rows(target.start)];
     if (mode === 'bus') return [bus(T('stop-sign'))];
     if (mode === 'stairs') return [stairs()];
-    if (mode === 'pile') return [boxRow(spec.pile), pile(spec.pile, T('pile'))];
+    if (mode === 'pile') return [boxRow(spec.pile, true), pile(spec.pile, T('pile'))];
     if (mode === 'sides') return [rows(100), sides(T('one-less'), T('one-more'))];
     if (spec.box != null) return [boxRow(sizeOf(spec))];
     return [spec.rows ? rows(sizeOf(spec)) : place(spec.look, sizeOf(spec))];
@@ -96,7 +98,8 @@ export default function count({ host, stage, panel, T, lang, moving, motion: fx 
     const best = arrange(blocksOf(), Math.max(1, area.w - 2 * PAD), Math.max(1, area.h - 2 * PAD)), scale = Math.min(MAX, best.scale);
     const cx = best.w / 2, cy = best.h / 2;
     svg.setAttribute('viewBox', `${cx - area.w / 2 / scale} ${cy - area.h / 2 / scale} ${area.w / scale} ${area.h / scale}`);
-    geo = { places: {}, refs: { press: [] } };
+    svg.style.setProperty('--counters-k', scale); // The pixels of a unit, which keep a label 14px on a figure drawn small.
+    geo = { places: {}, refs: { press: [] }, k: scale };
     const drawn = [];
     for (const it of best.items) {
       const d = it.v.draw(it.x, it.y), { press: presses = [], ...refs } = d.refs ?? {};
@@ -109,8 +112,26 @@ export default function count({ host, stage, panel, T, lang, moving, motion: fx 
     back.replaceChildren(...drawn, ...gaps, ...(geo.next ? [geo.next] : []));
     for (const n of nodes.values()) n.tween?.pause();
     layer.replaceChildren(); nodes = new Map();
-    for (const p of geo.refs.press) press(p, () => { const from = p.dataset.place, id = s.lists[from].at(-1); if (id) moveTo(id, otherOf(from)); });
+    for (const p of geo.refs.press) takeFrom(p);
     render('jump');
+  }
+
+  // A place takes a press anywhere on it, so a finger needs no aim at a single object. A tap moves its last object to
+  // the other place, and a drag carries the object nearest the finger.
+  function takeFrom(p) {
+    const from = p.dataset.place;
+    let id = null;
+    carry(p, {
+      point: e => svgPoint(svg, e),
+      start(q) {
+        id = nearest(s.lists[from], k => nodes.get(k).at, q);
+        if (!id) return false;
+        hold = nodes.get(id); hold.tween?.pause(); layer.append(hold.g);
+      },
+      move(q) { put(hold, q); },
+      drop(q) { hold = null; const to = otherOf(from); if (q && geo.places[to]?.hit?.(q)) moveTo(id, to); else render('move'); },
+      tap() { hold = null; const last = s.lists[from].at(-1); if (last) moveTo(last, otherOf(from)); },
+    });
   }
 
   // gapsOf gives an empty place for each fixed place on a page where counters leave the tray. A tap on an empty
@@ -118,7 +139,9 @@ export default function count({ host, stage, panel, T, lang, moving, motion: fx 
   function gapsOf() {
     if (!['take', 'count-back'].includes(modeNow())) return [];
     return s.ids.map((id, i) => {
-      const p = geo.places.slots.pos(i), g = el('circle', { class: 'counters-gap', cx: p.x, cy: p.y, r: R - 2, tabindex: 0, role: 'button', 'aria-label': T('gap') });
+      // The dashed ring shows the empty place, and a touch area as wide as a counter's takes the tap.
+      const p = geo.places.slots.pos(i), g = el('g', { class: 'counters-gap', tabindex: 0, role: 'button', 'aria-label': T('gap') },
+        [el('circle', { class: 'counters-gap-hit', cx: p.x, cy: p.y, r: HIT }), el('circle', { class: 'counters-gap-ring', cx: p.x, cy: p.y, r: R - 2 })]);
       press(g, () => { if (!s.here[i]) { s.here[i] = true; changed(); } });
       return g;
     });
@@ -163,13 +186,16 @@ export default function count({ host, stage, panel, T, lang, moving, motion: fx 
     paint(anim); refresh();
   }
 
-  // make draws an object with room for its numbers, and lets the reader tap it or carry it where the page allows.
+  // make draws an object with room for its numbers, and lets the reader tap it or carry it where the page allows. An
+  // object in a pile, a basket or the room beside a box is as good as any other there, so its touch area is a finger
+  // wide on the screen, even where it reaches over its neighbours'.
   function make(id) {
-    const kind = kindOf(id), n = counter(kind, COLOUR[kind] ?? 'b', kind === 'walker' ? 22 : R, Number(id.slice(1)) || 0);
+    const kind = kindOf(id), loose = ['pile', 'basket', 'beside'].includes(homeOf(id));
+    const n = counter(kind, COLOUR[kind] ?? 'b', kind === 'walker' ? 22 : R, Number(id.slice(1)) || 0, loose ? Math.max(HIT, FINGER / 2 / geo.k) : HIT);
     if (kind !== 'walker') {
       const box = el('rect', { class: 'counters-tag-box', x: -9, y: -9, width: 18, height: 18, rx: 9 }), text = el('text', { class: 'counters-tag-text' });
       n.tagPop = el('g', { class: 'counters-tag-pop' }, [box, text]);
-      n.tag = el('g', { class: 'counters-tag', transform: `translate(${R * 0.8} ${-R * 1.15})`, display: 'none' }, [n.tagPop]);
+      n.tag = el('g', { class: 'counters-tag', transform: `translate(${R * 0.8} ${-R * 1.15}) scale(${Math.max(1, TAG / geo.k)})`, display: 'none' }, [n.tagPop]);
       n.g.append(n.tag);
     }
     const mode = modeNow(), fixed = s.ids.includes(id), home = homeOf(id);

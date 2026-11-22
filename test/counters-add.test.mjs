@@ -265,7 +265,7 @@ test('steps-to-ten: it draws additions and subtractions across ten, 35 of each, 
 
 test('steps-to-ten: the name of to-ten and the goal line follow the kind of calculation', async () => {
   const { labelKeys, goalKey } = await import('../src/families/counters/add-model.js');
-  const g = ADD_GOALS['steps-to-ten'], T = k => string('en', `counters_${k}`), has = k => T(k) != null;
+  const g = ADD_GOALS['steps-to-ten'], T = k => string('en', `counters_${k}`) ?? string('en', `hesap_${k}`), has = k => T(k) != null;
   const name = page => labelKeys(page, 'to-ten').map(T).find(Boolean);
   const add = { a: 8, sign: '+', b: 5 }, sub = { a: 15, sign: '−', b: 8 };
   assert.equal(name({ ...spec(PAGES[730]), ...g.page(add) }), 'Makes ten');

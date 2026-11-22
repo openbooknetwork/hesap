@@ -70,8 +70,9 @@ window.KITAP_ENGINE = function hesap(host) {
   function guard(what, fn) {
     try { return fn(); } catch (err) { console.error(`hesap: the family ${now?.id} failed in ${what} on page ${page?.id ?? 'overview'}`, err); leave(); }
   }
-  // The line under the story's title says how this family's figures are moved.
-  function lead() { host.lead(now?.api.T('lead')); }
+  // The line under the story's title says how this family's figures are moved. A family whose scenes are moved in
+  // different ways gives the lead of the page on show, and the others the family's own.
+  function lead() { host.lead(now ? (now.lead?.() ?? now.api.T('lead')) : undefined); }
   function leave() {
     if (!now) return;
     const fam = now; now = null;

@@ -61,3 +61,58 @@ line_note-jump-way-minus: "{calc} is a subtraction, so the jumps go to the left 
 line_note-jump-few-none: "The point is still on {start}. Make the jumps for {calc} from there."
 line_size: Size of a jump
 line_size-short: Size
+line_groups: Groups
+line_left-over: Left over
+line_group-counters-1: A counter
+line_group-counters-2: A group of 2 counters
+line_group-counters-5: A group of 5 counters
+line_group-counters-10: A group of 10 counters
+line_group-socks-1: A sock
+line_group-socks-2: A pair of socks
+line_group-bikes-2: A bike
+line_group-gone: "{x}, taken away"
+line_group-pencils-1: A pencil
+line_group-pencils-10: A box of 10 pencils
+line_goal-land-on-2: "Count in twos from {start} and land on {target}, then press Check."
+line_goal-land-on-back-2: "Count back in twos from {start} and land on {target}, then press Check."
+line_hint-land-on-2: "Press Jump right and say the count in twos at each jump: {first}. Stop when you say {target}."
+line_hint-land-on-back-2: "Press Jump left and say the count back in twos at each jump: {first}. Stop when you say {target}."
+line_goal-land-on-5: "Count in fives from {start} and land on {target}, then press Check."
+line_goal-land-on-back-5: "Count back in fives from {start} and land on {target}, then press Check."
+line_hint-land-on-5: "Press Jump right and say the count in fives at each jump: {first}. Stop when you say {target}."
+line_hint-land-on-back-5: "Press Jump left and say the count back in fives at each jump: {first}. Stop when you say {target}."
+line_goal-land-on-10: "Count in tens from {start} and land on {target}, then press Check."
+line_goal-land-on-back-10: "Count back in tens from {start} and land on {target}, then press Check."
+line_hint-land-on-10: "Press Jump right and say the count in tens at each jump: {first}. Stop when you say {target}."
+line_hint-land-on-back-10: "Press Jump left and say the count back in tens at each jump: {first}. Stop when you say {target}."
+line_note-land-on-short: "The point was short of {target}. Count the jumps again from the start."
+line_note-land-on-past: "The point was past {target}. Count the jumps again from the start."
+line_square: Hundred square
+line_square-jump: Jump
+line_square-jump-back: Jump back
+line_fill-2: Count in twos
+line_fill-5: Count in fives
+line_fill-10: Count in tens
+line_shared: In both counts
+line_shared-all: In all three counts
+line_group-hands-5: A hand with 5 fingers
+line_goal-few-jumps: "Jump from {start} to {target} in {most} jumps or fewer, then press Check."
+line_hint-few-jumps: "Pick 100 and jump from {start} while you stay under {target}: {hundreds}. Then pick 10 and jump until you say {target}."
+line_hint-few-jumps-back: "Pick 100 and jump back from {start} while you stay over {target}: {hundreds}. Then pick 10 and jump back until you say {target}."
+line_note-few-jumps-most: "That was {most} jumps, and the point was short of {target}. Start again, and jump in hundreds first."
+line_group-counters-100: A flat of 100 small squares
+line_group-paper-100: A pack of 100 sheets of paper
+line_tag-plus: "Jumps from {a} to {b}, adding {n}"
+line_tag-minus: "Jumps from {a} to {b}, taking away {n}"
+line_lead-count: "Press the jump buttons and say each number the point lands on."
+line_lead-challenge: "Move the point to the number the goal asks for, then press Check."
+line_lead-square: "Press Jump to count from the start, and tap a cell to start there."
+line_lead-fill: "Press a count to light the numbers it lands on."
+line_lead-cells: "Read the numbers along the rows and down the columns."
+line_lead-square-fixed: "Press Jump to count from the start."
+line_hint-land-on-2-two: "Count in twos from {start}: say {first} at the first jump, and stop when you say {target}."
+line_hint-land-on-back-2-two: "Count back in twos from {start}: say {first} at the first jump, and stop when you say {target}."
+line_hint-land-on-5-two: "Count in fives from {start}: say {first} at the first jump, and stop when you say {target}."
+line_hint-land-on-back-5-two: "Count back in fives from {start}: say {first} at the first jump, and stop when you say {target}."
+line_hint-land-on-10-two: "Count in tens from {start}: say {first} at the first jump, and stop when you say {target}."
+line_hint-land-on-back-10-two: "Count back in tens from {start}: say {first} at the first jump, and stop when you say {target}."

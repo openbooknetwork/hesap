@@ -21,3 +21,7 @@ hesap_written-minus: "{a} eksi {b} eşittir {c}"
 hesap_written-plus-open: "{a} artı {b}"
 hesap_written-minus-open: "{a} eksi {b}"
 # hesap_facts waits for the word of "fact family (calculations)" in the book's i18n/terms/tr.yaml, and reads English until then.
+hesap_to-ten: 10'a tamamlayan
+hesap_take-to-ten: Ona kadar
+hesap_rest: Diğer parça
+# hesap_ten-more and hesap_ten-less wait for the word of "ten more, ten less (numbers)" in the book's i18n/terms/tr.yaml, and read English until then.

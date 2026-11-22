@@ -1,6 +1,16 @@
 /* Hesap has a layer of its own, so nothing in a figure rises over a phone's text. Each family draws inside its own
    box, which fills the viewport while one of its pages shows. */
 .hesap{position:absolute;inset:0;background:var(--paper);isolation:isolate;user-select:none;-webkit-user-select:none;font-family:var(--body);color:var(--ink)}
+/* The figure is lit from the middle: the centre a little lighter than the paper, the corners darker. A dark paper
+   lifts its centre, since it has little room to darken. */
+.hesap{background:radial-gradient(ellipse farthest-corner at 50% 45%,light-dark(var(--paper),color-mix(in srgb,var(--paper) 88%,var(--ink))) 0%,var(--paper) 70%,light-dark(color-mix(in srgb,var(--paper) 82%,#000),color-mix(in srgb,var(--paper) 45%,#000)) 100%)}
+/* The hues that tell a figure's parts apart are the theme's red, blue, green and gold. A kitap older than 0.8.0 gives
+   none, and they are turned from the accent's hue. light and dark stay light and dark in either mode, as for eyes and
+   pupils. */
+.hesap{--hesap-red:var(--red,var(--accent));--hesap-blue:var(--blue,oklch(from var(--accent) l min(c,.16) 255));--hesap-green:var(--green,oklch(from var(--accent) l min(c,.14) 145));--hesap-gold:var(--gold,oklch(from var(--accent) l min(c,.13) 75));--hesap-on-accent:var(--on-accent,var(--paper));--hesap-light:light-dark(var(--paper),var(--ink));--hesap-dark:light-dark(var(--ink),var(--paper))}
+@supports not (color:oklch(from red l c h)){
+  .hesap{--hesap-blue:var(--blue,var(--ink-2));--hesap-green:var(--green,color-mix(in srgb,var(--accent) 40%,var(--ink)));--hesap-gold:var(--gold,color-mix(in srgb,var(--accent) 50%,var(--paper-2)));--hesap-light:var(--paper);--hesap-dark:var(--ink)}
+}
 .hesap-family{position:absolute;inset:0;display:flex;flex-direction:column}
 .hesap-family[hidden],.hesap-stage[hidden],.hesap-panel[hidden],.hesap-cover[hidden],.hesap-panel [hidden]{display:none}
 .hesap-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -34,7 +44,7 @@
 :is(.hesap-btn,.hesap-seg button,.hesap-step button,.hesap-chip):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hesap-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 /* The one button that starts something stands out. */
-.hesap-primary{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700;padding:0 1.143rem}
+.hesap-primary{background:var(--accent);border-color:var(--accent);color:var(--hesap-on-accent);font-weight:700;padding:0 1.143rem}
 
 .hesap-seg{display:inline-flex;align-items:center}
 .hesap-seg-name{color:var(--ink-2);font-size:.857rem;margin-inline-end:.429rem}

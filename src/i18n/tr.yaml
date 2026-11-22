@@ -21,6 +21,10 @@ hesap_written-minus: "{a} eksi {b} eşittir {c}"
 hesap_written-plus-open: "{a} artı {b}"
 hesap_written-minus-open: "{a} eksi {b}"
 # hesap_facts waits for the word of "fact family (calculations)" in the book's i18n/terms/tr.yaml, and reads English until then.
+hesap_to-ten: 10'a tamamlayan
+hesap_take-to-ten: Ona kadar
+hesap_rest: Diğer parça
+# hesap_ten-more and hesap_ten-less wait for the word of "ten more, ten less (numbers)" in the book's i18n/terms/tr.yaml, and read English until then.
 counters_lead: "Sayaçlara dokunun, onları sürükleyin ve sayıların onları nasıl izlediğine bakın."
 counters_whole: Bütün
 counters_first: Birinci parça
@@ -197,8 +201,6 @@ counters_add-shelf-reading-left: Kalan kavanozlar sözle
 counters_add-shelf-crate: Satış kasası
 counters_add-shelf-jar: Raftaki kavanoz
 counters_add-sold-jar: "Kasadaki kavanoz, {x}"
-counters_add-to-ten: 10'a tamamlayan
-counters_add-rest: Diğer parça
 counters_add-seedling: Fide
 counters_add-sprout: Filiz
 counters_add-seed-waiting: Paketteki tohum
@@ -216,7 +218,6 @@ counters_note-steps-to-ten-more: "10'a tamamlayan ve Diğer parça, {second} say
 counters_note-steps-to-ten-less: "10'a tamamlayan ve Diğer parça, {second} sayısından az ediyor."
 counters_hint-steps-to-ten-plus: "10'a tamamlayan, {first} ile 10 eden sayıdır. Diğer parça, {second} sayısından geriye kalandır."
 counters_hint-steps-to-ten-minus: "Ona kadar, {first} sayısının dolu onluğundan sonraki sayaçların sayısıdır. Diğer parça, {second} sayısından geriye kalandır."
-counters_add-take-to-ten: Ona kadar
 counters_goal-steps-to-ten-minus: "{calc} için Ona kadar ve Diğer parça düğmelerini ayarlayın, sonra Kontrol et düğmesine basın."
 counters_add-shelf-left: Kalan
 counters_add-family-first: Birinci parça
@@ -283,6 +284,193 @@ counters_note-bar-for-two-whole-under: "{less} ile {n}, {greater} sayısından k
 # waits: counters_goal-bar-for-two, for "fact family (calculations)"
 # waits: counters_goal-bar-for-two-done, for "fact family (calculations)"
 # waits: counters_hint-bar-for-two, for "fact family (calculations)"
+counters_bt-number: Sayı
+# waits: counters_bt-tens, for "ten, one (numbers)" in the book's i18n/terms/tr.yaml
+# waits: counters_bt-ones, for "ten, one (numbers)"
+counters_bt-count: Son söylenen sayı
+# waits: counters_bt-bundle, for "bundle (place value)" and "ten, one (numbers)"
+# waits: counters_bt-mix, for "base ten blocks (figure)"
+# waits: counters_bt-rod, for "rod, cube (base ten blocks)"
+# waits: counters_bt-cube, for "rod, cube (base ten blocks)"
+# waits: counters_bt-supply, for "base ten blocks (figure)"
+counters_jar-number: Kalemler
+# waits: counters_jar-tens, for "bundle (place value)"
+counters_jar-ones: Kavanozdaki kalemler
+# waits: counters_jar-bundle, for "bundle (place value)"
+# waits: counters_bt-name, for "number name (numbers)"
+# waits: counters_bt-tens-and-ones, for "ten, one (numbers)"
+# waits: counters_bt-tao-one-one, for "ten, one (numbers)"
+# waits: counters_bt-tao-one-many, for "ten, one (numbers)"
+# waits: counters_bt-tao-many-one, for "ten, one (numbers)"
+# waits: counters_bt-tao-many-many, for "ten, one (numbers)"
+# waits: counters_bt-head-tens, for "ten, one (numbers)" and "place value chart (figure)"
+# waits: counters_bt-head-ones, for "ten, one (numbers)" and "place value chart (figure)"
+# waits: counters_bt-column-tens-one, for "column (place value chart)" and "rod, cube (base ten blocks)"
+# waits: counters_bt-column-tens-many, for "column (place value chart)" and "rod, cube (base ten blocks)"
+# waits: counters_bt-column-ones-one, for "column (place value chart)" and "rod, cube (base ten blocks)"
+# waits: counters_bt-column-ones-many, for "column (place value chart)" and "rod, cube (base ten blocks)"
+# waits: counters_bt-tens-digit, for "tens digit, ones digit (two-digit numbers)"
+# waits: counters_bt-ones-digit, for "tens digit, ones digit (two-digit numbers)"
+# waits: counters_bt-tens-value, for "value (digits)" and "ten, one (numbers)"
+# waits: counters_bt-ones-value, for "value (digits)" and "ten, one (numbers)"
+# waits: counters_bt-swap, for "digit, last digit (numbers)"
+counters_bt-found: Bulunan yollar
+counters_bt-list-name-one: "Bulunan yollar, 1 satır"
+counters_bt-list-name-many: "Bulunan yollar, {n} satır"
+counters_florist-head-tens: Demetler
+counters_florist-head-ones: Güller
+counters_florist-column-tens-one: "Kova, 1 demet"
+counters_florist-column-tens-many: "Kova, {n} demet"
+counters_florist-column-ones-one: "Sürahi, 1 gül"
+counters_florist-column-ones-many: "Sürahi, {n} gül"
+counters_florist-tens: Demetler
+counters_florist-ones: Sürahideki güller
+counters_florist-number: Güller
+# waits: counters_florist-bundle, for "bundle (place value)"
+counters_shop-head-tens: Paketler
+counters_shop-head-ones: Kalemler
+counters_shop-column-tens-one: "Tepsideki paketler, 1 paket"
+counters_shop-column-tens-many: "Tepsideki paketler, {n} paket"
+counters_shop-column-ones-one: "Tepsideki kalemler, 1 kalem"
+counters_shop-column-ones-many: "Tepsideki kalemler, {n} kalem"
+counters_shop-tens: Paketler
+counters_shop-ones: Kalemler
+counters_shop-number: Tepsideki kalemler
+counters_shop-tray: Tepsi
+counters_shop-supply-tens: Raftaki paketler
+counters_shop-supply-ones: Raftaki kalemler
+counters_shop-order: Sipariş
+counters_shop-shelf: Raf
+counters_shop-rod: Paket
+counters_shop-cube: Kalem
+# waits: counters_bt-rods-one, for "rod, cube (base ten blocks)"
+# waits: counters_bt-rods-many, for "rod, cube (base ten blocks)"
+# waits: counters_bt-cubes-one, for "rod, cube (base ten blocks)"
+# waits: counters_bt-cubes-many, for "rod, cube (base ten blocks)"
+# waits: counters_bt-ones-one, for "ten, one (numbers)"
+# waits: counters_bt-ones-many, for "ten, one (numbers)"
+# waits: counters_goal-build-number, for "rod, cube (base ten blocks)"
+# waits: counters_hint-build-number, for "rod, cube (base ten blocks)" and "column (place value chart)"
+# waits: counters_goal-show-with-ones, for "ten, one (numbers)"
+# waits: counters_note-show-with-ones-fewer, for "break a ten (place value)" and "column (place value chart)"
+# waits: counters_note-show-with-ones-more, for "bundle (place value)" and "column (place value chart)"
+# waits: counters_hint-show-with-ones-one, for "break a ten (place value)"
+# waits: counters_hint-show-with-ones-two, for "break a ten (place value)"
+# waits: counters_done-show-with-ones, for "ten, one (numbers)"
+# waits: counters_done-build-number, for "ten, one (numbers)"
+counters_goal-fill-order-one: "Bir müşteri {order} kalem istiyor, rafta ise yalnızca 1 paket var. Siparişi hazırlayın, sonra Kontrol et düğmesine basın."
+counters_goal-fill-order-many: "Bir müşteri {order} kalem istiyor, rafta ise yalnızca {packs} paket var. Siparişi hazırlayın, sonra Kontrol et düğmesine basın."
+counters_hint-fill-order-one: "1 paket 10 kalem eder. {order} kalem için {rest} kalem daha gerekir, bu yüzden tepsiye paketi ve {rest} kalem koyun."
+counters_hint-fill-order-many: "{packs} paket {value} kalem eder. {order} kalem için {rest} kalem daha gerekir, bu yüzden tepsiye {packs} paketi ve {rest} kalem koyun."
+counters_done-fill-order-one: "1 paket ve {pencils} kalem, {order} kalem eder."
+counters_done-fill-order-many: "{tens} paket ve {pencils} kalem, {order} kalem eder."
+counters_bt-wait: Eklenmeyi bekleyenler
+counters_bakery-head-tens: Paketler
+counters_bakery-head-ones: Bisküviler
+counters_bakery-column-tens-one: "Paketler, 1 paket"
+counters_bakery-column-tens-many: "Paketler, {n} paket"
+counters_bakery-column-ones-one: "Bisküviler, 1 bisküvi"
+counters_bakery-column-ones-many: "Bisküviler, {n} bisküvi"
+counters_bakery-tens: Paketler
+counters_bakery-ones: Bisküviler
+counters_bakery-number: Toplam bisküvi
+counters_bakery-waiting: Fırın tepsisinde
+counters_bakery-wait: Fırın tepsisi
+# waits: counters_bakery-bundle, for "bundle (place value)", as "Tie a bunch" does
+counters_bakery-rod: Paket
+counters_bakery-cube: Bisküvi
+# waits: counters_bt-second-tens, for "ten, one (numbers)"
+# waits: counters_bt-second-ones, for "ten, one (numbers)"
+# waits: counters_bt-tens-one, for "ten, one (numbers)"
+# waits: counters_bt-tens-many, for "ten, one (numbers)"
+# waits: counters_goal-add-to-target, for "rod, cube (base ten blocks)"
+# waits: counters_hint-add-to-target, for "ten, one (numbers)" and "rod, cube (base ten blocks)"
+# waits: counters_goal-build-sum, for "rod, cube (base ten blocks)"
+# waits: counters_hint-build-sum-ten, for "ten, one (numbers)"
+# waits: counters_hint-build-sum, for "ten, one (numbers)"
+counters_scoreboard-first: Birinci yarı
+counters_scoreboard-second: İkinci yarı
+counters_scoreboard-game: Maç
+counters_scoreboard-number: Maçın skoru
+# waits: counters_bt-new-ten, for "ten, one (numbers)"
+# waits: counters_bt-extra-one, for "ten, one (numbers)"
+# waits: counters_bt-extra-many, for "ten, one (numbers)"
+counters_bt-left-one: "{n} kalır"
+counters_bt-left-many: "{n} kalır"
+# waits: counters_goal-take-to-target, for "rod, cube (base ten blocks)"
+# waits: counters_hint-take-to-target, for "break a ten (place value)" and "ten, one (numbers)"
+counters_album-head-tens: Yapraklar
+counters_album-head-ones: Çıkartmalar
+counters_album-column-tens-one: "Yapraklar, 1 yaprak, bir yaprağı on çıkartmaya kesmek için dokunun"
+counters_album-column-tens-many: "Yapraklar, {n} yaprak, bir yaprağı on çıkartmaya kesmek için dokunun"
+counters_album-column-ones-one: "Çıkartmalar, 1 çıkartma"
+counters_album-column-ones-many: "Çıkartmalar, {n} çıkartma"
+counters_album-tens: Yapraklar
+counters_album-ones: Çıkartmalar
+counters_album-number: Albümdeki çıkartmalar
+counters_album-second: Bugün kullanılan
+counters_album-day-1: Birinci gün kullanılan
+counters_album-day-2: İkinci gün kullanılan
+counters_album-written-day-1: Birinci gün
+counters_album-written-day-2: İkinci gün
+counters_album-rod: Yaprak
+counters_album-cube: Çıkartma
+# waits: counters_bt-wait-name, for "rod, cube (base ten blocks)", the words it reads
+# waits: counters_bt-column-tens-second, for "column (place value chart)" and "rod, cube (base ten blocks)"
+# waits: counters_bt-column-ones-second, for "column (place value chart)" and "rod, cube (base ten blocks)"
+counters_bt-take-second: Ayrılanlar
+counters_lead-challenge: "Sayaçları hedefe ulaşacak biçimde yerleştirin, sonra Kontrol et düğmesine basın."
+# waits: counters_lead-bar, for "bar model (figure)" and "split (bar model)"
+# waits: counters_lead-bar-challenge, for "end (bar model)" and "split (bar model)"
+# waits: counters_lead-bt-chart, for "rod, cube (base ten blocks)" and "place value chart (figure)"
+# waits: counters_lead-bt-loose, for "rod, cube (base ten blocks)" and "ten, one (numbers)"
+# waits: counters_lead-bt-take, for "rod, cube (base ten blocks)" and "place value chart (figure)"
+# waits: counters_lead-jar, for "bundle (place value)"
+counters_lead-bakery: "Bisküvilere dokunun ya da onları tezgâha sürükleyin, sonra on bisküviyle bir paket doldurun."
+counters_lead-florist: "Gülleri onar onar demet yapın ve sayıların nasıl değiştiğine bakın."
+counters_lead-shop: "Paketlere ve kalemlere dokunun ya da onları tepsiye sürükleyin; bir paketi açmak için paketlere dokunun."
+# waits: counters_lead-scoreboard, for "bundle (place value)" and "base ten blocks (figure)"
+counters_lead-album: "Çıkartmalara dokunun ya da onları sayfadan sürükleyin; bir yaprağı kesmek için yapraklara dokunun."
+# waits: counters_lead-bt-challenge-build, for "rod, cube (base ten blocks)" and "place value chart (figure)"
+# waits: counters_lead-bt-challenge-break, for "break a ten (place value)" and "bundle (place value)"
+# waits: counters_lead-bt-challenge-take, for "rod, cube (base ten blocks)" and "place value chart (figure)"
+counters_lead-bt-challenge-shop: "Tepsiyi raftan doldurarak hedefe ulaşın, sonra Kontrol et düğmesine basın."
+counters_bt-wait-name-one: "{label}, {what}"
+counters_bakery-rods-one: "{n} paket"
+counters_bakery-rods-many: "{n} paket"
+counters_bakery-cubes-one: "{n} bisküvi"
+counters_bakery-cubes-many: "{n} bisküvi"
+counters_bakery-column-tens-second: "Paketler, {a} ve fırından {b}"
+counters_bakery-column-ones-second: "Bisküviler, {a} ve fırından {b}"
+# waits: counters_note-col-tens-more, for "column (place value chart)" and "rod, cube (base ten blocks)"
+# waits: counters_note-col-tens-less, for "column (place value chart)" and "rod, cube (base ten blocks)"
+# waits: counters_note-col-ones-more, for "column (place value chart)" and "rod, cube (base ten blocks)"
+# waits: counters_note-col-ones-less, for "column (place value chart)" and "rod, cube (base ten blocks)"
+# waits: counters_note-col-bundle, for "bundle (place value)" and "column (place value chart)"
+# waits: counters_note-build-sum-ten, for "column (place value chart)" and "ten, one (numbers)"
+counters_note-fill-order-more: "Tepside siparişten çok kalem var. Paketlerin ettiği sayıdan ileri sayın."
+counters_note-fill-order-fewer: "Tepside siparişten az kalem var. Paketlerin ettiği sayıdan ileri sayın."
+# waits: counters_hint-take-to-target-zero, for "break a ten (place value)" and "ten, one (numbers)"
+counters_album-rods-one: "{n} yaprak"
+counters_album-rods-many: "{n} yaprak"
+counters_album-cubes-one: "{n} çıkartma"
+counters_album-cubes-many: "{n} çıkartma"
+counters_album-note: "{day}: {n}"
+counters_bakery-column-tens-second-new: "Paketler, {a}, fırından {b} ve yeni bir paket"
+counters_bakery-column-tens-new: "Paketler, {a} ve yeni bir paket"
+counters_bakery-new-ten-name: "Yeni paket: {a} bisküvi ve fırından {b} bisküvi"
+# waits: counters_bt-column-tens-second-new, for "column (place value chart)" and "rod, cube (base ten blocks)"
+# waits: counters_bt-column-tens-new, for "column (place value chart)" and "ten, one (numbers)"
+# waits: counters_bt-new-ten-name, for "ten, one (numbers)" and "rod, cube (base ten blocks)"
+# waits: counters_note-col-ones-break, for "break a ten (place value)" and "column (place value chart)"
+# waits: counters_bt-column-tens-second-only, for "column (place value chart)" and "rod, cube (base ten blocks)"
+# waits: counters_bt-column-ones-second-only, for "column (place value chart)" and "rod, cube (base ten blocks)"
+counters_bakery-column-tens-second-only: "Paketler, fırından {b}"
+counters_bakery-column-ones-second-only: "Bisküviler, fırından {b}"
+# waits: counters_note-take-to-target-rod-back-break, for "break a ten (place value)" and "rod, cube (base ten blocks)"
+# waits: counters_note-take-to-target-cubes-back, for "column (place value chart)" and "rod, cube (base ten blocks)"
+# waits: counters_note-take-to-target-rod-back, for "column (place value chart)" and "rod, cube (base ten blocks)"
+counters_bt-wait-name-empty: "{label}, boş"
 line_lead: "Noktayı doğru boyunca hareket ettirin ve çizgisindeki sayıyı okuyun."
 line_jump-left: Sola zıpla
 line_jump-right: Sağa zıpla
@@ -347,3 +535,58 @@ line_note-jump-few-none: Zıplamalar az.
 # The Turkish words wait for the term "jump (number line)", which the book's i18n/terms/tr.yaml has not sourced yet.
 line_size: Size of a jump
 line_size-short: Size
+line_group-counters-1: Bir sayaç
+line_group-socks-1: Bir çorap
+line_group-bikes-2: Bir bisiklet
+line_group-gone: "{x}, ayrıldı"
+# waits: line_groups, for "group of 2, 5, 10, 100 (objects)" in the book's i18n/terms/tr.yaml
+# waits: line_left-over, for "even, odd (numbers)"
+# waits: line_group-counters-2, for "group of 2, 5, 10, 100 (objects)"
+# waits: line_group-counters-5, for "group of 2, 5, 10, 100 (objects)"
+# waits: line_group-counters-10, for "group of 2, 5, 10, 100 (objects)"
+# waits: line_group-counters-100, for "group of 2, 5, 10, 100 (objects)"
+# waits: line_group-socks-2, for "pair (things that come in twos)"
+line_group-pencils-1: Bir kalem
+line_group-pencils-10: 10 kalemlik bir kutu
+# waits: line_goal-land-on-2, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_goal-land-on-back-2, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-2, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-back-2, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_goal-land-on-5, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_goal-land-on-back-5, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-5, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-back-5, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_goal-land-on-10, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_goal-land-on-back-10, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-10, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-back-10, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_note-land-on-short, for "jump (number line)"
+# waits: line_note-land-on-past, for "jump (number line)"
+# waits: line_square, for "hundred square (figure)"
+# waits: line_square-jump, for "jump (number line)"
+# waits: line_square-jump-back, for "jump (number line)"
+# waits: line_fill-2, for "count in tens, fives, twos (number line)"
+# waits: line_fill-5, for "count in tens, fives, twos (number line)"
+# waits: line_fill-10, for "count in tens, fives, twos (number line)"
+# waits: line_shared, for "count in tens, fives, twos (number line)"
+# waits: line_shared-all, for "count in tens, fives, twos (number line)"
+line_group-hands-5: 5 parmaklı bir el
+# waits: line_goal-few-jumps, for "jump (number line)"
+# waits: line_hint-few-jumps, for "jump (number line)"
+# waits: line_hint-few-jumps-back, for "jump (number line)"
+# waits: line_note-few-jumps-most, for "jump (number line)"
+line_group-paper-100: 100 yapraklık bir paket kâğıt
+# waits: line_tag-plus, for "jump (number line)"
+# waits: line_tag-minus, for "jump (number line)"
+line_lead-challenge: "Noktayı istenen sayının üzerine getirin, sonra Kontrol et düğmesine basın."
+# waits: line_lead-count, for "jump (number line)"
+# waits: line_lead-square, for "jump (number line)" and "cell (hundred square)"
+# waits: line_lead-fill, for "count in tens, fives, twos (number line)"
+# waits: line_lead-cells, for "hundred square (figure)" and its rows and columns
+# waits: line_lead-square-fixed, for "jump (number line)"
+# waits: line_hint-land-on-2-two, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-back-2-two, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-5-two, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-back-5-two, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-10-two, for "jump (number line)" and "count in tens, fives, twos (number line)"
+# waits: line_hint-land-on-back-10-two, for "jump (number line)" and "count in tens, fives, twos (number line)"

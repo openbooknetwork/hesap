@@ -3,9 +3,9 @@
 // swaps the parts, fills a frame and lifts a cup, and a list logs each split found.
 import { modeOf, capOf, opening, counts, lay, blueOf, contextOf, measuresOf } from './model.js';
 import { GOALS, PILE, challengeStart } from './goals.js';
-import { counter, show, put, R } from './counter.js';
+import { counter, show, put, R, HIT } from './counter.js';
 import { frames } from './frame.js';
-import { arrange } from './places.js';
+import { arrange, nearest } from './places.js';
 import { parts, numerals, hands, splits, pins, park, trays, trayPile } from './figures.js';
 import { carry, press } from './move.js';
 import { driver } from './driver.js';
@@ -18,6 +18,7 @@ import { dice, fresh, another } from '../../kit/random.js';
 
 const MAX = 1.7; // A figure grows to at most this scale on a wide stage.
 const PAD = 14; // The figure keeps this far from the stage's edges, in pixels.
+const FINGER = 44; // A touch target a finger wide is this wide on the screen, in pixels.
 const LIFT = -0.8; // A lifted cup rises this far, in radii of the part it covers, and fades so the part shows.
 
 export default function bonds({ host, stage, panel, T, lang, moving, motion: fx }) {
@@ -26,8 +27,8 @@ export default function bonds({ host, stage, panel, T, lang, moving, motion: fx 
   const svg = el('svg', { class: 'counters-svg' }, [back, layer, over]);
   stage.appendChild(svg);
   // spec is the page. s holds the counters: the ids in each place and the colour of each id. st holds the counts,
-  // geo the places and parts of the figure as drawn, and nodes the drawn counter of each id. target is the
-  // challenge's draw, and cs the reader's answer to it.
+  // geo the places and parts of the figure as drawn and k, its pixels on the screen per unit, and nodes the drawn
+  // counter of each id. target is the challenge's draw, and cs the reader's answer to it.
   let spec = null, s = null, st = null, geo = null, area = { w: 0, h: 0 }, nodes = new Map(), seq = 0, hold = null;
   let goal = null, chips = [], target = null, cs = null, blueCtl = null, liftBtn = null, fillBtn = null, cupAt = null, pinned = [], rolling = false;
 
@@ -101,7 +102,8 @@ export default function bonds({ host, stage, panel, T, lang, moving, motion: fx 
     const blocks = blocksOf(), best = arrange(blocks.map(b => b.ways), Math.max(1, area.w - 2 * PAD), Math.max(1, area.h - 2 * PAD)), scale = Math.min(MAX, best.scale);
     const cx = best.w / 2, cy = best.h / 2;
     svg.setAttribute('viewBox', `${cx - area.w / 2 / scale} ${cy - area.h / 2 / scale} ${area.w / scale} ${area.h / scale}`);
-    geo = { places: {}, refs: {} };
+    svg.style.setProperty('--counters-k', scale); // The pixels of a unit, which keep a label 14px on a figure drawn small.
+    geo = { places: {}, refs: {}, k: scale };
     const drawn = [], lids = [];
     best.items.forEach((it, i) => {
       const role = blocks[i].role, d = it.v.draw(it.x, it.y);
@@ -135,9 +137,27 @@ export default function bonds({ host, stage, panel, T, lang, moving, motion: fx 
   function wire() {
     if (!spec.roll) for (const p of geo.refs.pins?.pins ?? []) press(p.g, () => tapCell(Number(p.g.dataset.cell)));
     for (const sp of geo.refs.park?.spaces ?? []) press(sp, () => parkIn(Number(sp.dataset.cell)));
-    for (const t of geo.refs.tray?.press ?? []) press(t, () => { const from = t.dataset.place, id = s[from].at(-1); if (id) tapAt(id, from); });
+    for (const t of geo.refs.tray?.press ?? []) takeFrom(t);
     const cup = geo.refs.diagram?.cup;
     if (cup) { cup.g.setAttribute('tabindex', 0); cup.g.setAttribute('role', 'button'); cup.g.setAttribute('aria-label', T('cup')); press(cup.g, lift); }
+  }
+
+  // The tray and the pile take a press anywhere on them, so a finger needs no aim at a single counter. A tap moves the
+  // last counter of one to the other, and a drag carries the counter nearest the finger.
+  function takeFrom(t) {
+    const from = t.dataset.place;
+    let id = null;
+    carry(t, {
+      point: e => svgPoint(svg, e),
+      start(q) {
+        id = nearest(s[from], k => nodes.get(k).at, q);
+        if (!id) return false;
+        hold = nodes.get(id); hold.tween?.pause(); layer.append(hold.g);
+      },
+      move(q) { put(hold, q); },
+      drop(q) { hold = null; if (!q || !dropAt(id, from, q, ['tray', 'pile'])) render('move'); },
+      tap() { hold = null; const last = s[from].at(-1); if (last) tapAt(last, from); },
+    });
   }
 
   // where gives the place of every counter on show.
@@ -192,10 +212,12 @@ export default function bonds({ host, stage, panel, T, lang, moving, motion: fx 
     go.vanish(n.pop, gone);
   }
 
-  // make draws a counter and lets the reader carry it, where the page allows.
+  // make draws a counter and lets the reader carry it, where the page allows. A counter in the tray or the pile is as
+  // good as any other there, so its touch area is a finger wide on the screen, even where it reaches over its
+  // neighbours'.
   function make(id, p) {
-    const n = counter(spec.look === 'hands' ? 'bead' : spec.look === 'cars' ? 'car' : 'disc', s.colour[id], p.r, Number(String(id).replace(/\D/g, '')) || 0);
-    const c = spec.challenge;
+    const c = spec.challenge, loose = c?.goal === 'hidden-part' && (s.tray.includes(id) || s.pile.includes(id));
+    const n = counter(spec.look === 'hands' ? 'bead' : spec.look === 'cars' ? 'car' : 'disc', s.colour[id], p.r, Number(String(id).replace(/\D/g, '')) || 0, loose ? Math.max(HIT, FINGER / 2 / geo.k) : HIT);
     const homes = c?.goal === 'hidden-part' ? ['tray', 'pile'] : !c && mode() === 'parts' ? ['left', 'right'] : spec.look === 'cars' ? ['cells', 'gate'] : null;
     const from = () => homes?.find(h => h === 'cells' ? s.cells.includes(id) : h === 'gate' ? s.gate === id : s[h]?.includes(id));
     if (!homes || !from() || spec.still) return n;

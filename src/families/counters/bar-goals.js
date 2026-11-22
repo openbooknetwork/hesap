@@ -13,9 +13,10 @@ const range = (r, [lo, hi]) => Array.isArray(r) && r.length === 2 && r.every(Num
 const extra = (c, names) => { const f = Object.keys(c).find(k => k !== 'goal' && !names.includes(k)); return f ? `${f} belongs to another goal, this one draws from ${names.join(' and ')}` : null; };
 const words = r => JSON.stringify(r ?? null);
 
-// The pairs a bar-for-two page can draw: two different numbers of its range whose sum the stepper reaches. The
-// stepper opens at 0, which neither use of two different numbers needs.
-const pairs = c => span(...c.numbers).flatMap(less => span(less + 1, c.numbers[1]).map(greater => ({ greater, less }))).filter(p => p.greater + p.less <= THIRD[1]);
+// The pairs a bar-for-two page can draw: two different numbers of its range whose sum the stepper reaches. A greater
+// number twice the less leaves out, since its missing part equals the known part and the reader cannot tell them apart.
+const pairs = c => span(...c.numbers).flatMap(less => span(less + 1, c.numbers[1]).map(greater => ({ greater, less })))
+  .filter(p => p.greater + p.less <= THIRD[1] && p.greater !== 2 * p.less);
 // The third number of each use: the sum for the two parts, and the missing part for the whole and a part.
 export const thirdOf = (t, use) => use === 'parts' ? t.greater + t.less : t.greater - t.less;
 // The parts of the bar of a use: the two numbers as the parts, or the less and the third number as the parts of the
@@ -77,7 +78,7 @@ export const BAR_GOALS = {
       const stop = extra(c, ['numbers']);
       if (stop) return stop;
       if (!range(c.numbers, NUMBERS)) return `numbers is ${words(c.numbers)}, write the range of the two numbers as [low, high] from ${NUMBERS[0]} to ${NUMBERS[1]}, such as [2, 12]`;
-      return pairs(c).length ? null : `numbers ${words(c.numbers)} leave no two different numbers whose sum is ${THIRD[1]} at most, widen the range`;
+      return pairs(c).length ? null : `numbers ${words(c.numbers)} leave no two different numbers whose sum is ${THIRD[1]} at most and where the greater is not twice the less, widen the range`;
     },
     draw: (c, spec, dice) => { const all = pairs(c); return all.length ? dice.pick(all) : null; },
     page: () => ({ drag: [], useCtl: { kind: 'segment', items: USES }, thirdCtl: { kind: 'stepper', lo: THIRD[0], hi: THIRD[1] } }),

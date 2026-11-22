@@ -12,10 +12,12 @@ before a commit. The book's `agents/story.md` says how a story is checked.
   shows the story's cover or the family's overview scene, and checks every link in the text.
 - The kit (`src/kit/`) holds what every family shares: `panel.js` (slider, chip, button, segment, stepper),
   `goal.js` (the challenge line), `text.js` (live values and formulas in the text), `drag.js`, `motion.js`
-  (anime.js with a tracker), `play.js` (Start and a time slider), `format.js` (numbers per language) and `dom.js`.
+  (anime.js with a tracker), `play.js` (Start and a time slider), `format.js` (numbers per language), `scenes.js`
+  (one scene of a family on the stage at a time) and `dom.js`.
   A need that two families share goes into the kit.
 - A family's Node half exports `id`, `scenes`, `schema`, `read`, `start` and an optional `bundle`. Its browser half
-  exports a function that takes the core's `api` and returns `show`, `hide`, `point`, `lang` and `theme`.
+  exports a function that takes the core's `api` and returns `show`, `hide`, `point`, `lang` and `theme`, and `lead`
+  where its scenes are moved in different ways, which gives the line under the story's title for the page on show.
 - A family's `client.css` holds its figure's rules under `.hesap-<id>`, and its strings sit in `i18n/en.yaml` and
   `i18n/tr.yaml` with the prefix `<id>_`. `node scripts/assemble.mjs` in hesap writes `src/client.css` and
   `src/i18n/` from every family, and runs after a change to either. `npm test` in hesap checks every family's
@@ -52,8 +54,14 @@ before a commit. The book's `agents/story.md` says how a story is checked.
   challenge is written to be drawn.
 - Colour is a second cue. Two parts of a figure that a reader has to tell apart differ by position, shape or a
   written label as well, and every control and readout is named without a colour.
-- Colours are the theme's CSS tokens (`--paper`, `--panel`, `--ink`, `--ink-2`, `--rule`, `--accent`), so a theme
-  switch needs no redraw.
+- Colours are the theme's CSS tokens, so a theme switch needs no redraw. Kitap gives `--paper`, `--paper-2`, `--sea`,
+  `--ink`, `--ink-2`, `--rule`, `--accent`, `--panel`, `--route`, `--border`, `--land-0` to `--land-7`, the hues
+  `--red`, `--blue`, `--green` and `--gold`, and `--on-accent` for text on an accent fill. A family's own colours come
+  as `--z-<name>`, light and dark. A figure takes the hues through the kit as `--hesap-red`, `--hesap-blue`,
+  `--hesap-green`, `--hesap-gold` and `--hesap-on-accent`, which fall back to colours turned from the accent on an
+  older kitap. Drawn objects take them too: a wooden box, a scoreboard or a pitch is mixed from the tokens with
+  `color-mix()`, and `light-dark(var(--paper), var(--ink))` gives the lighter of the two in every theme. A hue that no
+  token gives, such as a scoreboard's lit yellow, is declared once at the top of the family's `client.css`.
 
 ## The words on a figure
 

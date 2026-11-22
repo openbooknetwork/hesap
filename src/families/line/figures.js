@@ -1,6 +1,7 @@
 // The parts of a line figure: the points with their flags, the arcs of the jumps, and the frog, the stones and the
 // bank of the opening pages. Every part is drawn in pixels of the stage.
 import { svg as el } from '../../kit/dom.js';
+import { boxWidth } from './model.js';
 
 const HIT = 22; // The radius that takes a touch round a point, about 44px across.
 
@@ -141,3 +142,98 @@ export const bookmark = top => [
   el('rect', { class: 'line-hit', x: -22, y: -top - 6, width: 44, height: top + 20 }),
   el('path', { class: 'line-dot', d: `M -6 8 V ${-top} L 0 ${-top + 6} L 6 ${-top} V 8 Z` }),
 ];
+
+// The groups of a count stand over the line, each over its stretch from x1 to x2, on the foot y. u is the width of
+// one number of the line in pixels, and each object stands over the middle of its number's gap. groupHeight gives
+// the height a kind takes, and the line keeps it free over the arcs.
+const clampTo = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const counterR = (size, u) => clampTo((size === 10 ? 2 : 1) * u * 0.4, 2.5, 10);
+const sockW = u => clampTo(u * 0.6, 5, 16), wheelR = u => clampTo(u * 0.38, 4, 13);
+const handH = u => clampTo(u * 2.6 + 12, 26, 48), fingerW = u => clampTo(u * 0.55, 3, 10);
+const flatSide = u => clampTo(u * 100 - 8, 20, 46), packH = u => clampTo(u * 55, 20, 38);
+const pencilH = u => clampTo(u * 3.4 + 12, 26, 44), pencilW = u => clampTo(u * 0.62, 2.5, 9);
+export const PEG = 7; // The pegs hang under the washing line this far.
+// big is the largest group the page draws.
+export function groupHeight(kind, u, big) {
+  if (kind === 'socks') return PEG + sockW(u) * 1.9 + 4;
+  if (kind === 'bikes') return wheelR(u) * 3.9 + 6;
+  if (kind === 'pencils') return pencilH(u) + 4;
+  if (kind === 'hands') return handH(u) + 4;
+  if (kind === 'paper') return packH(u) + 6;
+  if (big >= 100) return flatSide(u) + 6;
+  return (big >= 10 ? 2 : 1) * (2 * counterR(big, u) + 2) + 6;
+}
+// backdrop draws what the groups stand in along the whole line from x1 to x2: the washing line with a peg over every
+// gap, or the bike rack with a slot for each group of size. Counters stand on nothing.
+export function backdrop(kind, x1, x2, y, u, size, h) {
+  const top = y - h;
+  if (kind === 'socks') {
+    const pegs = Array.from({ length: Math.round((x2 - x1) / u) }, (_, i) => el('rect', { class: 'line-peg', x: x1 + (i + 0.5) * u - 1.5, y: top - 2, width: 3, height: PEG }));
+    return el('g', { class: 'line-backdrop', 'aria-hidden': 'true' }, [el('line', { class: 'line-rope', x1: x1 - 6, x2: x2 + 6, y1: top, y2: top }), ...pegs]);
+  }
+  if (kind === 'bikes') {
+    const slot = size * u, n = Math.round((x2 - x1) / slot), r = wheelR(u);
+    const posts = Array.from({ length: n + 1 }, (_, i) => el('line', { class: 'line-rack', x1: x1 + i * slot, x2: x1 + i * slot, y1: y, y2: y - r * 1.4 }));
+    return el('g', { class: 'line-backdrop', 'aria-hidden': 'true' }, [el('line', { class: 'line-rack', x1: x1 - 3, x2: x2 + 3, y1: y, y2: y }), ...posts]);
+  }
+  return null;
+}
+// group draws one group from x1 to x2 for kind: its objects, and a ring round them where it holds more than one. A
+// group that a jump to the left took away keeps its ring alone, dashed, and a loose object has no ring. odd tells two
+// groups next to each other apart, as two pairs of socks of different colours.
+export function group(kind, size, x1, x2, y, u, h, { gone = false, odd = false } = {}) {
+  const mids = Array.from({ length: size }, (_, i) => x1 + (i + 0.5) * u), kids = [];
+  if (size > 1) kids.push(el('rect', { class: 'line-group-ring', x: x1 + 1.5, y: y - h, width: x2 - x1 - 3, height: h, rx: 6 }));
+  if (gone) return el('g', { class: 'line-group line-gone' }, kids);
+  const top = y - h;
+  if (kind === 'socks') {
+    const w = sockW(u), L = w * 1.9, f = w * 0.7;
+    for (const cx of mids) {
+      const l = cx - w / 2, r = cx + w / 2, t = top + 3, b = t + L, toe = r + w * 0.45;
+      kids.push(el('path', { class: `line-sock${odd ? ' line-sock-b' : ''}`, d: `M ${l} ${t} H ${r} V ${b - f} H ${toe - f / 2} A ${f / 2} ${f / 2} 0 0 1 ${toe - f / 2} ${b} H ${l + 2} Q ${l} ${b} ${l} ${b - 2} Z` }));
+      kids.push(el('rect', { class: 'line-peg', x: cx - 1.5, y: top - 2, width: 3, height: PEG }));
+    }
+  } else if (kind === 'bikes') {
+    // A bike's two wheels are its objects, each over its own number, with the frame between them.
+    const r = wheelR(u), wy = y - r - 1, [a, b] = [mids[0], mids.at(-1)], m = (a + b) / 2, seat = a + (b - a) * 0.3, bar = b - (b - a) * 0.12, up = wy - r * 1.5;
+    for (const cx of [a, b]) kids.push(el('circle', { class: 'line-wheel-rim', cx, cy: wy, r }));
+    kids.push(el('path', { class: 'line-frame', d: `M ${a} ${wy} L ${m} ${wy} L ${seat} ${up} Z M ${m} ${wy} L ${bar} ${up} L ${b} ${wy} M ${seat - r * 0.4} ${up} H ${seat + r * 0.4} M ${bar} ${up} l ${-r * 0.35} ${-r * 0.3}` }));
+  } else if (kind === 'paper') {
+    // A wrapped pack of paper with 100 printed on its band.
+    const H = packH(u), w = x2 - x1 - 6, cx = (x1 + x2) / 2, top = y - 2 - H;
+    kids.push(el('rect', { class: 'line-pack', x: x1 + 3, y: top, width: w, height: H, rx: 3 }),
+      el('rect', { class: 'line-pack-band', x: x1 + 3, y: top + H * 0.2, width: w, height: H * 0.6 }),
+      el('text', { class: 'line-pack-num', x: cx, y: top + H / 2, 'font-size': Math.max(11, Math.min(H * 0.5, w * 0.36, 13)) }, [String(size)]));
+  } else if (kind === 'counters' && size === 100) {
+    // A flat of 100: ten rows of ten small squares.
+    const side = flatSide(u), cx = (x1 + x2) / 2, left = cx - side / 2, top = y - 3 - side, c = side / 10;
+    const grid = Array.from({ length: 9 }, (_, i) => `M ${left + c * (i + 1)} ${top} V ${top + side} M ${left} ${top + c * (i + 1)} H ${left + side}`).join(' ');
+    kids.push(el('rect', { class: 'line-flat', x: left, y: top, width: side, height: side }), el('path', { class: 'line-flat-grid', d: grid }));
+  } else if (kind === 'hands') {
+    // A hand with its five fingers spread, the tip of each over its own number, the thumb lowest on the left.
+    const H = handH(u), fw = fingerW(u), foot = y - 2, cx = (x1 + x2) / 2, rise = [0.55, 0.88, 1, 0.9, 0.72];
+    const palm = { cx, cy: foot - H * 0.24, rx: (x2 - x1) * 0.27, ry: H * 0.24 };
+    const fingers = mids.map((x, i) => `M ${cx + (x - cx) * 0.5} ${palm.cy - palm.ry * 0.3} L ${x} ${foot - H * rise[i] + fw / 2}`).join(' ');
+    kids.push(el('path', { class: 'line-finger-edge', d: fingers, 'stroke-width': fw + 2 }), el('ellipse', { class: 'line-palm', ...palm }), el('path', { class: 'line-finger', d: fingers, 'stroke-width': fw }));
+  } else if (kind === 'pencils') {
+    // A pencil stands up with its tip at the top. Ten stand in a box that hides their lower part.
+    const H = pencilH(u), w = pencilW(u), tip = Math.min(w * 1.6, 9), foot = y - 1;
+    for (const cx of mids) kids.push(el('path', { class: 'line-pencil', d: `M ${cx - w / 2} ${foot} V ${foot - H + tip} L ${cx} ${foot - H} L ${cx + w / 2} ${foot - H + tip} V ${foot} Z` }),
+      el('path', { class: 'line-pencil-lead', d: `M ${cx - w * 0.18} ${foot - H + tip * 0.36} L ${cx} ${foot - H} L ${cx + w * 0.18} ${foot - H + tip * 0.36} Z` }));
+    if (size > 1) kids.push(el('rect', { class: 'line-pencil-box', x: x1 + 2.5, y: foot - H * 0.6, width: x2 - x1 - 5, height: H * 0.6, rx: 2 }));
+  } else {
+    // Counters: one, a row of 2 or 5, or two rows of five for 10, one counter over each number or each two.
+    const rows = size === 10 ? 2 : 1, per = size / rows, r = counterR(size, u), w = (x2 - x1) / per;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < per; i++) kids.push(el('circle', { class: 'line-counter', cx: x1 + (i + 0.5) * w, cy: y - 3 - r - j * (2 * r + 2), r }));
+  }
+  return el('g', { class: 'line-group' }, kids);
+}
+// countBox draws the number a jump lands on in a small rounded box round x, y. Its face is the group inside, which
+// a pop scales without moving the box.
+export const BOX_H = 18;
+export function countBox(x, y, words, compact = false) {
+  const w = boxWidth(words, compact);
+  return el('g', { class: `line-box${compact ? ' line-box-compact' : ''}`, 'data-ref': 'count', transform: `translate(${x} ${y})` }, [
+    el('g', {}, [el('rect', { x: -w / 2, y: -BOX_H / 2, width: w, height: BOX_H, rx: BOX_H / 2 }), el('text', {}, [words])]),
+  ]);
+}

@@ -3,9 +3,9 @@
 // round the point, gaps that open into lines of their own, and label cards for blank marks. The looks stones and
 // stones-on-line draw the frog's stepping stones of the opening pages. A challenge page asks the reader to put the
 // point on a number.
-import { opening, jump, place, pick, open, lay, show as reveal, next, toggleMiddle, estimate as setEstimate, moveStart, resize, writtenOf, backOf, isFree, numbered, standing, posOf, slide, labelKeep, settle as settleMarks, gapsKey, sides, SETTLE, arcsOf, jumpsOf, counts, readoutsOf, measuresOf, readingOf, tensOf, gapsOf, numberAt, markOf, labelled, findsOf, shuffled, isStones, gapOn, labelRows, secondTo, drawLine } from './model.js';
+import { restart, tagRows, toTenWay, boxWidth, countBoxes, STEPS, stepsOf, tenOf, RING_ROOM, runsOf, opening, sizesOf, countOf, groupsOf, startStep, jump, place, pick, open, lay, show as reveal, next, toggleMiddle, estimate as setEstimate, moveStart, resize, writtenOf, backOf, isFree, numbered, standing, posOf, slide, labelKeep, settle as settleMarks, gapsKey, sides, SETTLE, arcsOf, jumpsOf, counts, readoutsOf, measuresOf, readingOf, tensOf, gapsOf, numberAt, markOf, labelled, findsOf, shuffled, isStones, gapOn, labelRows, secondTo, drawLine } from './model.js';
 import { GOALS } from './goals.js';
-import { pointShape, flag, arc, frog, stone, pond, bracket as makeBracket, blankBox, card, house, plaque, van, book, bookmark, BOX, CARD } from './figures.js';
+import { group as makeGroup, backdrop, groupHeight, countBox, BOX_H, pointShape, flag, arc, frog, stone, pond, bracket as makeBracket, blankBox, card, house, plaque, van, book, bookmark, BOX, CARD } from './figures.js';
 import { lens as makeLens, LENS_H } from './lens.js';
 import { svg as el, h, svgPoint } from '../../kit/dom.js';
 import { drag, nudge } from '../../kit/drag.js';
@@ -24,6 +24,7 @@ const LENS_STAYS = 1600; // The lens stays this long after the last jump, in mil
 const STILL = 4; // A press that moves less than this many pixels leaves the point or the card where it is.
 const POLE = 16, FLAG = 24, STACK = 30; // A flag's pole, its box, and how far a second flag over the same place rises.
 const LONG = 11, SHORT = 6; // Half the height of a long mark and of a short mark.
+const TAG_H = 18; // The height of a tag of totals.
 const BOOK_TOP = 34; // The bookmark stands this far above the edge of the book.
 const ARC_Y = -6; // The arcs over the line start this far above it.
 const WHO = ['point', 'second'];
@@ -38,11 +39,20 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
   // finger, glide a jump or a snap on its way, and looking whether the lens shows. On a challenge page target is the
   // draw and goal the challenge's line.
   let base = null, spec = null, s = null, geo = null, parts = null, chips = [], jumps = null, held = null, glide = null, area = { w: 0, h: 0 };
+  // view is the size of the figure's view box, the stage's or a larger one that the stage scales down.
+  let view = { w: 0, h: 0 };
   let looking = false, timer = 0, target = null, goal = null, solved = false, acts = {}, kb = null, drawn = null;
+  // popping holds what the last press added, which pops in once it is drawn: a group, and the box at its landing.
+  let popping = null;
+  // hot holds the links the reader points at, whose parts stay lit as the figure is drawn again.
+  const hot = new Set();
   const int = n => numbers(lang()).int(n);
   const num = (k, st = s) => numberAt(spec, k, st.step);
   new ResizeObserver(() => { const r = svg.getBoundingClientRect(); if (spec && (Math.round(r.width) !== area.w || Math.round(r.height) !== area.h)) build(); }).observe(svg);
 
+  // lensable says whether the lens can show: on a drag of the point, on a drag of the start's ring, or after a jump
+  // that writes no number. A count page whose ring stays put, as a challenge's, never shows it.
+  const lensable = () => !(spec.count || spec.totals) || (spec.start != null && !spec.challenge);
   // wide gives the width of the widest of the words at size 1, measured in the label's own type.
   function wide(words, cls = 'line-label') {
     const probe = el('text', { class: cls, 'font-size': 100 }), widths = [];
@@ -55,8 +65,10 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
   // labels are set to fit all of them.
   // The middle's label shows while its mark does.
   const mid = k => spec.middle && k === gapsOf(spec) / 2;
-  const shown = (k, st = s) => labelled(spec, num(k, st)) || (spec.reveal && solved) || (mid(k) && st.middle);
-  const sized = k => labelled(spec, num(k)) || spec.reveal || mid(k);
+  // reveal is true for every label, or a number whose multiples alone show, as the landings of a count.
+  const revealed = (k, st = s) => spec.reveal === true || (typeof spec.reveal === 'number' && num(k, st) % spec.reveal === 0);
+  const shown = (k, st = s) => labelled(spec, num(k, st)) || (solved && revealed(k, st)) || (mid(k) && st.middle);
+  const sized = k => labelled(spec, num(k)) || revealed(k) || mid(k);
   const street = () => spec.look === 'street';
 
   // layout fits the line to the stage: the gap between marks, the sizes that follow it, and the height of the line
@@ -64,12 +76,12 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
   function layout(W, H) {
     const n = gapsOf(spec), stones = isStones(spec), onLine = spec.look !== 'stones';
     // A blank box at an end of the line keeps its whole width on the stage.
-    const gap = gapOn(W - (spec.blank.length ? BOX.w : 0) - (street() ? 8 : 0), n, stones), x0 = (W - n * gap) / 2;
+    const gap = gapOn(W - (spec.blank.length ? BOX.w : 0) - (street() ? 8 : 0) - (spec.start != null ? 2 * RING_ROOM : 0), n, stones), x0 = (W - n * gap) / 2;
     const big = gap >= 34, r = big ? 11 : 9, arcH = clamp(gap * 0.42, Math.min(10, gap * 1.5), 26);
     // A jump over several gaps rises higher than a jump over one, so its arc does not lie flat along the line.
     const rise = len => len <= 1 ? arcH : Math.min(arcH * (1 + 0.35 * (len - 1)), arcH * 2.5, 48);
     const sw = Math.min(gap * 0.86, 58), fs = Math.min(Math.max(gap * 0.9, 26), 46);
-    let top, bottom, g = { gap, x0, r, arcH, rise, sw, fs, n, x: k => x0 + k * gap, narrow: gap < (spec.look === 'street' ? NARROW_STREET : NARROW) && onLine && !isFree(spec), font: big ? 16 : 14, rows: 1 };
+    let top, bottom, g = { gap, x0, r, arcH, rise, sw, fs, n, x: k => x0 + k * gap, narrow: gap < (spec.look === 'street' ? NARROW_STREET : NARROW) && onLine && !isFree(spec), font: big ? 16 : 14, rows: 1, pole: POLE };
     // A house of the street is about as wide as its gap, and a flag stands over its door number.
     g.houseH = clamp(gap * 1.1, 12, 36); g.flagFrom = street() ? -(g.houseH + 30) : spec.look === 'book' ? -BOOK_TOP : -r;
     if (!onLine) {
@@ -88,10 +100,25 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
       g.arcY = spec.undo ? -(r + 7 + 2) : ARC_Y;
       if (street()) g.labelY = -(g.houseH + 16);
       let y = street() ? 34 : Math.max(g.labelY + g.font / 2 + (g.rows === 2 ? g.font + 3 : 0), spec.blank.length ? g.labelY + BOX.h / 2 : 0) + 6;
-      const most = rise(spec.sizeCtl?.hi ?? spec.size ?? 1);
-      if (spec.jump) { g.downY = y + 6; y = g.downY + most + 6; }
+      const most = rise(Math.max(...sizesOf(spec)) / spec.step);
+      // A challenge that counts one way, which its goal gives as way, keeps no room for arcs and boxes on the other side.
+      const above = spec.way !== -1, below = spec.way !== 1;
+      if (spec.jump) { g.downY = y + 6; if (below) y = g.downY + most + 6; }
+      // A count writes each landing in a box, over the arcs above the line and under the arcs below it, and the count
+      // line under them all. The groups stand over the boxes.
+      let up = -(g.arcY ?? ARC_Y) + most + 4;
+      if (spec.count) { g.boxUp = -(up + BOX_H / 2 + 2); if (above) up += 2 * BOX_H + 8; g.boxDown = y + BOX_H / 2; if (below) y += 2 * BOX_H + 8; g.countY = y + 14; y += 32; }
+      if (!above) up = 8;
+      // The tags of totals stand over the arcs above the line and under the arcs below it, in up to two rows.
+      if (spec.totals) { g.tagUp = -(up + TAG_H / 2 + 2); up += 2 * TAG_H + 8; g.tagDown = y + TAG_H / 2; y += 2 * TAG_H + 8; }
+      if (spec.groups) {
+        g.unit = gap / spec.step; g.groupH = groupHeight(spec.groups, g.unit, Math.max(...sizesOf(spec)));
+        g.groupFoot = -(up + 2); up += g.groupH + (spec.groups === 'socks' ? 6 : 4);
+      }
       if (spec.reading || spec.moved) { g.readingY = y + 22; y += 46; }
       if (spec.written) { g.writtenY = y + 32; y += 64; }
+      // The two steps of making ten stand under the written line.
+      if (spec.written === 'ten') { g.stepsY = y + 8; y += 72; }
       // The line of the jump back stands under the line of the first jump.
       if (spec.undo) { g.backY = y + 12; y += 44; }
       if (spec.open) { g.openTop = y; g.openY = y + 56; y = g.openY + 40; }
@@ -103,9 +130,11 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
       bottom = y;
       // A challenge's point shows its flag once the goal holds, and a find page's once the reader presses Show, with
       // the flag of the number to find over it.
-      const flags = spec.flag || spec.challenge || spec.find != null || spec.estimate != null ? -g.flagFrom + POLE + FLAG + (spec.second != null || spec.find != null || spec.challenge ? STACK : 0) : r;
+      // A flag's pole reaches past the tags of totals, so a flag never covers a tag.
+      g.pole = spec.totals ? Math.max(POLE, g.flagFrom - (g.tagUp - 1.5 * TAG_H - 8)) : POLE;
+      const flags = spec.flag || (spec.challenge && !spec.count) || spec.find != null || spec.estimate != null ? -g.flagFrom + g.pole + FLAG + (spec.second != null || spec.find != null || spec.challenge ? STACK : 0) : r;
       g.lensY = street() ? g.labelY - 14 : -r - 6;
-      top = -Math.max(flags, spec.jump ? -(g.arcY ?? ARC_Y) + most + 4 : 0, g.narrow ? -g.lensY + LENS_H : 0, spec.bracket ? 30 : 0) - 8;
+      top = -Math.max(flags, spec.jump ? up : 0, lensable() ? -g.lensY + LENS_H : 0, spec.bracket ? 30 : 0) - 8;
       if (stones) {
         // The stones stand over the line, each over the mark of its number, with the frog on the stone over the point.
         g.water = [0, -(spec.jump ? arcH + 18 : 20)];
@@ -113,7 +142,7 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
         top = g.stoneY - fs - 8;
       }
     }
-    const tall = bottom - top;
+    const tall = g.tall = bottom - top;
     g.y0 = tall < H ? (H - tall) / 2 - top : 8 - top;
     return g;
   }
@@ -122,13 +151,19 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     const r = svg.getBoundingClientRect(); area = { w: Math.round(r.width), h: Math.round(r.height) };
     fx.stop(); held = null; glide = null; kb = null;
     if (!area.w || !area.h) { geo = null; parts = null; svg.replaceChildren(); refresh(); return; } // A phone is showing the text.
-    svg.setAttribute('viewBox', `0 0 ${area.w} ${area.h}`);
+    // A figure taller than the stage, such as a challenge's count played back over a phone's text card, is drawn on a
+    // larger view that the stage scales down, so all of it shows.
+    let g = layout(area.w, area.h);
+    view = { w: area.w, h: area.h };
+    for (let i = 0; i < 2 && g.tall + 16 > view.h; i++) { const k = (g.tall + 16) / area.h; view = { w: area.w * k, h: area.h * k }; g = layout(view.w, view.h); }
+    svg.setAttribute('viewBox', `0 0 ${view.w} ${view.h}`);
     svg.replaceChildren();
-    const g = geo = layout(area.w, area.h), y0 = g.y0, nodes = [], onLine = spec.look !== 'stones';
+    geo = g;
+    const y0 = g.y0, nodes = [], onLine = spec.look !== 'stones';
     parts = { points: {}, flags: {}, labels: new Map(), marks: new Map(), cards: [] };
     if (isStones(spec)) {
       const [wy1, wy2] = g.water;
-      nodes.push(...pond(g.x(0) + g.gap * 0.45, Math.min(g.x(g.n) + g.gap * 0.6, area.w - 6), y0 + wy1, y0 + wy2, g.x(0) + g.gap * 0.42));
+      nodes.push(...pond(g.x(0) + g.gap * 0.45, Math.min(g.x(g.n) + g.gap * 0.6, view.w - 6), y0 + wy1, y0 + wy2, g.x(0) + g.gap * 0.42));
       for (let k = 1; k <= g.n; k++) nodes.push(stone(g.x(k), y0 + g.stoneY, g.sw, int(k), Math.min(g.font, g.sw * 0.5)));
       if (onLine) for (let k = 0; k <= g.n; k++) nodes.push(el('line', { class: 'line-guide', x1: g.x(k), x2: g.x(k), y1: y0 + wy2 + 2, y2: y0 - 14 }));
     }
@@ -166,7 +201,19 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     if (spec.bracket) { parts.bracket = makeBracket(); nodes.push(parts.bracket.el); }
     parts.arcs = el('g', { class: 'line-arcs', 'data-ref': 'jumps' });
     nodes.push(parts.arcs);
-    if (spec.reading || spec.moved) { parts.reading = el('text', { class: 'line-reading', 'data-ref': spec.moved ? 'gaps' : 'reading', x: area.w / 2, y: y0 + g.readingY }); nodes.push(parts.reading); }
+    if (spec.groups) {
+      const back = backdrop(spec.groups, g.x(0), g.x(g.n), y0 + g.groupFoot, g.unit, spec.sized ? spec.size : spec.step, g.groupH);
+      parts.groups = el('g', { class: 'line-groups' }); parts.groupsKey = null;
+      nodes.push(...[back, parts.groups].filter(Boolean));
+    }
+    if (spec.totals) { parts.tags = el('g', { class: 'line-tags' }); parts.tagsKey = null; }
+    if (spec.count) {
+      parts.boxes = el('g', { class: 'line-boxes', 'aria-hidden': 'true' }); parts.boxesKey = null;
+      // The count line is a live region, so a screen reader says each number the count adds.
+      parts.count = el('text', { class: 'line-count', 'data-ref': 'count', x: view.w / 2, y: y0 + g.countY, 'aria-live': 'polite' });
+      nodes.push(parts.boxes, parts.count);
+    }
+    if (spec.reading || spec.moved) { parts.reading = el('text', { class: 'line-reading', 'data-ref': spec.moved ? 'gaps' : 'reading', x: view.w / 2, y: y0 + g.readingY }); nodes.push(parts.reading); }
     if (spec.moved) nodes.push(...handles());
     const layer = el('g', { class: 'line-points' });
     if (isStones(spec)) { parts.frog = el('g', { 'data-ref': spec.look === 'stones' ? 'point' : null }, [frog(g.fs)]); layer.append(parts.frog); }
@@ -188,14 +235,23 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     nodes.push(...['find', 'second', 'point'].filter(w => parts.flags[w]).map(w => parts.flags[w].el));
     if (spec.start != null) nodes.push(ring());
     nodes.push(layer);
+    // The tags stand over the points, so a flag's pole passes behind them.
+    if (parts.tags) nodes.push(parts.tags);
     if (spec.written) { parts.written = null; parts.writtenOrder = null; parts.writtenAt = el('g', { class: 'line-written' }); nodes.push(parts.writtenAt); }
     if (spec.undo) {
       parts.back = writtenLine({ refs: { b: 'size', c: 'start' }, cls: { c: 'line-c-point' } });
-      parts.back.at(area.w / 2, y0 + g.backY); nodes.push(parts.back.el);
+      parts.back.at(view.w / 2, y0 + g.backY); nodes.push(parts.back.el);
     } else parts.back = null;
+    // The steps of making ten: the line to the ten, and under it the line of the rest.
+    parts.steps = null;
+    if (spec.written === 'ten') {
+      parts.steps = { 'to-ten': writtenLine({ step: true }), rest: writtenLine({ step: true }) };
+      parts.steps['to-ten'].at(view.w / 2, y0 + g.stepsY); parts.steps.rest.at(view.w / 2, y0 + g.stepsY + 36);
+      nodes.push(parts.steps['to-ten'].el, parts.steps.rest.el);
+    }
     if (parts.keys) nodes.push(...parts.keys);
     if (spec.cards) nodes.push(cards());
-    if (g.narrow) { parts.lens = makeLens(); nodes.push(parts.lens.el); }
+    if (g.narrow && lensable()) { parts.lens = makeLens(); nodes.push(parts.lens.el); }
     svg.replaceChildren(...nodes);
     paint();
   }
@@ -345,7 +401,7 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     parts.handles = new Map(); parts.keys = [];
     // A mark stops where its label's drawn box would come closer than 10px to its neighbour's. Half a pixel on each
     // side covers the text landing on fractions of a pixel.
-    const keep = labelKeep(spec, area.w, j => (parts.labels.get(j)?.getBBox().width ?? 0) + 1);
+    const keep = labelKeep(spec, view.w, j => (parts.labels.get(j)?.getBBox().width ?? 0) + 1);
     const out = [];
     for (let k = 1; k < g.n; k++) {
       const band = el('rect', { class: 'line-band', y: top, height: h }), node = el('g', { class: 'line-handle', 'data-mark': k }, [band]);
@@ -370,8 +426,8 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     return out;
   }
   // ring draws the start of the jumps: a ring in the point's colour round its mark, larger than the point, with a
-  // touch area about 44px across. A drag or the arrow keys move it one mark at a time and carry the point and its
-  // arcs along. The start of a challenge stays where it is.
+  // touch area about 44px across. A drag or the arrow keys move it one mark at a time, or a whole group at a time, and
+  // carry the point and its arcs along. The start of a challenge stays where it is.
   function ring() {
     const fixed = !!spec.challenge;
     const node = el('g', { class: `line-start line-c-point${fixed ? '' : ' line-moves'}`, 'data-ref': 'start', tabindex: fixed ? null : 0, role: fixed ? null : 'slider', 'aria-label': T('start'), 'aria-valuemin': num(0), 'aria-valuemax': num(geo.n) }, [
@@ -383,10 +439,11 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     drag(node, {
       point: e => svgPoint(svg, e),
       start() { settle(); held = { start: true }; },
-      move(p) { if (held?.start) to(Math.round(clamp((p.x - geo.x0) / geo.gap, 0, geo.n))); },
-      drop() { held = null; paint(); },
+      // The lens shows the marks round the start while the reader drags it, as it does for the point.
+      move(p) { if (held?.start) { look(true); to(clamp((p.x - geo.x0) / geo.gap, 0, geo.n)); } },
+      drop() { if (held?.start) look(false); held = null; paint(); },
     });
-    nudge(node, { step(dx) { if (dx) to(s.base + dx); } });
+    nudge(node, { step(dx) { if (dx) to(s.base + dx * startStep(spec, s)); } });
     return node;
   }
   const onMark = who => who === 'second' ? s.second : s.at;
@@ -415,7 +472,9 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     if (!next) return;
     // Each press of an undo page draws a new arc, the jump back or a new first jump.
     const from = geo ? xm(s.at) : null, adds = spec.undo || jumpsOf(next) > jumpsOf(s);
-    s = next; look(false);
+    popping = adds && spec.count ? { group: dir > 0, box: true } : null;
+    // A count writes each landing in its box and the count line, and totals tag the runs, so their jumps need no lens.
+    s = next; if (!spec.count && !spec.totals) look(false);
     if (geo) go({ who: 'point', from, to: xm(s.at), hop: isStones(spec), adds }, 320);
     else refresh();
   }
@@ -451,9 +510,13 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     const arcs = arcsOf(st).flatMap((a, i, all) => {
       const down = a.dir < 0, y = y0 + (down ? g.downY : g.arcY), part = arc(xm(a.from, st), xm(a.to, st), y, g.rise(Math.abs(a.to - a.from)), down);
       if (glide?.adds && i === all.length - 1) { part.path.setAttribute('stroke-dasharray', '1 1'); part.path.setAttribute('stroke-dashoffset', 1 - glide.o.t); part.head.setAttribute('opacity', glide.o.t > 0.9 ? 1 : 0); }
+      // On a page of written: ten the arcs to the ten and the arcs after it answer the links to-ten and rest.
+      const ten = tenOf(spec, st);
+      if (ten) { const k = Math.abs(numberAt(spec, a.to, st.step) - ten.start); part.path.setAttribute('data-ref', k <= ten.toTen ? 'to-ten' : 'rest'); }
       return g.narrow ? [part.path] : [part.path, part.head];
     });
     parts.arcs.replaceChildren(...arcs);
+
     const at = {};
     for (const who of Object.keys(parts.points)) {
       const p = where(who), n = num(who === 'second' ? st.second : st.at);
@@ -476,12 +539,12 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     // A second flag that would cover the first stands one place higher. A challenge's flag shows while the goal holds.
     // Show reveals the number at the point on its flag, or on the van, and a flag over the place of the number to find.
     const fl = parts.flags, from = y0 + g.flagFrom, near = (who, x, words) => fl.point && Math.abs(at.point.x - x) < (fl.point.width(at.point.words) + fl[who].width(words)) / 2 + 4;
-    if (fl.point) { fl.point.set(at.point.words, from, POLE); fl.point.el.setAttribute('display', spec.flag || ((solved || st.shown) && numbered(spec) && spec.challenge?.goal !== 'jump-to') ? 'inline' : 'none'); }
-    if (fl.second) fl.second.set(at.second.words, from, POLE + (near('second', at.second.x, at.second.words) ? STACK : 0));
+    if (fl.point) { fl.point.set(at.point.words, from, g.pole); fl.point.el.setAttribute('display', spec.flag || ((solved || st.shown) && numbered(spec) && spec.challenge?.goal !== 'jump-to' && !spec.count) ? 'inline' : 'none'); }
+    if (fl.second) fl.second.set(at.second.words, from, g.pole + (near('second', at.second.x, at.second.words) ? STACK : 0));
     if (fl.find) {
       const n = spec.challenge ? target.target : findsOf(spec)[st.find], open = st.shown || (solved && goalFlags());
       at.find = { x: g.x(markOf(spec, n, st.step)), words: int(n) };
-      fl.find.set(at.find.words, from, POLE + (open && near('find', at.find.x, at.find.words) ? STACK : 0));
+      fl.find.set(at.find.words, from, g.pole + (open && near('find', at.find.x, at.find.words) ? STACK : 0));
       fl.find.el.setAttribute('display', open ? 'inline' : 'none');
     }
     if (parts.van) parts.van.say(st.shown ? at.point.words : null);
@@ -492,7 +555,10 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     if (spec.reveal) for (const [k, m] of parts.marks) { const long = shown(k, st), half = long ? LONG : SHORT; m.setAttribute('class', `line-mark${long ? '' : ' line-short'}`); m.setAttribute('y1', y0 - half); m.setAttribute('y2', y0 + half); }
     for (const who of Object.keys(fl)) fl[who].el.setAttribute('transform', `translate(${at[who].x} 0)`);
     // The labels a challenge keeps back show once its goal holds. The bracket lights the labels of its two tens.
-    const tens = spec.bracket && st.at !== null ? tensOf(spec, st) : null, lit = tens ? [tens.before, tens.after] : [];
+    const tens = spec.bracket && st.at !== null ? tensOf(spec, st) : null, lit = tens ? [tens.before, tens.after] : spec.count && counted() ? countOf(spec, st) : [];
+    if (parts.groups) drawGroups(st);
+    if (parts.boxes) drawCount(st);
+    if (parts.tags) drawTags(st);
     for (const [k, t] of parts.labels) if (t.tagName === 'text') { t.setAttribute('display', shown(k, st) ? 'inline' : 'none'); t.classList.toggle('line-lit', lit.includes(num(k, st))); }
     if (parts.bracket) parts.bracket.set(tens ? g.x((tens.before - spec.from) / spec.step) : null, tens ? g.x((tens.after - spec.from) / spec.step) : null, y0 - g.r - 4);
     if (parts.gaps) drawOpen(st);
@@ -502,7 +568,7 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
       parts.lens.show(show);
       if (show) {
         const x = at.point.x;
-        parts.lens.at(x, y0 + g.lensY, 4, area.w - 4);
+        parts.lens.at(x, y0 + g.lensY, 4, view.w - 4);
         parts.lens.draw((x - g.x0) / g.gap, g.n, k => shown(k, st) ? int(num(k, st)) : null, arcsOf(st), street());
       }
     }
@@ -515,12 +581,13 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
       if (parts.writtenOrder !== order) {
         const cls = Object.fromEntries(Object.entries(ids).filter(([, id]) => id === 'start' || id === 'second').map(([role, id]) => [role, id === 'start' ? 'line-c-point' : 'line-c-second']));
         parts.written = writtenLine({ refs: ids, cls }); parts.writtenOrder = order;
-        parts.writtenAt.replaceChildren(parts.written.el); parts.written.at(area.w / 2, y0 + g.writtenY);
+        parts.writtenAt.replaceChildren(parts.written.el); parts.written.at(view.w / 2, y0 + g.writtenY);
       }
       parts.written.set(spec.challenge && !solved ? null : w, int);
     }
     parts.back?.set(backOf(spec, st), int);
-    if (parts.reading) fit(parts.reading, spec.moved ? T(gapsKey(st)) : words(st), area.w - 24);
+    if (parts.steps) { const lines = stepsOf(spec, st); for (const [k, l] of Object.entries(parts.steps)) l.set(lines?.[k] ?? null, int); }
+    if (parts.reading) fit(parts.reading, spec.moved ? T(gapsKey(st)) : words(st), view.w - 24);
     // The marks, their labels and their touch bands stand where the marks stand.
     if (spec.moved) {
       for (const [k, m] of parts.marks) { m.setAttribute('x1', xm(k, st)); m.setAttribute('x2', xm(k, st)); parts.labels.get(k)?.setAttribute('x', xm(k, st)); }
@@ -530,10 +597,76 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
         h.g.setAttribute('aria-valuetext', T(sides(st, k)));
       }
     }
+    // A link the reader points at keeps every part lit as the figure is drawn again: its arcs, boxes and step lines.
+    for (const id of hot) for (const part of svg.querySelectorAll(`[data-ref="${id}"]`)) part.classList.add('line-hot');
     if (jumps) { jumps.left.disabled = !jump(spec, s, -1); jumps.right.disabled = !jump(spec, s, 1); }
     if (acts.show) acts.show.disabled = s.shown;
     if (acts.next) acts.next.disabled = !s.shown;
     acts.middle?.setAttribute('aria-pressed', s.middle);
+  }
+  // drawGroups draws the groups over the line again when they change, and pops in the group a jump added.
+  function drawGroups(st) {
+    const all = groupsOf(spec, st), key = JSON.stringify(all);
+    if (parts.groupsKey === key) return;
+    parts.groupsKey = key;
+    const g = geo, y = g.y0 + g.groupFoot, x = n => g.x(markOf(spec, n, st.step));
+    const name = n => T(`group-${spec.groups}-${n.size}`);
+    let whole = 0;
+    const els = all.map(n => {
+      const e = makeGroup(spec.groups, n.size, x(n.from), x(n.to), y, g.unit, g.groupH, { gone: n.gone, odd: !n.loose && whole++ % 2 === 1 });
+      e.setAttribute('role', 'img'); e.setAttribute('aria-label', n.gone ? T('group-gone', name(n)) : name(n));
+      if (!n.gone) e.setAttribute('data-ref', n.loose ? 'left-over' : 'groups');
+      return e;
+    });
+    parts.groups.replaceChildren(...els);
+    if (popping?.group && moving() && els.length) motion.pop(els.at(-1));
+    if (popping) popping.group = false;
+  }
+  // drawTags writes over each run of jumps of one size what it adds or takes away, "+20" or "−3", over the middle of
+  // the run. A tag that would come within 4px of the tag before stands one row further from the line, and the newest
+  // tag pops in with its run's first jump.
+  function drawTags(st) {
+    const runs = runsOf(spec, st), key = runs.map(r => `${r.from}:${r.to}:${r.n}`).join('|');
+    if (parts.tagsKey === key) return;
+    const added = runs.length > (parts.tagsKey?.split('|').filter(Boolean).length ?? 0);
+    parts.tagsKey = key;
+    const g = geo, items = runs.map(r => { const words = `${r.dir > 0 ? '+' : '−'}${int(r.n)}`; return { words, x: (xm(r.from, st) + xm(r.to, st)) / 2, w: boxWidth(words), dir: r.dir }; }), rows = tagRows(items);
+    const tags = runs.map((r, i) => {
+      const { words, x, w } = items[i], y = g.y0 + (r.dir > 0 ? g.tagUp - rows[i] * (TAG_H + 4) : g.tagDown + rows[i] * (TAG_H + 4));
+      // A screen reader hears each run as the jumps it covers and the number it adds or takes away.
+      const name = T(r.dir > 0 ? 'tag-plus' : 'tag-minus', { a: int(num(r.from, st)), b: int(num(r.to, st)), n: int(r.n) });
+      return el('g', { class: 'line-tag', role: 'img', 'aria-label': name, transform: `translate(${x} ${y})` }, [el('g', { 'aria-hidden': 'true' }, [el('rect', { x: -w / 2, y: -TAG_H / 2, width: w, height: TAG_H, rx: 3 }), el('text', {}, [words])])]);
+    });
+    parts.tags.replaceChildren(...tags);
+    if (added && moving() && tags.length) motion.pop(tags.at(-1).firstElementChild);
+  }
+  // A challenge keeps its count back until its goal holds.
+  const counted = () => !spec.challenge || solved;
+  // drawCount writes the number at each landing in a box and the count line. The newest box waits while the point is
+  // on its way and pops in as it lands. A box that would come within 4px of a newer one hides.
+  function drawCount(st) {
+    for (const part of [parts.boxes, parts.count]) part.setAttribute('display', counted() ? 'inline' : 'none');
+    const nums = countOf(spec, st), arcs = arcsOf(st), coming = !!glide?.adds, key = `${nums}|${arcs.map(a => a.dir)}|${coming}|${counted()}`;
+    if (parts.boxesKey === key) return;
+    parts.boxesKey = key;
+    const g = geo, kept = [], boxes = [];
+    const shown = countBoxes(arcs.map((a, i) => ({ words: int(nums[i]), x: xm(a.to, st), from: xm(a.from, st), len: Math.abs(a.to - a.from), down: a.dir < 0 })));
+    for (const i of shown.kept) {
+      // A raised box stands one row further from the line than the boxes it would crowd.
+      const lift = shown.raised.includes(i) ? (arcs[i].dir < 0 ? 1 : -1) * (BOX_H + 2) : 0;
+      const b = countBox(xm(arcs[i].to, st), g.y0 + (arcs[i].dir < 0 ? g.boxDown : g.boxUp) + lift, int(nums[i]), shown.compact);
+      if (i === nums.length - 1) { b.classList.add('line-box-new'); if (coming) b.setAttribute('opacity', 0); }
+      boxes.push(b);
+    }
+    parts.boxes.replaceChildren(...boxes);
+    if (!coming && popping?.box && moving() && shown.kept.at(-1) === nums.length - 1) motion.pop(boxes.at(-1).firstElementChild);
+    if (!coming && popping) popping = null;
+    // The count line lists the numbers in order, with the newest in bold.
+    const t = parts.count;
+    t.replaceChildren(...nums.flatMap((n, i) => [...(i ? [', '] : []), el('tspan', { class: i === nums.length - 1 ? 'line-count-new' : null }, [int(n)])]));
+    t.style.fontSize = '';
+    const long = nums.length ? t.getComputedTextLength() : 0, room = view.w - 24;
+    if (long > room) t.style.fontSize = `${Math.max(11, 18 * room / long)}px`;
   }
   // fit writes the line of words and makes its type smaller where it would run past the stage's sides.
   function fit(text, said, room) {
@@ -546,10 +679,11 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
 
   // goalWords writes a goal's hint or note: its string with its numbers in the page's language, and the calculation of
   // jump-to as the kit writes it.
-  const goalWords = ({ key, vars }) => T(key, { ...Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, int(v)])), calc: target?.sign ? writeWords({ a: target.start, sign: target.sign, b: target.n, open: true }, int) : '' });
+  const goalWords = ({ key, vars }) => T(key, { ...Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, Array.isArray(v) ? v.map(int).join(', ') : int(v)])), calc: target?.sign ? writeWords({ a: target.start, sign: target.sign, b: target.n, open: true }, int) : '' });
 
   // holds asks the page's goal whether the point is on the target, once the reader has pressed Check.
-  const holds = () => goal ? GOALS[spec.challenge.goal].holds({ checked: s.checked, point: num(s.at) }, spec, spec.challenge, target) : { done: false };
+  // A goal that counts from the start keeps the note of the Check that sent the jumps back, until the next jump.
+  const holds = () => !goal ? { done: false } : s.checked && s.missed ? { done: false, note: s.missed } : GOALS[spec.challenge.goal].holds({ checked: s.checked, point: num(s.at), jumps: jumpsOf(s) }, spec, spec.challenge, target);
 
   // refresh writes every value that follows the figure, in the readouts, the challenge's line and the text. Every
   // goal speaks with the line and the notes of place.
@@ -557,15 +691,20 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     const st = now(), c = counts(spec, st), ids = measuresOf(spec), w = writtenOf(spec, st), back = backOf(spec, st);
     // A line not yet made, such as the first jump of an undo page before a press, reads a dash.
     const line = (l, wording) => !l ? DASH : wording ? writeReading(l, int, T) : writeWords(l, int);
-    const value = id => id === 'gaps' ? T(gapsKey(st)) : id === 'written' ? line(w) : id === 'reading' ? (spec.written ? line(w, true) : words(st)) : id === 'written-back' ? line(back) : id === 'reading-back' ? line(back, true) : c[id] === null ? DASH : int(c[id]);
+    const listed = () => { const c = countOf(spec, st); return c.length ? c.map(int).join(', ') : DASH; };
+    const steps = stepsOf(spec, st), step = id => line(steps?.[id.replace(/^(written|reading)-/, '')], id.startsWith('reading'));
+    const value = id => STEPS.includes(id) ? step(id) : id === 'count' ? listed() : id === 'gaps' ? T(gapsKey(st)) : id === 'written' ? line(w) : id === 'reading' ? (spec.written ? line(w, true) : words(st)) : id === 'written-back' ? line(back) : id === 'reading-back' ? line(back, true) : c[id] === null ? DASH : int(c[id]);
     const shows = id => id === 'placed' ? T('placed-of', { n: int(c.placed), all: int(spec.blank.length) }) : value(id);
+    // The jumps to the ten before take it down to ten.
+    const toTen = chips.find(k => k.id === 'to-ten');
+    if (toTen) toTen.name(T(toTenWay(spec, st) < 0 ? 'take-to-ten' : 'to-ten'));
     for (const k of chips) if (k.set(shows(k.id)) && moving() && !held) motion.flash(k.el);
     if (goal) {
       const r = holds();
       // A goal with a done line of its own says it, such as place-unmarked, which holds near the number.
       // jump-to names its calculation without the answer, from the kit's written line, and has notes of its own.
       const name = spec.challenge.goal, says = { target: int(target.target) }, jumpTo = name === 'jump-to';
-      const asks = jumpTo ? T('goal-jump', { start: int(target.start), calc: writeWords({ a: target.start, sign: target.sign, b: target.n, open: true }, int) }) : T(`goal-${name}`, says) ?? T('goal-place', says);
+      const own = GOALS[name].goal, asks = own ? goalWords(own(target)) : jumpTo ? T('goal-jump', { start: int(target.start), calc: writeWords({ a: target.start, sign: target.sign, b: target.n, open: true }, int) }) : T(`goal-${name}`, says) ?? T('goal-place', says);
       goal.say(r.done ? T(`goal-${name}-done`, says) ?? T('goal-place-done', says) : asks);
       if (goal.show(r.done, r.note ? goalWords(GOALS[name].note(target, r.note, { point: num(s.at) })) : undefined) && moving() && parts?.points.point) motion.pop(parts.points.point.lastElementChild);
     }
@@ -584,8 +723,10 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     const ctls = [];
     // A pick of the step keeps the gaps, the point's mark and its jumps, and writes every label again.
     if (spec.stepCtl) ctls.push(segment({ id: 'step', label: T('step'), items: spec.stepCtl.items.map(v => [v, int(v)]), value: s.step, pick: v => { s = pick(s, Number(v)); build(); } }));
-    // The size of a jump steps, which clears the jumps and puts the point on the start.
-    if (spec.sizeCtl) ctls.push(stepper({ id: 'size', label: T('size'), min: spec.sizeCtl.lo, max: spec.sizeCtl.hi, value: s.size, write: int, change: v => { settle(); s = resize(s, v); paint(); } }));
+    // A change of the size clears the jumps and puts the point on the start, or with mixed keeps the jumps made.
+    const size = v => { settle(); s = resize(s, Number(v), spec.mixed); paint(); };
+    if (spec.sizeCtl?.kind === 'segment') ctls.push(segment({ id: 'size', label: T('size'), items: spec.sizeCtl.items.map(v => [v, int(v)]), value: s.size, pick: size }));
+    else if (spec.sizeCtl) ctls.push(stepper({ id: 'size', label: T('size'), min: spec.sizeCtl.lo, max: spec.sizeCtl.hi, value: s.size, write: int, change: size }));
     if (jumps) ctls.push(h('div', { class: 'line-jumps' }, [jumps.left, jumps.right]));
     // Middle draws the middle's mark and takes it away. Show reveals where the number to find is, and Next asks for
     // the next number of the list once the reader has seen this one.
@@ -606,7 +747,14 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
     if (spec.challenge) {
       const name = spec.challenge.goal;
       goal = goalRow({ T, motion: moving() ? motion : null, hint: on => on ? goalWords(GOALS[name].hint(target, spec)) : null, another: () => { deal(); drawPanel(); build(); } });
-      ctls.push(check({ T, press: () => { if (!s.checked) { s = { ...s, checked: true }; paint(); } } }));
+      ctls.push(check({ T, press: () => {
+        if (s.checked) return;
+        settle(); s = { ...s, checked: true, missed: null };
+        // A wrong Check on a goal that counts takes the jumps back to the start.
+        const r = holds();
+        if (!r.done && GOALS[name].restarts) s = restart(s, r.note);
+        paint();
+      } }));
     }
     // A find page shows the number to place in a Find readout of its own, before the readouts it names.
     const ids = [...new Set([...(spec.find != null ? ['find'] : []), ...spec.readout])].filter(id => readoutsOf(spec).includes(id));
@@ -631,16 +779,20 @@ export default function line({ host, stage, panel, T, lang, moving, motion }) {
 
   function point(id, on) {
     if (!spec) return;
+    if (on) hot.add(id); else hot.delete(id);
     for (const part of svg.querySelectorAll(`[data-ref="${id}"]`)) part.classList.toggle('line-hot', on);
     parts?.written?.light(id, on, ['written', 'reading']);
     parts?.back?.light(id, on, ['written-back', 'reading-back']);
+    for (const [k, l] of Object.entries(parts?.steps ?? {})) l.light(id, on, [`written-${k}`, `reading-${k}`]);
     for (const part of panel.querySelectorAll('[data-ref]')) part.classList.toggle('hot', on && part.dataset.ref === id);
   }
 
   return {
-    show(page) { fx.stop(); base = page; target = null; drawn = null; held = null; glide = null; deal(); drawPanel(); build(); },
+    show(page) { fx.stop(); hot.clear(); base = page; target = null; drawn = null; held = null; glide = null; popping = null; deal(); drawPanel(); build(); },
     hide() { fx.stop(); clearTimeout(timer); base = null; spec = null; geo = null; parts = null; held = null; glide = null; goal = null; svg.replaceChildren(); },
     point,
+    // A challenge asks for a number, a count page for the numbers of its jumps, and the other pages move the point.
+    lead: () => T(spec?.challenge ? 'lead-challenge' : spec?.count ? 'lead-count' : 'lead'),
     lang() { if (!spec) return; const was = goal; drawPanel(); goal?.keep(was); build(); },
   };
 }

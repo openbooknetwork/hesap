@@ -21,6 +21,11 @@ hesap_written-minus: "{a} minus {b} is equal to {c}"
 hesap_written-plus-open: "{a} plus {b}"
 hesap_written-minus-open: "{a} minus {b}"
 hesap_facts: Facts of the family
+hesap_to-ten: Makes ten
+hesap_take-to-ten: Down to ten
+hesap_rest: The rest
+hesap_ten-more: Ten more
+hesap_ten-less: Ten less
 counters_lead: "Tap or drag the counters and watch the numbers change."
 counters_whole: Whole
 counters_first: First part
@@ -197,8 +202,6 @@ counters_add-shelf-reading-left: Jars left in words
 counters_add-shelf-crate: Sold in the
 counters_add-shelf-jar: Jar on the shelf
 counters_add-sold-jar: "Jar {x} in the crate"
-counters_add-to-ten: Makes ten
-counters_add-rest: The rest
 counters_add-seedling: Seedling
 counters_add-sprout: Sprout
 counters_add-seed-waiting: Seed in the packet
@@ -216,7 +219,6 @@ counters_note-steps-to-ten-more: "{x} and {y} make more than {second}, so make t
 counters_note-steps-to-ten-less: "{x} and {y} make less than {second}, so make the rest greater."
 counters_hint-steps-to-ten-plus: "First work out how many {first} needs to make 10, and set that. Then set what is left of the {second}."
 counters_hint-steps-to-ten-minus: "First work out how many to take away to bring {first} down to 10, and set that. Then set what is left of the {second}."
-counters_add-take-to-ten: Down to ten
 counters_goal-steps-to-ten-minus: "Split the {second} in {calc} into the part that takes {first} down to ten and the rest, then press Check."
 counters_add-shelf-left: Left
 counters_add-family-first: First part
@@ -283,6 +285,193 @@ counters_note-bar-for-two-parts-under: "{greater} and {less} make more than {n}.
 counters_note-bar-for-two-whole-over: "{less} and {n} make more than {greater}."
 counters_note-bar-for-two-whole-under: "{less} and {n} make less than {greater}."
 counters_hint-bar-for-two: "A family holds a whole and two parts. Use {greater} and {less} as the two parts and add them, or use {greater} as the whole and {less} as a part and find the missing part."
+counters_bt-number: Number
+counters_bt-tens: Tens
+counters_bt-ones: Ones
+counters_bt-count: Last number said
+counters_bt-bundle: Bundle ten ones
+counters_bt-mix: Mix up the blocks
+counters_bt-rod: Rod
+counters_bt-cube: Cube
+counters_bt-supply: Blocks to use
+counters_jar-number: Pencils
+counters_jar-tens: Bundles
+counters_jar-ones: Pencils in the jar
+counters_jar-bundle: Tie a bundle
+counters_bt-name: Number name
+counters_bt-tens-and-ones: Tens and ones
+counters_bt-tao-one-one: "{tens} ten and {ones} one"
+counters_bt-tao-one-many: "{tens} ten and {ones} ones"
+counters_bt-tao-many-one: "{tens} tens and {ones} one"
+counters_bt-tao-many-many: "{tens} tens and {ones} ones"
+counters_bt-head-tens: Tens
+counters_bt-head-ones: Ones
+counters_bt-column-tens-one: "Tens column, 1 rod"
+counters_bt-column-tens-many: "Tens column, {n} rods"
+counters_bt-column-ones-one: "Ones column, 1 cube"
+counters_bt-column-ones-many: "Ones column, {n} cubes"
+counters_bt-tens-digit: Tens digit
+counters_bt-ones-digit: Ones digit
+counters_bt-tens-value: Value of the tens
+counters_bt-ones-value: Value of the ones
+counters_bt-swap: Swap the digits
+counters_bt-found: Ways found
+counters_bt-list-name-one: "Ways found, 1 row"
+counters_bt-list-name-many: "Ways found, {n} rows"
+counters_florist-head-tens: Bunches
+counters_florist-head-ones: Roses
+counters_florist-column-tens-one: "Bucket, 1 bunch"
+counters_florist-column-tens-many: "Bucket, {n} bunches"
+counters_florist-column-ones-one: "Jug, 1 rose"
+counters_florist-column-ones-many: "Jug, {n} roses"
+counters_florist-tens: Bunches
+counters_florist-ones: Roses in the jug
+counters_florist-number: Roses
+counters_florist-bundle: Tie a bunch
+counters_shop-head-tens: Packs
+counters_shop-head-ones: Pencils
+counters_shop-column-tens-one: "Packs in the tray, 1 pack"
+counters_shop-column-tens-many: "Packs in the tray, {n} packs"
+counters_shop-column-ones-one: "Pencils in the tray, 1 pencil"
+counters_shop-column-ones-many: "Pencils in the tray, {n} pencils"
+counters_shop-tens: Packs
+counters_shop-ones: Pencils
+counters_shop-number: Pencils in the tray
+counters_shop-tray: Tray
+counters_shop-supply-tens: Packs on the shelf
+counters_shop-supply-ones: Pencils on the shelf
+counters_shop-order: Order
+counters_shop-shelf: Shelf
+counters_shop-rod: Pack
+counters_shop-cube: Pencil
+counters_bt-rods-one: "{n} rod"
+counters_bt-rods-many: "{n} rods"
+counters_bt-cubes-one: "{n} cube"
+counters_bt-cubes-many: "{n} cubes"
+counters_bt-ones-one: "{n} one"
+counters_bt-ones-many: "{n} ones"
+counters_goal-build-number: "Build {number} with rods and cubes, then press Check."
+counters_hint-build-number: "{number} is {tao}. Put {rods} in the tens column and {cubes} in the ones column."
+counters_goal-show-with-ones: "Show {number} with {ones} ones, then press Check."
+counters_note-show-with-ones-fewer: "The ones column holds {held}, and you need {ones}. Break a ten to get more ones."
+counters_note-show-with-ones-more: "The ones column holds {held}, and you need {ones}. Bundle ten ones into a ten."
+counters_hint-show-with-ones-one: "{ones} ones are {digitOnes} and 10 more. Break 1 ten into ten ones."
+counters_hint-show-with-ones-two: "{ones} ones are {digitOnes} and 20 more. Break 2 tens, each into ten ones."
+counters_done-show-with-ones: "{number} is {first}, and also {second}."
+counters_done-build-number: "{number} is {tao}."
+counters_goal-fill-order-one: "A customer asks for {order} pencils, and the shelf has only 1 pack. Fill the order, then press Check."
+counters_goal-fill-order-many: "A customer asks for {order} pencils, and the shelf has only {packs} packs. Fill the order, then press Check."
+counters_hint-fill-order-one: "The 1 pack makes 10. {order} needs {rest} more, so put the pack and {rest} pencils in the tray."
+counters_hint-fill-order-many: "The {packs} packs make {value}. {order} needs {rest} more, so put the {packs} packs and {rest} pencils in the tray."
+counters_done-fill-order-one: "1 pack and {pencils} pencils make {order} pencils."
+counters_done-fill-order-many: "{tens} packs and {pencils} pencils make {order} pencils."
+counters_bt-wait: Blocks waiting to join
+counters_bakery-head-tens: Packets
+counters_bakery-head-ones: Biscuits
+counters_bakery-column-tens-one: "Packets, 1 packet"
+counters_bakery-column-tens-many: "Packets, {n} packets"
+counters_bakery-column-ones-one: "Biscuits, 1 biscuit"
+counters_bakery-column-ones-many: "Biscuits, {n} biscuits"
+counters_bakery-tens: Packets
+counters_bakery-ones: Biscuits
+counters_bakery-number: Biscuits in all
+counters_bakery-waiting: On the baking tray
+counters_bakery-wait: Baking tray
+counters_bakery-bundle: Fill a packet
+counters_bakery-rod: Packet
+counters_bakery-cube: Biscuit
+counters_bt-second-tens: Tens added
+counters_bt-second-ones: Ones added
+counters_bt-tens-one: "{n} ten"
+counters_bt-tens-many: "{n} tens"
+counters_goal-add-to-target: "The chart shows {start}. Put on rods and cubes until it shows {target}, then press Check."
+counters_hint-add-to-target: "{start} has {startTens} and {target} has {targetTens}, so put on {rods}. {start} has {startOnes} and {target} has {targetOnes}, so put on {cubes}."
+counters_goal-build-sum: "Show the sum {first} + {second} with rods and cubes, then press Check."
+counters_hint-build-sum: "{firstTens} and {secondTens} make {tens}. {firstOnes} and {secondOnes} make {allOnes}, which are 1 new ten and {left}. Count the new ten with the {tens}."
+counters_hint-build-sum-ten: "{firstTens} and {secondTens} make {tens}. {firstOnes} and {secondOnes} make 10 ones, which make a new ten. Count the new ten with the {tens}."
+counters_scoreboard-first: First half
+counters_scoreboard-second: Second half
+counters_scoreboard-game: Game
+counters_scoreboard-number: Points in the game
+counters_bt-new-ten: New ten
+counters_bt-extra-one: "{n} extra one"
+counters_bt-extra-many: "{n} extra ones"
+counters_bt-left-one: "{n} is left"
+counters_bt-left-many: "{n} are left"
+counters_goal-take-to-target: "The chart shows {start}. Take away rods and cubes until {target} is left, then press Check."
+counters_hint-take-to-target: "{target} has {targetOnes}, more than the {extra} of {start}. The other ones of {start} are inside its tens, so break a ten: {start} is {broken}. Then take away cubes until {cubesLeft}, and rods until {rodsLeft}."
+counters_album-head-tens: Sheets
+counters_album-head-ones: Stickers
+counters_album-column-tens-one: "Sheets, 1 sheet, tap to cut a sheet into ten stickers"
+counters_album-column-tens-many: "Sheets, {n} sheets, tap to cut a sheet into ten stickers"
+counters_album-column-ones-one: "Stickers, 1 sticker"
+counters_album-column-ones-many: "Stickers, {n} stickers"
+counters_album-tens: Sheets
+counters_album-ones: Stickers
+counters_album-number: Stickers in the album
+counters_album-second: Used today
+counters_album-day-1: Used on the first day
+counters_album-day-2: Used on the second day
+counters_album-written-day-1: First day
+counters_album-written-day-2: Second day
+counters_album-rod: Sheet
+counters_album-cube: Sticker
+counters_bt-wait-name: "{label}, {rods} and {cubes}"
+counters_bt-column-tens-second: "Tens column, {first} and {second} of the second number"
+counters_bt-column-ones-second: "Ones column, {first} and {second} of the second number"
+counters_bt-take-second: Taken away
+counters_lead-challenge: "Move the counters to reach the goal, then press Check."
+counters_lead-bar: "Drag the end or the split of the bar and watch the numbers change."
+counters_lead-bar-challenge: "Drag the end and the split until the bar holds the numbers asked, then press Check."
+counters_lead-bt-chart: "Change the rods and cubes on the chart and watch the digits change."
+counters_lead-bt-loose: "Tap the buttons or the rods and cubes, and count the tens first."
+counters_lead-bt-take: "Tap or drag rods and cubes off the chart to take them away."
+counters_lead-jar: "Press the button to tie the pencils in bundles of ten."
+counters_lead-bakery: "Tap or drag the biscuits onto the counter, then fill a packet with ten."
+counters_lead-florist: "Tie the roses in bunches of ten and watch the numbers change."
+counters_lead-shop: "Tap or drag packs and pencils into the tray, and tap the packs to open one."
+counters_lead-scoreboard: "Tap or drag the second half's blocks onto the chart, then bundle ten ones."
+counters_lead-album: "Tap or drag stickers off the page, and tap the sheets to cut one."
+counters_lead-bt-challenge-build: "Put rods and cubes on the chart to reach the goal, then press Check."
+counters_lead-bt-challenge-break: "Break tens and bundle ones on the chart to reach the goal, then press Check."
+counters_lead-bt-challenge-take: "Take rods and cubes off the chart to reach the goal, then press Check."
+counters_lead-bt-challenge-shop: "Fill the tray from the shelf to reach the goal, then press Check."
+counters_bt-wait-name-one: "{label}, {what}"
+counters_bakery-rods-one: "{n} packet"
+counters_bakery-rods-many: "{n} packets"
+counters_bakery-cubes-one: "{n} biscuit"
+counters_bakery-cubes-many: "{n} biscuits"
+counters_bakery-column-tens-second: "Packets, {a} and {b} from the oven"
+counters_bakery-column-ones-second: "Biscuits, {a} and {b} from the oven"
+counters_note-col-tens-more: "The tens column has too many rods."
+counters_note-col-tens-less: "The tens column has too few rods."
+counters_note-col-ones-more: "The ones column has too many cubes."
+counters_note-col-ones-less: "The ones column has too few cubes."
+counters_note-col-bundle: "The ones column holds 10 cubes or more. Bundle ten ones into a ten."
+counters_note-build-sum-ten: "The tens column has one rod too few. The {firstOnes} and {secondOnes} make a new ten. Count it with the other tens."
+counters_note-fill-order-more: "The tray holds more pencils than the order. Count on from what the packs make."
+counters_note-fill-order-fewer: "The tray holds fewer pencils than the order. Count on from what the packs make."
+counters_hint-take-to-target-zero: "{target} has {targetOnes}, and {start} has no extra ones. Its ones are inside its tens, so break a ten: {start} is {broken}. Then take away cubes until {cubesLeft}, and rods until {rodsLeft}."
+counters_album-rods-one: "{n} sheet"
+counters_album-rods-many: "{n} sheets"
+counters_album-cubes-one: "{n} sticker"
+counters_album-cubes-many: "{n} stickers"
+counters_album-note: "{day}: {n}"
+counters_bakery-column-tens-second-new: "Packets, {a}, {b} from the oven and a new packet"
+counters_bakery-column-tens-new: "Packets, {a} and a new packet"
+counters_bakery-new-ten-name: "New packet, made of {a} biscuits and {b} biscuits from the oven"
+counters_bt-column-tens-second-new: "Tens column, {first}, {second} of the second number and a new ten"
+counters_bt-column-tens-new: "Tens column, {first} and a new ten"
+counters_bt-new-ten-name: "New ten, made of {first} and {second} of the second number"
+counters_note-col-ones-break: "The ones column has too few cubes. Break a ten to get ten more ones."
+counters_bt-column-tens-second-only: "Tens column, {second} of the second number"
+counters_bt-column-ones-second-only: "Ones column, {second} of the second number"
+counters_bakery-column-tens-second-only: "Packets, {b} from the oven"
+counters_bakery-column-ones-second-only: "Biscuits, {b} from the oven"
+counters_note-take-to-target-rod-back-break: "The tens column has no ten to spare. Put a rod back from the pile and break it."
+counters_note-take-to-target-cubes-back: "The ones column has too few cubes. Put cubes back from the pile."
+counters_note-take-to-target-rod-back: "The tens column has too few rods. Put a rod back from the pile."
+counters_bt-wait-name-empty: "{label}, empty"
 line_lead: "Move the point along the line and read the number at its mark."
 line_jump-left: Jump left
 line_jump-right: Jump right
@@ -346,3 +535,58 @@ line_note-jump-way-minus: "{calc} is a subtraction, so the jumps go to the left 
 line_note-jump-few-none: "The point is still on {start}. Make the jumps for {calc} from there."
 line_size: Size of a jump
 line_size-short: Size
+line_groups: Groups
+line_left-over: Left over
+line_group-counters-1: A counter
+line_group-counters-2: A group of 2 counters
+line_group-counters-5: A group of 5 counters
+line_group-counters-10: A group of 10 counters
+line_group-socks-1: A sock
+line_group-socks-2: A pair of socks
+line_group-bikes-2: A bike
+line_group-gone: "{x}, taken away"
+line_group-pencils-1: A pencil
+line_group-pencils-10: A box of 10 pencils
+line_goal-land-on-2: "Count in twos from {start} and land on {target}, then press Check."
+line_goal-land-on-back-2: "Count back in twos from {start} and land on {target}, then press Check."
+line_hint-land-on-2: "Press Jump right and say the count in twos at each jump: {first}. Stop when you say {target}."
+line_hint-land-on-back-2: "Press Jump left and say the count back in twos at each jump: {first}. Stop when you say {target}."
+line_goal-land-on-5: "Count in fives from {start} and land on {target}, then press Check."
+line_goal-land-on-back-5: "Count back in fives from {start} and land on {target}, then press Check."
+line_hint-land-on-5: "Press Jump right and say the count in fives at each jump: {first}. Stop when you say {target}."
+line_hint-land-on-back-5: "Press Jump left and say the count back in fives at each jump: {first}. Stop when you say {target}."
+line_goal-land-on-10: "Count in tens from {start} and land on {target}, then press Check."
+line_goal-land-on-back-10: "Count back in tens from {start} and land on {target}, then press Check."
+line_hint-land-on-10: "Press Jump right and say the count in tens at each jump: {first}. Stop when you say {target}."
+line_hint-land-on-back-10: "Press Jump left and say the count back in tens at each jump: {first}. Stop when you say {target}."
+line_note-land-on-short: "The point was short of {target}. Count the jumps again from the start."
+line_note-land-on-past: "The point was past {target}. Count the jumps again from the start."
+line_square: Hundred square
+line_square-jump: Jump
+line_square-jump-back: Jump back
+line_fill-2: Count in twos
+line_fill-5: Count in fives
+line_fill-10: Count in tens
+line_shared: In both counts
+line_shared-all: In all three counts
+line_group-hands-5: A hand with 5 fingers
+line_goal-few-jumps: "Jump from {start} to {target} in {most} jumps or fewer, then press Check."
+line_hint-few-jumps: "Pick 100 and jump from {start} while you stay under {target}: {hundreds}. Then pick 10 and jump until you say {target}."
+line_hint-few-jumps-back: "Pick 100 and jump back from {start} while you stay over {target}: {hundreds}. Then pick 10 and jump back until you say {target}."
+line_note-few-jumps-most: "That was {most} jumps, and the point was short of {target}. Start again, and jump in hundreds first."
+line_group-counters-100: A flat of 100 small squares
+line_group-paper-100: A pack of 100 sheets of paper
+line_tag-plus: "Jumps from {a} to {b}, adding {n}"
+line_tag-minus: "Jumps from {a} to {b}, taking away {n}"
+line_lead-count: "Press the jump buttons and say each number the point lands on."
+line_lead-challenge: "Move the point to the number the goal asks for, then press Check."
+line_lead-square: "Press Jump to count from the start, and tap a cell to start there."
+line_lead-fill: "Press a count to light the numbers it lands on."
+line_lead-cells: "Read the numbers along the rows and down the columns."
+line_lead-square-fixed: "Press Jump to count from the start."
+line_hint-land-on-2-two: "Count in twos from {start}: say {first} at the first jump, and stop when you say {target}."
+line_hint-land-on-back-2-two: "Count back in twos from {start}: say {first} at the first jump, and stop when you say {target}."
+line_hint-land-on-5-two: "Count in fives from {start}: say {first} at the first jump, and stop when you say {target}."
+line_hint-land-on-back-5-two: "Count back in fives from {start}: say {first} at the first jump, and stop when you say {target}."
+line_hint-land-on-10-two: "Count in tens from {start}: say {first} at the first jump, and stop when you say {target}."
+line_hint-land-on-back-10-two: "Count back in tens from {start}: say {first} at the first jump, and stop when you say {target}."

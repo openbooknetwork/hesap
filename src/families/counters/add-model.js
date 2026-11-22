@@ -1,7 +1,7 @@
 // What a counters/add page holds and what it counts: two groups of counters in two ten frames, or counters taken
 // away from one group, or the jars of a shop shelf, and the written lines of their calculation. The build and the
 // browser both use this file, so a page's text and its live values agree.
-import { PLUS, MINUS, FACTS, FACT_IDS, factLine, finding } from '../../kit/written.js';
+import { PLUS, MINUS, FACTS, FACT_IDS, factLine, finding, tenSteps } from '../../kit/written.js';
 
 // frames is two ten frames, shelf a shop shelf of jars of jam with two crates under it, and tray a seed tray of two
 // rows of ten that fills as the frames do, the first row first. eggs is a box of ten eggs that fills as one ten frame
@@ -45,16 +45,9 @@ export const opening = spec => ({ first: spec.first, second: spec.second, waitin
 // otherwise, and on a page without written: ten.
 export function stepsOf(spec, s) {
   if (spec.written !== 'ten' || !s.ten || (packet(spec) && s.waiting > 0)) return null;
-  if (spec.take) {
-    const left = s.first - s.second;
-    if (s.first <= 10 || left >= 10) return null;
-    const toTen = s.first - 10, rest = 10 - left;
-    return { toTen, rest, lines: [{ a: s.first, sign: MINUS, b: toTen }, { a: 10, sign: MINUS, b: rest }] };
-  }
-  const sum = s.first + s.second;
-  if (s.first >= 10 || sum <= 10) return null;
-  const toTen = 10 - s.first, rest = sum - 10;
-  return { toTen, rest, lines: [{ a: s.first, sign: PLUS, b: toTen }, { a: 10, sign: PLUS, b: rest }] };
+  // The counters cross the ten of the first ten frame, so the steps go by 10.
+  const steps = tenSteps(s.first, s.second, spec.take ? -1 : 1);
+  return steps?.ten === 10 ? steps : null;
 }
 
 // counts gives every number a page can show. A take-away page leaves first minus second, and the shelf leaves the
@@ -126,7 +119,8 @@ export const contextOf = spec => shelf(spec) ? 'shelf' : spec.look === 'squad' ?
 export const factsListed = spec => spec.facts ?? FACTS;
 // labelKeys gives the strings that may name a readout or a stepper, the page's own first, so to-ten reads "Makes ten"
 // on an addition and "Down to ten" on a take away. A dice page comes before the word sum, so its count has a plain name.
-export const labelKeys = (spec, id) => [...(spec.dice ? [`add-dice-${id}`] : []), `add-${contextOf(spec)}-${id}`, `add-${id}`];
+// The names Makes ten, Down to ten and The rest are the kit's, which line reads too, as to-ten, take-to-ten and rest.
+export const labelKeys = (spec, id) => [...(spec.dice ? [`add-dice-${id}`] : []), `add-${contextOf(spec)}-${id}`, `add-${id}`, ...(contextOf(spec) === 'take' ? [`take-${id}`] : []), id];
 // goalKey gives a challenge's string for its kind of calculation: a subtraction of steps-to-ten has its own goal
 // line and notes, which name Down to ten, and every other draw takes the plain key.
 export const goalKey = (key, t, has) => t?.sign === '−' && has(`${key}-minus`) ? `${key}-minus` : key;

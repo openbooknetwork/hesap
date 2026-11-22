@@ -76,8 +76,9 @@ The kit:
 | `random.js` | `dice` and `fresh`, the seeded draws of a challenge |
 | `drag.js` | `drag` and `nudge` for pointer and arrow key dragging |
 | `motion.js` | `tracker`, anime.js animations that a page change stops |
-| `format.js` | `numbers` per language, `aligned`, `fill` |
+| `format.js` | `numbers` per language, `named` (number names), `aligned`, `fill` |
 | `dom.js` | `svg`, `h`, `icon`, `svgPoint`, `esc` |
+| `scenes.js` | `scenes`, which shows one scene of a family on the stage at a time |
 
 ## A family
 

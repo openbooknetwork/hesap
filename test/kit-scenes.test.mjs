@@ -1,7 +1,7 @@
-// Checks that one scene of the counters family shows at a time: the svg of every scene off show is off the stage.
+// Checks that one scene of a family shows at a time: the svg of every scene off show is off the stage.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { scenes } from '../src/families/counters/scenes.js';
+import { scenes } from '../src/kit/scenes.js';
 
 // A stage that keeps the svgs its scenes add, and a scene that adds one and logs what it is told.
 function setup() {
