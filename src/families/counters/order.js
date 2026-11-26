@@ -6,7 +6,7 @@ import { show, put, R } from './counter.js';
 import { rows } from './count-figures.js';
 import { dot, block, card, BLOCK, CARD } from './order-figures.js';
 import { txt } from './figures.js';
-import { carry, press } from './move.js';
+import { carry, press } from '../../kit/move.js';
 import { driver } from './driver.js';
 import { svg as el, svgPoint } from '../../kit/dom.js';
 import { slider, stepper, chip, button, row as line } from '../../kit/panel.js';

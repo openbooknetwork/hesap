@@ -2,5 +2,7 @@
 // fields, read and start.
 import counters from './families/counters/index.mjs';
 import line from './families/line/index.mjs';
+import measure from './families/measure/index.mjs';
+import parts from './families/parts/index.mjs';
 
-export default [counters, line];
+export default [counters, line, measure, parts];

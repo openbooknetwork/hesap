@@ -7,7 +7,7 @@ import { signTile, verdictMark, isTile, nextSign, signShown, signOf } from './re
 import { counter, show, put, R, HIT } from './counter.js';
 import { rowsOf, cupsOf, scoreOf, BALL, GAP, CLOSE, WIDE } from './match-figures.js';
 import { MATCH_GOALS } from './match-goals.js';
-import { carry, press } from './move.js';
+import { carry, press } from '../../kit/move.js';
 import { driver } from './driver.js';
 import { svg as el, svgPoint } from '../../kit/dom.js';
 import { stepper, slider, chip, button, row as line, check } from '../../kit/panel.js';

@@ -39,7 +39,7 @@
 .hesap-ctl output{font-variant-numeric:tabular-nums;font-weight:700;text-align:end;min-width:3ch}
 
 .hesap-btn,.hesap-seg button,.hesap-step button{min-height:44px;min-width:44px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:.357rem;padding:0 .714rem;white-space:nowrap}
-.hesap-btn:disabled,.hesap-step button:disabled{opacity:.45;cursor:default}
+.hesap-btn:disabled,.hesap-seg button:disabled,.hesap-step button:disabled{opacity:.45;cursor:default}
 .hesap-icon{width:18px;height:18px;flex:none}
 :is(.hesap-btn,.hesap-seg button,.hesap-step button,.hesap-chip):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hesap-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -110,6 +110,11 @@ aside.story .place[data-formula] .katex-display>.katex{text-align:start}
 .hesap .hesap-written [data-ref]{stroke:none}
 .hesap .hesap-written .hesap-written-num{fill:var(--c,var(--ink))}
 .hesap .hesap-written .hesap-written-hot,.hesap .hesap-written.hesap-written-hot{text-decoration:underline}
+/* A written fraction, the top number over a short line over the bottom number. A link underlines the number it points to. */
+.hesap .hesap-fraction{pointer-events:none}
+.hesap .hesap-fraction-num{font-weight:700;fill:var(--c,var(--ink));stroke:none;text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.hesap .hesap-fraction-bar{stroke:var(--ink);stroke-linecap:round}
+.hesap .hesap-fraction-num.hesap-fraction-hot{fill:var(--accent);text-decoration:underline}
 
 /* A number sentence or a calculation written in the text, marked up as code: it stays on one line and stands out from
    the words around it, in the text's own font, in the text and on the folded card. */
@@ -625,6 +630,27 @@ aside.story .place[data-formula] .katex-display>.katex{text-align:start}
 .hesap-counters .counters-bt-note rect{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.5}
 .hesap-counters .counters-bt-spill{fill:var(--counters-gold-edge);font-weight:700}
 
+/* The share scene: the plates the counters are shared onto, their numbers, the arrow under the plate whose turn is
+   next, and the press areas over the tray and the plates. */
+.hesap-counters .counters-plate{fill:var(--counters-light);stroke:var(--ink-2);stroke-width:2}
+.hesap-counters .counters-plate-well{fill:none;stroke:var(--rule);stroke-width:2}
+.hesap-counters .counters-plate.counters-hot{stroke:var(--accent);stroke-width:4}
+.hesap-counters .counters-plate-num{font-size:max(16px,calc(14px / var(--counters-k,1)));font-weight:700;fill:var(--ink-2)}
+.hesap-counters .counters-turn-head{fill:var(--accent);stroke:none}
+.hesap-counters .counters-share-hit{fill:transparent;cursor:grab}
+.hesap-counters .counters-share-hit.drag{cursor:grabbing}
+.hesap-counters .counters-pair{pointer-events:none}
+.hesap-counters .counters-held{pointer-events:none}
+/* The chocolate bar of the share scene: its wrapper, the foil under the pieces, the empty place a piece leaves, and
+   the pieces. */
+.hesap-counters .counters-wrapper{fill:color-mix(in srgb,var(--hesap-red) 70%,var(--paper));stroke:var(--counters-wood-edge);stroke-width:2}
+.hesap-counters .counters-wrapper.counters-hot{stroke:var(--accent);stroke-width:4}
+.hesap-counters .counters-wrapper-end{fill:color-mix(in srgb,var(--hesap-red) 55%,var(--paper));stroke:var(--counters-wood-edge);stroke-width:2;stroke-linejoin:round}
+.hesap-counters .counters-foil{fill:var(--counters-metal);stroke:var(--ink-2);stroke-width:1}
+.hesap-counters .counters-piece-gone{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:4 3}
+.hesap-counters .counters-choc{fill:var(--counters-wood-dark);stroke:color-mix(in srgb,var(--counters-wood-dark) 70%,var(--counters-dark));stroke-width:1.5}
+.hesap-counters .counters-choc-top{fill:color-mix(in srgb,var(--counters-wood-dark) 85%,var(--paper));stroke:none}
+
 /* line: every colour is a theme token or a hue of the kit made from one, so a theme switch needs no redraw. */
 .hesap-line .line-svg{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;font-family:var(--body);overflow:hidden}
 .hesap-line text{fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none;font-variant-numeric:tabular-nums}
@@ -805,4 +831,340 @@ aside.story .place[data-formula] .katex-display>.katex{text-align:start}
 @media (max-width:900px){
   /* The figure ends above the peek card, which covers the foot of the stage until the reader closes it. */
   .hesap-line .line-svg{height:calc(100% - var(--hesap-peek,0px))}
+}
+
+/* measure: the colours are theme tokens, the kit's hues and the family's wood, so a theme switch needs no redraw. */
+.hesap-measure .measure-svg{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;font-family:var(--body);overflow:visible}
+.hesap-measure text{fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hesap-measure{
+  --measure-wood:color-mix(in srgb,var(--z-measure-wood,#b5814b) 45%,var(--paper));
+  --measure-wood-2:color-mix(in srgb,var(--z-measure-wood,#b5814b) 62%,var(--paper));
+  --measure-wood-edge:color-mix(in srgb,var(--z-measure-wood,#b5814b) 60%,var(--ink));
+  --measure-stick:color-mix(in srgb,var(--z-measure-wood,#b5814b) 75%,var(--hesap-dark));
+  --measure-card:color-mix(in srgb,var(--z-measure-wood,#b5814b) 70%,var(--hesap-gold));
+  --measure-light:var(--hesap-light);
+  --measure-dark:var(--hesap-dark);
+  --measure-skin:color-mix(in srgb,var(--z-measure-wood,#b5814b) 40%,var(--hesap-light));
+  --measure-green:var(--hesap-green);
+}
+
+/* The bench seen from above: its places, the start line with its name, the numbers of the places and the tray. */
+.hesap-measure .measure-bench{fill:var(--measure-wood);stroke:var(--measure-wood-edge);stroke-width:1.5}
+.hesap-measure .measure-place{fill:var(--measure-wood-2);opacity:.55}
+.hesap-measure .measure-place-num{font-size:calc(13px / var(--measure-k,1));fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.hesap-measure .measure-start{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.hesap-measure .measure-start-name{font-size:calc(13px / var(--measure-k,1));font-weight:700;text-anchor:start}
+.hesap-measure .measure-order.measure-order-start{text-anchor:start}
+.hesap-measure .measure-order{font-size:calc(13px / var(--measure-k,1));font-weight:700;fill:var(--ink-2);text-anchor:end}
+.hesap-measure .measure-tray{fill:color-mix(in srgb,var(--paper-2) 70%,var(--measure-wood));stroke:var(--rule);stroke-width:1.5}
+.hesap-measure .measure-reading{font-size:calc(16px / var(--measure-k,1));font-weight:700}
+.hesap-measure .measure-hot.measure-start{stroke:var(--accent);stroke-width:5}
+.hesap-measure text.measure-hot{fill:var(--accent)}
+
+/* A thing the reader moves, with a touch target round it. */
+.hesap-measure .measure-hit{fill:transparent}
+.hesap-measure .measure-moves{cursor:grab;outline:none}
+.hesap-measure .measure-moves.drag{cursor:grabbing}
+.hesap-measure .measure-fixed{cursor:not-allowed;outline:none}
+.hesap-measure .measure-thing:focus-visible .measure-hit{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:5 4}
+
+/* The colours of lettered objects, which carry their letter too, and each kind's own colour. */
+.hesap-measure .measure-obj{--c:var(--hesap-red)}
+.hesap-measure .measure-hue-0{--c:var(--hesap-red)}
+.hesap-measure .measure-hue-1{--c:var(--hesap-blue)}
+.hesap-measure .measure-hue-2{--c:var(--measure-green)}
+.hesap-measure .measure-hue-3{--c:var(--hesap-gold)}
+.hesap-measure .measure-hue-4{--c:color-mix(in srgb,var(--hesap-red) 50%,var(--hesap-blue))}
+.hesap-measure .measure-hue-5{--c:color-mix(in srgb,var(--hesap-blue) 45%,var(--measure-green))}
+.hesap-measure .measure-kind-pencil:not([class*="measure-hue"]){--c:var(--hesap-gold)}
+.hesap-measure .measure-kind-snake:not([class*="measure-hue"]){--c:var(--measure-green)}
+.hesap-measure .measure-kind-book:not([class*="measure-hue"]),.hesap-measure .measure-kind-sofa,.hesap-measure .measure-kind-bottle:not([class*="measure-hue"]){--c:var(--hesap-blue)}
+.hesap-measure .measure-kind-box:not([class*="measure-hue"]){--c:var(--measure-card)}
+.hesap-measure .measure-kind-stick:not([class*="measure-hue"]){--c:var(--measure-stick)}
+.hesap-measure .measure-kind-tower:not([class*="measure-hue"]){--c:var(--hesap-gold)}
+.hesap-measure .measure-body{fill:var(--c);stroke:color-mix(in srgb,var(--c) 60%,var(--ink));stroke-width:1.2}
+.hesap-measure .measure-crease{fill:none;stroke:color-mix(in srgb,var(--c) 55%,var(--measure-light));stroke-width:1.5;stroke-dasharray:2 5;opacity:.8}
+.hesap-measure .measure-scales{fill:none;stroke:color-mix(in srgb,var(--c) 50%,var(--measure-light));stroke-width:3;stroke-dasharray:3 6;stroke-linecap:round}
+.hesap-measure .measure-head{fill:var(--c);stroke:color-mix(in srgb,var(--c) 60%,var(--ink));stroke-width:1.2}
+.hesap-measure .measure-eye{fill:var(--measure-dark)}
+.hesap-measure .measure-eraser{fill:color-mix(in srgb,var(--hesap-red) 45%,var(--measure-light))}
+.hesap-measure .measure-metal{fill:color-mix(in srgb,var(--ink-2) 40%,var(--paper))}
+.hesap-measure .measure-facet{stroke:color-mix(in srgb,var(--c) 60%,var(--ink));stroke-width:1;opacity:.5}
+.hesap-measure .measure-bare{fill:var(--measure-skin)}
+.hesap-measure .measure-lead{fill:var(--measure-dark)}
+.hesap-measure .measure-wrap{fill:color-mix(in srgb,var(--c) 30%,var(--measure-light));opacity:.9}
+.hesap-measure .measure-grain{fill:none;stroke:color-mix(in srgb,var(--c) 60%,var(--hesap-dark));stroke-width:1.2;opacity:.6}
+.hesap-measure .measure-knot{fill:color-mix(in srgb,var(--c) 55%,var(--hesap-dark));opacity:.7}
+.hesap-measure .measure-straw{fill:var(--measure-light)}
+.hesap-measure .measure-stripes{stroke:var(--c)}
+.hesap-measure .measure-edge{fill:none;stroke:color-mix(in srgb,var(--c) 40%,var(--ink));stroke-width:1}
+.hesap-measure .measure-spine{fill:color-mix(in srgb,var(--c) 65%,var(--ink))}
+.hesap-measure .measure-title{stroke:var(--measure-light);stroke-width:2;stroke-linecap:round;opacity:.75}
+.hesap-measure .measure-flap{fill:none;stroke:color-mix(in srgb,var(--measure-card) 55%,var(--ink));stroke-width:1.5}
+.hesap-measure .measure-tape{fill:color-mix(in srgb,var(--measure-card) 45%,var(--measure-light))}
+
+/* The things on the floor and the boxes under them. */
+.hesap-measure .measure-ground{fill:color-mix(in srgb,var(--measure-wood) 70%,var(--paper))}
+.hesap-measure .measure-box{fill:var(--measure-card);stroke:color-mix(in srgb,var(--measure-card) 55%,var(--ink));stroke-width:1.5}
+.hesap-measure .measure-legs{fill:color-mix(in srgb,var(--hesap-blue) 40%,var(--measure-dark))}
+.hesap-measure .measure-arm{stroke:var(--measure-skin);stroke-width:5;stroke-linecap:round}
+.hesap-measure .measure-skin{fill:var(--measure-skin)}
+.hesap-measure .measure-hair{fill:color-mix(in srgb,var(--z-measure-wood,#b5814b) 50%,var(--measure-dark))}
+.hesap-measure .measure-stem{stroke:var(--measure-green);stroke-width:3}
+.hesap-measure .measure-leaf{fill:var(--measure-green)}
+.hesap-measure .measure-pot{fill:color-mix(in srgb,var(--hesap-red) 45%,var(--measure-wood))}
+.hesap-measure .measure-block-0{fill:var(--c);stroke:color-mix(in srgb,var(--c) 55%,var(--ink))}
+.hesap-measure .measure-block-1{fill:color-mix(in srgb,var(--c) 55%,var(--measure-light));stroke:color-mix(in srgb,var(--c) 55%,var(--ink))}
+.hesap-measure .measure-cap{fill:var(--measure-dark)}
+.hesap-measure .measure-label{fill:var(--measure-light);opacity:.8}
+
+/* The rooms: the walls, the sofa from the side and the doorway from the front. */
+.hesap-measure .measure-room{fill:var(--paper-2);stroke:var(--rule);stroke-width:1}
+.hesap-measure .measure-wall{fill:color-mix(in srgb,var(--ink-2) 55%,var(--paper))}
+.hesap-measure .measure-leg{fill:var(--measure-wood-edge)}
+.hesap-measure .measure-seam{stroke:color-mix(in srgb,var(--c) 55%,var(--ink));stroke-width:1.5;fill:none}
+.hesap-measure .measure-opening{fill:color-mix(in srgb,var(--ink) 18%,var(--paper))}
+.hesap-measure .measure-post{fill:var(--measure-wood-2);stroke:var(--measure-wood-edge);stroke-width:1}
+
+/* The pin of a fixed object, which lights when a drag is refused, and the letter of an object. */
+.hesap-measure .measure-pin-head{fill:color-mix(in srgb,var(--hesap-red) 80%,var(--ink));stroke:var(--measure-light);stroke-width:1.5}
+.hesap-measure .measure-pin-shine{fill:var(--measure-light);opacity:.7}
+.hesap-measure .measure-refused .measure-pin-head{stroke:var(--accent);stroke-width:4}
+.hesap-measure .measure-tag circle{fill:var(--measure-light);stroke:var(--ink);stroke-width:1.2}
+.hesap-measure .measure-tag-text{font-size:12px;font-weight:700;fill:var(--measure-dark)}
+
+/* The ruler, its marks and its numbers. */
+.hesap-measure .measure-ruler{fill:color-mix(in srgb,var(--hesap-gold) 35%,var(--paper));stroke:var(--measure-wood-edge);stroke-width:1.5}
+.hesap-measure .measure-mark{stroke:var(--ink);stroke-width:1.2}
+.hesap-measure .measure-mark-long{stroke-width:1.8}
+.hesap-measure .measure-ruler-num{font-size:calc(11px / var(--measure-k,1));font-variant-numeric:tabular-nums}
+
+/* The spaces of the bench, the string with its ball and its tip, and the ring round a picked object. */
+.hesap-measure .measure-posts .measure-post{fill:var(--measure-stick)}
+.hesap-measure .measure-gap{stroke:var(--measure-wood-edge);stroke-width:1.5;stroke-dasharray:3 5;opacity:.7}
+.hesap-measure .measure-wall-stub{fill:color-mix(in srgb,var(--ink-2) 55%,var(--paper))}
+.hesap-measure .measure-string{stroke:var(--hesap-gold);stroke-width:3.5;stroke-linecap:round}
+.hesap-measure .measure-string-hit{stroke:transparent;stroke-width:28;stroke-linecap:round}
+.hesap-measure .measure-thread{stroke:var(--hesap-gold);stroke-width:1.5;stroke-dasharray:2 4;opacity:.8}
+.hesap-measure .measure-frayed{stroke:var(--hesap-gold);stroke-width:1.8;fill:none;stroke-linecap:round}
+.hesap-measure .measure-knob{fill:var(--measure-light);stroke:var(--ink);stroke-width:2}
+.hesap-measure .measure-yarn circle{fill:var(--hesap-gold);stroke:color-mix(in srgb,var(--hesap-gold) 55%,var(--ink));stroke-width:1.5}
+.hesap-measure .measure-yarn path{fill:none;stroke:color-mix(in srgb,var(--hesap-gold) 55%,var(--ink));stroke-width:1.3}
+.hesap-measure :is(.measure-tip,.measure-ball):focus-visible .measure-hit{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:5 4}
+.hesap-measure .measure-ring{fill:none;stroke:var(--accent);stroke-width:3.5}
+.hesap-measure .measure-hot.measure-string{stroke:var(--accent)}
+
+/* The units: a clip of wire, a large clip, a pencil, their numbers, the pile they come from and the strip over a row
+   that takes a laid unit. The ruler's place and the stretching ribbon's roll and handle. */
+.hesap-measure .measure-clip path{fill:none;stroke:color-mix(in srgb,var(--ink-2) 75%,var(--hesap-blue));stroke-width:1.8;stroke-linecap:round}
+.hesap-measure .measure-clip-large path{stroke:color-mix(in srgb,var(--hesap-red) 70%,var(--ink));stroke-width:2.2}
+.hesap-measure .measure-clip-hit{fill:var(--measure-light);opacity:.55}
+.hesap-measure .measure-cube-num{font-size:calc(10px / var(--measure-k,1));fill:var(--measure-dark)}
+.hesap-measure .measure-unit-num{font-size:calc(11px / var(--measure-k,1));font-weight:700;font-variant-numeric:tabular-nums}
+.hesap-measure .measure-clip-box{fill:color-mix(in srgb,var(--hesap-blue) 30%,var(--paper));stroke:var(--ink-2);stroke-width:1.5}
+.hesap-measure .measure-clip-box-floor{fill:color-mix(in srgb,var(--hesap-blue) 12%,var(--paper));stroke:color-mix(in srgb,var(--ink-2) 50%,var(--paper));stroke-width:1}
+.hesap-measure .measure-clip-lines{fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-linecap:round}
+.hesap-measure .measure-cup-body{fill:color-mix(in srgb,var(--hesap-red) 35%,var(--paper));stroke:var(--ink-2);stroke-width:1.5}
+.hesap-measure .measure-pencil-top{fill:var(--hesap-gold);stroke:var(--ink-2);stroke-width:1}
+.hesap-measure .measure-row-hit{fill:transparent}
+.hesap-measure .measure-ghost{pointer-events:none;opacity:.85}
+.hesap-measure .measure-roll{fill:color-mix(in srgb,var(--hesap-red) 70%,var(--ink));stroke:var(--measure-light);stroke-width:1.5}
+
+/* The hall: its tiles, the light on the tiles a link points to, the strip of the hall, the rugs and the numbers on
+   their tiles. */
+.hesap-measure .measure-tiles{fill:color-mix(in srgb,var(--paper-2) 75%,var(--measure-wood))}
+.hesap-measure .measure-grid{stroke:color-mix(in srgb,var(--ink-2) 35%,var(--paper));stroke-width:1;fill:none}
+.hesap-measure .measure-start-wall{stroke-width:6}
+.hesap-measure .measure-strip{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:6 4}
+.hesap-measure .measure-light{fill:var(--accent);opacity:.28}
+.hesap-measure .measure-kind-rug:not([class*="measure-hue"]){--c:var(--hesap-red)}
+.hesap-measure .measure-rug-edge{fill:none;stroke:var(--measure-light);stroke-width:1.5;opacity:.7}
+.hesap-measure .measure-fringe{stroke:color-mix(in srgb,var(--c) 50%,var(--ink));stroke-width:1.5}
+.hesap-measure .measure-tile-num{font-size:calc(13px / var(--measure-k,1));font-weight:700;fill:var(--measure-light)}
+
+/* The units of the ruler scene: a centimetre cube, the two hands of the hand spans, and the length a row of cubes
+   writes on its object. */
+.hesap-measure .measure-cube rect{fill:color-mix(in srgb,var(--hesap-blue) 55%,var(--measure-light));stroke:color-mix(in srgb,var(--hesap-blue) 60%,var(--ink));stroke-width:1}
+.hesap-measure .measure-cube path{stroke:var(--measure-light);stroke-width:1.5;opacity:.7}
+.hesap-measure .measure-cube-top{fill:color-mix(in srgb,var(--hesap-blue) 55%,var(--measure-light));stroke:var(--ink-2);stroke-width:1}
+.hesap-measure .measure-hand-a{--c:var(--hesap-red)}
+.hesap-measure .measure-hand-b{--c:var(--hesap-blue)}
+.hesap-measure .measure-finger{stroke:color-mix(in srgb,var(--c) 55%,var(--measure-skin));stroke-linecap:round;fill:none}
+.hesap-measure .measure-palm{fill:color-mix(in srgb,var(--c) 55%,var(--measure-skin));stroke:color-mix(in srgb,var(--c) 60%,var(--ink));stroke-width:1}
+.hesap-measure .measure-hand-letter{font-size:10px;font-weight:700;fill:var(--measure-dark)}
+.hesap-measure .measure-hand-flat{fill:var(--measure-skin);stroke:color-mix(in srgb,var(--measure-skin) 55%,var(--ink));stroke-width:1}
+.hesap-measure .measure-nail{fill:color-mix(in srgb,var(--hesap-red) 15%,var(--measure-light));stroke:var(--ink-2);stroke-width:1}
+.hesap-measure .measure-kind-board:not([class*="measure-hue"]){--c:var(--measure-stick)}
+.hesap-measure .measure-written-length{cursor:pointer;outline:none}
+.hesap-measure .measure-written-length .hesap-written{fill:var(--measure-light);paint-order:stroke;stroke:var(--measure-dark);stroke-width:3px}
+.hesap-measure .measure-written-length:focus-visible .measure-hit{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:5 4}
+.hesap-measure .measure-written-length.measure-hot .hesap-written{fill:var(--accent)}
+
+/* The ruler scene's tools: the strips, the marks the cubes leave, the numbers of the taps, the drawn line and the
+   pencil, and the objects of its pages. */
+.hesap-measure .measure-tool-blank .measure-ruler,.hesap-measure .measure-tool-strip .measure-ruler{fill:color-mix(in srgb,var(--paper) 80%,var(--hesap-gold))}
+.hesap-measure .measure-tool-hit{fill:transparent;outline:none}
+.hesap-measure .measure-tool-hit:focus-visible{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:5 4}
+.hesap-measure .measure-tap-num{font-size:calc(12px / var(--measure-k,1));font-weight:700;fill:var(--accent)}
+.hesap-measure .measure-drawn{stroke:var(--measure-dark);stroke-width:3;stroke-linecap:round}
+.hesap-measure .measure-pencil{outline:none}
+.hesap-measure .measure-pencil:focus-visible .measure-hit{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:5 4}
+.hesap-measure .measure-kind-carrot:not([class*="measure-hue"]){--c:color-mix(in srgb,var(--hesap-red) 45%,var(--hesap-gold))}
+.hesap-measure .measure-kind-spoon:not([class*="measure-hue"]){--c:color-mix(in srgb,var(--ink-2) 40%,var(--paper))}
+.hesap-measure .measure-kind-feather:not([class*="measure-hue"]){--c:color-mix(in srgb,var(--hesap-blue) 40%,var(--measure-light))}
+.hesap-measure .measure-kind-leaf:not([class*="measure-hue"]){--c:var(--measure-green)}
+.hesap-measure .measure-leaf-green{stroke:var(--measure-green);stroke-width:2.5;stroke-linecap:round;fill:none}
+.hesap-measure .measure-quill{stroke:color-mix(in srgb,var(--c) 50%,var(--ink));stroke-width:1.5}
+.hesap-measure .hesap-written{font-size:calc(26px / var(--measure-k,1))}
+
+/* The tape measure: its strip, marks, numbers, case and tab, the brackets of metre, the lens, and the looks of the
+   floor, the long jump pit and the market stall. */
+.hesap-measure .measure-tape-strip{fill:color-mix(in srgb,var(--hesap-gold) 70%,var(--measure-light));stroke:color-mix(in srgb,var(--hesap-gold) 50%,var(--ink));stroke-width:1}
+.hesap-measure .measure-tape-ticks,.hesap-measure .measure-tape-tick{stroke:var(--measure-dark);stroke-width:1.2;fill:none}
+.hesap-measure .measure-tape-num{font-size:9px;font-weight:700;fill:var(--measure-dark);font-variant-numeric:tabular-nums}
+.hesap-measure .measure-tape-num-up{text-anchor:start}
+.hesap-measure .measure-tape-case{fill:color-mix(in srgb,var(--hesap-red) 70%,var(--ink));stroke:var(--ink);stroke-width:1.2}
+.hesap-measure .measure-tape-tab{fill:color-mix(in srgb,var(--ink-2) 50%,var(--paper));stroke:var(--ink);stroke-width:1}
+.hesap-measure .measure-bracket{fill:none;stroke:var(--ink);stroke-width:1.5}
+.hesap-measure .measure-bracket-text{font-size:calc(13px / var(--measure-k,1));font-weight:700}
+.hesap-measure .measure-lens{pointer-events:none}
+.hesap-measure .measure-lens-hit{fill:transparent;pointer-events:all;cursor:grab;touch-action:none}
+.hesap-measure .measure-tape-num-end{text-anchor:end}
+.hesap-measure .measure-tape-num-top{dominant-baseline:hanging}
+.hesap-measure .measure-lens-box{fill:var(--panel);stroke:var(--ink-2);stroke-width:1.5}
+.hesap-measure .measure-lens-tip{fill:var(--ink-2)}
+.hesap-measure .measure-lens-num{font-size:11px;font-weight:700;fill:var(--measure-dark)}
+.hesap-measure .measure-lens-num.measure-lens-num-mouth{font-size:10px}
+.hesap-measure .measure-lens-point{stroke:var(--accent);stroke-width:2}
+.hesap-measure .measure-sand{fill:color-mix(in srgb,var(--hesap-gold) 35%,var(--paper))}
+.hesap-measure .measure-board{fill:var(--measure-wood-2);stroke:var(--measure-wood-edge);stroke-width:1.5}
+.hesap-measure .measure-pit-name{font-size:calc(12px / var(--measure-k,1));font-weight:700;fill:var(--ink-2)}
+.hesap-measure .measure-pit-name-start{text-anchor:start}
+.hesap-measure .measure-pit-name-end{text-anchor:end}
+.hesap-measure .measure-heel path{fill:color-mix(in srgb,var(--hesap-gold) 30%,var(--ink));opacity:.9}
+.hesap-measure .measure-counter{fill:var(--measure-wood-2)}
+.hesap-measure .measure-wall-paper{fill:var(--paper-2)}
+.hesap-measure .measure-door-frame{fill:var(--measure-wood-edge)}
+.hesap-measure .measure-kind-door:not([class*="measure-hue"]){--c:var(--measure-wood)}
+.hesap-measure .measure-door-panel{fill:none;stroke:color-mix(in srgb,var(--c) 60%,var(--ink));stroke-width:1.5}
+.hesap-measure .measure-handle{fill:var(--hesap-gold);stroke:var(--ink);stroke-width:1}
+.hesap-measure .measure-kind-scarf:not([class*="measure-hue"]){--c:color-mix(in srgb,var(--hesap-red) 60%,var(--hesap-gold))}
+.hesap-measure .measure-stripes-scarf{stroke:var(--measure-light);stroke-width:3;opacity:.7}
+.hesap-measure .measure-kind-cloth:not([class*="measure-hue"]){--c:color-mix(in srgb,var(--hesap-blue) 55%,var(--measure-light))}
+.hesap-measure .measure-weave{stroke:var(--measure-light);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+
+/* The sofa from above, the guides of the string along its two lengths, and the top and side faces of a standing
+   book or box. */
+.hesap-measure .measure-sofa-back,.hesap-measure .measure-sofa-arm{fill:color-mix(in srgb,var(--c) 70%,var(--ink));stroke:color-mix(in srgb,var(--c) 50%,var(--ink));stroke-width:1}
+.hesap-measure .measure-sofa-seat{fill:color-mix(in srgb,var(--c) 85%,var(--measure-light));stroke:color-mix(in srgb,var(--c) 50%,var(--ink));stroke-width:1}
+.hesap-measure .measure-guide{stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:3 4;opacity:.6}
+.hesap-measure .measure-pages{fill:var(--measure-light);stroke:var(--ink-2);stroke-width:1}
+.hesap-measure .measure-top{fill:color-mix(in srgb,var(--c) 75%,var(--measure-light));stroke:color-mix(in srgb,var(--c) 60%,var(--ink));stroke-width:1}
+.hesap-measure .measure-side{fill:color-mix(in srgb,var(--c) 70%,var(--ink));stroke:color-mix(in srgb,var(--c) 60%,var(--ink));stroke-width:1}
+
+/* The strides across the hall and the ruler that Measure slides in under a strip. */
+.hesap-measure .measure-stride-arc{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:3 4}
+.hesap-measure .measure-left-over{fill:var(--accent);opacity:.25}
+.hesap-measure .measure-foot{fill:color-mix(in srgb,var(--ink) 70%,var(--paper))}
+
+/* The sorting cards, their things, the side a card turns to and the two bins. */
+.hesap-measure .measure-card{cursor:grab;outline:none}
+.hesap-measure .measure-card.measure-sorted{cursor:default}
+.hesap-measure .measure-card-box{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.5}
+.hesap-measure .measure-card-turned{fill:color-mix(in srgb,var(--hesap-gold) 25%,var(--paper))}
+.hesap-measure .measure-card:focus-visible .measure-card-box{stroke:var(--accent);stroke-width:3}
+.hesap-measure .measure-card-name{font-size:13px;font-weight:700}
+.hesap-measure .measure-card-about{font-size:17px;font-weight:700}
+.hesap-measure .measure-bin{outline:none}
+.hesap-measure .measure-bin-box{fill:var(--paper-2);stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:6 4}
+.hesap-measure .measure-bin:focus-visible .measure-bin-box{stroke:var(--accent);stroke-width:3}
+.hesap-measure .measure-bin-name{font-size:14px;font-weight:700;fill:var(--ink-2)}
+.hesap-measure .measure-kind-stamp,.hesap-measure .measure-kind-bus{--c:var(--hesap-red)}
+.hesap-measure .measure-kind-shoe,.hesap-measure .measure-kind-room{--c:var(--measure-wood-edge)}
+.hesap-measure .measure-kind-car,.hesap-measure .measure-kind-pool{--c:var(--hesap-blue)}
+.hesap-measure .measure-kind-key{--c:var(--hesap-gold)}
+.hesap-measure .measure-stamp{fill:color-mix(in srgb,var(--c) 25%,var(--paper));stroke:var(--c);stroke-width:2;stroke-dasharray:3 2}
+.hesap-measure .measure-stamp-mark{fill:var(--c)}
+.hesap-measure .measure-key{fill:none;stroke:var(--c);stroke-width:4}
+.hesap-measure .measure-key-shaft{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round}
+.hesap-measure .measure-wheel{fill:var(--measure-dark)}
+.hesap-measure .measure-window{fill:var(--measure-light);opacity:.85}
+.hesap-measure .measure-room-plan{fill:none;stroke:var(--ink);stroke-width:4}
+.hesap-measure .measure-lanes{stroke:var(--measure-light);stroke-width:2;stroke-dasharray:6 4}
+
+@media (max-width:900px){
+  /* The figure ends above the peek card, which covers the foot of the stage until the reader closes it. */
+  .hesap-measure .measure-svg{height:calc(100% - var(--hesap-peek,0px))}
+}
+
+/* parts: every colour in the figure is a theme token, so a theme switch needs no redraw. The bread is mixed from the
+   gold hue and the paper. The crust's bark, the soil, the fence wood and the shadow of a knife's cut take hues no token gives. */
+.hesap-parts{--parts-soil:#7a4a26;--parts-wood:#5a3a1a;--parts-wood-dark:#3a2410;--parts-shadow:#000;--parts-bark:#6b3d12;--parts-crumb:color-mix(in srgb,var(--hesap-gold) 22%,light-dark(var(--paper),var(--ink)));--parts-crust:color-mix(in srgb,var(--hesap-gold) 62%,var(--parts-bark))}
+/* A finger on the figure drags a cut and leaves the page still. Chrome honours touch-action on the svg alone. */
+.hesap-parts .parts-svg{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;overflow:hidden;font-family:var(--body);-webkit-user-select:none;user-select:none}
+
+.hesap-parts .parts-shape{fill:var(--panel)}
+.hesap-parts .parts-edge{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;pointer-events:none}
+.hesap-parts .parts-part{fill:transparent;stroke:none}
+.hesap-parts .parts-part.parts-on{fill:var(--accent)}
+.hesap-parts .parts-part-hatch{pointer-events:none;opacity:.5}
+.hesap-parts .parts-hatch line{stroke:var(--ink);stroke-width:2}
+/* A link to the parts outlines the whole. */
+.hesap-parts .parts-hot .parts-edge{stroke:var(--accent);stroke-width:4.5}
+.hesap-parts .parts-hot .parts-crust{stroke:var(--accent);stroke-width:4}
+
+/* A part a tap shades, the dot at the middle of a whole, the letter that names it on a page with two wholes, and the
+   fraction or the words written beside it. A link to the shaded parts outlines them. */
+.hesap-parts .parts-tap{cursor:pointer;outline:none}
+/* A challenge checked once keeps its figure still until Another one. */
+.hesap-parts .parts-frozen .parts-tap,.hesap-parts .parts-frozen .parts-grip,.hesap-parts .parts-frozen .parts-knob{cursor:default}
+.hesap-parts .parts-tap:focus-visible{stroke:var(--accent);stroke-width:4;stroke-dasharray:6 4}
+.hesap-parts .parts-hot-on .parts-on{stroke:var(--ink);stroke-width:6;stroke-linejoin:round}
+.hesap-parts .parts-hot .parts-part{stroke:var(--accent);stroke-width:5;stroke-linejoin:round}
+.hesap-parts .parts-middle{fill:var(--ink);stroke:var(--paper);stroke-width:2;pointer-events:none}
+.hesap-parts .parts-letter{fill:var(--ink);font-weight:700;font-size:22px;pointer-events:none}
+.hesap-parts .parts-words{fill:var(--ink);font-weight:700;font-size:19px;dominant-baseline:central;pointer-events:none}
+.hesap-parts .parts-words-under{text-anchor:middle}
+
+/* The bread of the sandwich look. */
+.hesap-parts .parts-crust{fill:var(--parts-crust)}
+.hesap-parts .parts-crumb{fill:var(--parts-crumb)}
+.hesap-parts .parts-hole{fill:color-mix(in srgb,var(--parts-crust) 30%,var(--parts-crumb))}
+
+/* The garden bed: soil on grass, and the low wooden fences that split it into plots. */
+.hesap-parts .parts-grass{fill:color-mix(in srgb,var(--hesap-green) 55%,light-dark(var(--paper),var(--ink)))}
+.hesap-parts .parts-soil{fill:color-mix(in srgb,var(--parts-soil) 75%,light-dark(var(--paper),var(--ink)))}
+.hesap-parts .parts-furrow{stroke:color-mix(in srgb,var(--parts-soil) 55%,var(--parts-shadow));stroke-width:2;stroke-linecap:round;opacity:.45}
+.hesap-parts .parts-bed-edge{fill:none;stroke:color-mix(in srgb,var(--parts-soil) 50%,var(--parts-shadow));stroke-width:3;pointer-events:none}
+.hesap-parts .parts-hot .parts-bed-edge{stroke:var(--accent);stroke-width:5}
+.hesap-parts .parts-fence{stroke:color-mix(in srgb,var(--hesap-gold) 55%,var(--parts-wood));stroke-width:5;stroke-linecap:round;pointer-events:none}
+.hesap-parts .parts-fence-posts{stroke:color-mix(in srgb,var(--hesap-gold) 30%,var(--parts-wood-dark));stroke-width:10;stroke-dasharray:4 18;pointer-events:none}
+
+/* A cut line, its wide grip and the knobs at its ends. */
+.hesap-parts .parts-line{stroke:var(--ink);stroke-width:3;stroke-linecap:round;pointer-events:none}
+.hesap-parts .parts-knife-edge{stroke:color-mix(in srgb,var(--paper) 70%,var(--parts-crumb));stroke-width:9;stroke-linecap:round;pointer-events:none}
+.hesap-parts .parts-knife{stroke:color-mix(in srgb,var(--parts-crust) 55%,var(--parts-shadow));stroke-width:3.5;stroke-linecap:round;pointer-events:none}
+.hesap-parts .parts-grip{stroke:transparent;stroke-linecap:round;cursor:grab;outline:none}
+.hesap-parts .parts-cut-fixed .parts-grip{cursor:default}
+.hesap-parts .parts-grip:hover,.hesap-parts .parts-grip.drag{stroke:color-mix(in srgb,var(--accent) 14%,transparent)}
+.hesap-parts .parts-grip:focus-visible{stroke:color-mix(in srgb,var(--accent) 28%,transparent)}
+.hesap-parts .parts-grip.drag{cursor:grabbing}
+.hesap-parts .parts-knob{cursor:grab;outline:none}
+.hesap-parts .parts-knob-pad{fill:transparent}
+.hesap-parts .parts-knob-dot{fill:var(--paper);stroke:var(--ink);stroke-width:3}
+.hesap-parts .parts-knob:hover .parts-knob-dot,.hesap-parts .parts-knob.drag .parts-knob-dot{fill:var(--accent);stroke:var(--accent)}
+.hesap-parts .parts-knob:focus-visible .parts-knob-pad{fill:none;stroke:var(--accent);stroke-width:3}
+
+/* A part turned round: its own place dashed and empty, the part itself over the other part, and what sticks out past
+   it or what it leaves bare outlined and hatched. */
+.hesap-parts .parts-fit{pointer-events:none}
+.hesap-parts .parts-fit-place{fill:var(--paper);stroke:var(--ink-2);stroke-width:2;stroke-dasharray:6 5}
+.hesap-parts .parts-fit-part{fill:color-mix(in srgb,var(--accent) 45%,transparent);stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
+.hesap-parts .parts-fit-out,.hesap-parts .parts-fit-bare{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+
+@media (max-width:900px){
+  /* The figure stays clear of the text card. A tall panel, such as a challenge with its hint or a note open, scrolls,
+     so the figure keeps a size to work on. */
+  .hesap-parts .parts-svg{height:calc(100% - var(--hesap-peek,0px))}
+  .hesap-parts .hesap-panel{max-height:30vh;overflow-y:auto}
 }

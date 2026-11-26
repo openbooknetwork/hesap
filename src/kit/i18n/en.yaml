@@ -20,6 +20,14 @@ hesap_written-plus: "{a} plus {b} is equal to {c}"
 hesap_written-minus: "{a} minus {b} is equal to {c}"
 hesap_written-plus-open: "{a} plus {b}"
 hesap_written-minus-open: "{a} minus {b}"
+hesap_written-of: "{part} of {a} is {c}"
+hesap_written-of-open: "{part} of {a}"
+hesap_written-of-word: of
+hesap_fraction-one-half: one half
+hesap_fraction-one-quarter: one quarter
+hesap_fraction-two-quarters: two quarters
+hesap_fraction-three-quarters: three quarters
+hesap_fraction-whole: the whole
 hesap_facts: Facts of the family
 hesap_to-ten: Makes ten
 hesap_take-to-ten: Down to ten

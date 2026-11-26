@@ -5,7 +5,7 @@ import { COUNT_GOALS, APPLES, LOOSE, countStart } from './count-goals.js';
 import { counter, show, put, R, HIT } from './counter.js';
 import { arrange, nearest } from './places.js';
 import { place, rows, boxRow, pile, basket, bus, stairs, sides } from './count-figures.js';
-import { carry, press } from './move.js';
+import { carry, press } from '../../kit/move.js';
 import { driver } from './driver.js';
 import { svg as el, svgPoint } from '../../kit/dom.js';
 import { nudge } from '../../kit/drag.js';

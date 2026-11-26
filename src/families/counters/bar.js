@@ -6,7 +6,7 @@
 import { opening, counts, lineOf, LINES, measuresOf, readable, labelKeys, factsListed, family as isFamily, WHOLE } from './bar-model.js';
 import { BAR_GOALS, barStart, partsOf, thirdOf, USES } from './bar-goals.js';
 import { counter, put } from './counter.js';
-import { press } from './move.js';
+import { press } from '../../kit/move.js';
 import { driver } from './driver.js';
 import { factsBlock } from './facts.js';
 import { svg as el, svgPoint } from '../../kit/dom.js';

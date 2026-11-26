@@ -1,0 +1,197 @@
+measure_lead: "Nesneleri sürükleyin ya da onlara dokunun ve karşılaştırın."
+measure_lead-slide: "Nesneleri yerleri boyunca sürükleyin ve karşılaştırın."
+measure_lead-tray: "Nesneleri tepsiden yerlere sürükleyin."
+measure_lead-floor: "Nesneleri zeminde başka yerlere sürükleyin."
+measure_lead-rooms: "Kanepeyi kapıya sürüklemeyi deneyin."
+# waits: measure_lead-challenge, for "start line (figure)"
+# waits: measure_start-line, for "start line (figure)" in the book's i18n/terms/tr.yaml
+# waits: measure_shortest, for "longest, shortest, tallest (objects)"
+# waits: measure_longest, for "longest, shortest, tallest (objects)"
+# waits: measure_tallest, for "longest, shortest, tallest (objects)"
+# waits: measure_narrowest, for "width, wider, narrower (objects)"
+# waits: measure_widest, for "width, wider, narrower (objects)"
+measure_the: "{thing}"
+measure_lettered: "{thing} {letter}"
+measure_kind-ribbon: kurdele
+measure_kind-pencil: kurşun kalem
+measure_kind-crayon: pastel boya
+measure_kind-stick: çubuk
+measure_kind-straw: pipet
+measure_kind-snake: yılan
+measure_kind-book: kitap
+measure_kind-box: kutu
+measure_kind-child: çocuk
+measure_kind-plant: bitki
+measure_kind-tower: kule
+measure_kind-bottle: şişe
+measure_kind-sofa: kanepe
+measure_kinds-ribbon: kurdeleler
+measure_kinds-pencil: kurşun kalemler
+measure_kinds-crayon: pastel boyalar
+measure_kinds-stick: çubuklar
+measure_kinds-straw: pipetler
+measure_kinds-snake: yılanlar
+measure_kinds-book: kitaplar
+measure_kinds-box: kutular
+# waits: measure_reading-longer, for "longer, shorter (objects)"
+# waits: measure_reading-taller, for "height, taller (objects)"
+# waits: measure_reading-wider, for "width, wider, narrower (objects)"
+# waits: measure_reading-same-long, for "the same length (objects)"
+# waits: measure_reading-same-tall, for "height, taller (objects)"
+# waits: measure_reading-same-wide, for "width, wider, narrower (objects)"
+# waits: measure_goal-in-order-shortest-first, for "in order of length (objects)" and "longest, shortest, tallest (objects)"
+# waits: measure_goal-in-order-longest-first, for "in order of length (objects)" and "longest, shortest, tallest (objects)"
+# waits: measure_hint-in-order-shortest-first, for "start line (figure)" and "end (objects)"
+# waits: measure_hint-in-order-longest-first, for "start line (figure)" and "end (objects)"
+# waits: measure_lead-string, for "string (third object)"
+measure_lead-space: "Bir nesneyi iki direğin arasındaki yere sürükleyin."
+# waits: measure_lead-rooms-string, for "string (third object)"
+# waits: measure_lead-challenge-fill, for "string (third object)"
+# waits: measure_the-string, for "string (third object)"
+# waits: measure_ball, for "string (third object)"
+# waits: measure_string-tip, for "string (third object)"
+# waits: measure_string, for "string (third object)"
+# waits: measure_reading-fit-posts, for "fit (spaces)"
+# waits: measure_reading-fill-posts, for "fit (spaces)"
+# waits: measure_reading-not-fit-posts, for "fit (spaces)"
+# waits: measure_reading-fit-doorway, for "fit (spaces)"
+# waits: measure_reading-fill-doorway, for "fit (spaces)"
+# waits: measure_reading-not-fit-doorway, for "fit (spaces)"
+# waits: measure_goal-fill, for "fit (spaces)"
+measure_note-fill-pick: "Seçmek için bir çubuğa dokunun."
+# waits: measure_hint-fill, for "string (third object)", "fit (spaces)" and "the same length (objects)"
+# waits: measure_lead-unit, for "unit (length)"
+# waits: measure_lead-unit-free, for "unit (length)" and "end to end (units)"
+measure_lead-hall: "Altındaki fayansları numaralamak için bir halıya dokunun, sonra onu 2. yerdeki salon şeridine sürükleyin."
+# waits: measure_lead-challenge-longer-by, for "line up (objects)" and "end (objects)"
+measure_kind-rug: halı
+# waits: measure_ribbon-end, for "end (objects)"
+measure_pile-clip: Ataş kutusu
+measure_pile-pencil: Kalem kutusu
+# waits: measure_unit, for "unit (length)"
+# waits: measure_clear, for "unit (length)"
+measure_out-clip: Ataşlar
+measure_out-pencil: Kalemler
+# waits: measure_out-gaps, for "gap (units)"
+# waits: measure_out-overlaps, for "overlap (units)"
+# waits: measure_out-difference, for "how much longer (lengths)"
+# waits: measure_reading-fit-hall, for "fit (spaces)"
+# waits: measure_reading-fill-hall, for "fit (spaces)"
+# waits: measure_reading-not-fit-hall, for "fit (spaces)"
+# waits: measure_goal-longer-by-one, for "longer, shorter (objects)"
+# waits: measure_goal-longer-by-other, for "longer, shorter (objects)"
+# waits: measure_hint-longer-by-one, for "start line (figure)" and "end (objects)"
+# waits: measure_hint-longer-by-other, for "start line (figure)" and "end (objects)"
+# waits: measure_lead-hand-spans, for "hand span (units)"
+# waits: measure_lead-label, for "centimetre (units)"
+# waits: measure_cm, for "cm (centimetre)"
+# waits: measure_cm-long-one, for "centimetre (units)"
+# waits: measure_cm-long-other, for "centimetre (units)"
+# waits: measure_out-cube, for "centimetre cube (units)"
+# waits: measure_out-hand-span-a, for "hand span (units)"
+# waits: measure_out-hand-span-b, for "hand span (units)"
+# waits: measure_out-length, for "length (objects)"
+# waits: measure_clear-cube, for "centimetre cube (units)"
+# waits: measure_clear-clip, for "unit (length)"
+# waits: measure_pile-cube, for "centimetre cube (units)"
+measure_pile-hand-span-a: A eli
+measure_pile-hand-span-b: B eli
+measure_kind-board: tahta
+measure_kind-fingernail: tırnak
+# waits: measure_lead-ruler, for "ruler (tools)" and "end (objects)"
+# waits: measure_lead-tray-ruler, for "ruler (tools)"
+# waits: measure_lead-tap, for "ruler (tools)" and "space (ruler)"
+# waits: measure_lead-draw, for "ruler (tools)"
+# waits: measure_lead-build, for "centimetre cube (units)" and "mark (ruler)"
+# waits: measure_lead-challenge-draw-line, for "ruler (tools)"
+measure_kind-carrot: havuç
+measure_kind-spoon: kaşık
+measure_kind-feather: tüy
+measure_kind-leaf: yaprak
+# waits: measure_out-left, for "end (objects)"
+# waits: measure_out-right, for "end (objects)"
+# waits: measure_out-spaces, for "space (ruler)"
+# waits: measure_out-marks, for "mark (ruler)"
+# waits: measure_nearly, for "a bit more than, nearly (lengths)"
+# waits: measure_bit-more, for "a bit more than, nearly (lengths)"
+# waits: measure_tap-spaces, for "ruler (tools)" and "space (ruler)"
+# waits: measure_tap-marks, for "ruler (tools)" and "mark (ruler)"
+measure_pencil: Kurşun kalem
+# waits: measure_goal-draw-line, for "cm (centimetre)" and "mark (ruler)"
+# waits: measure_note-draw-line-short, for "longer, shorter (objects)"
+# waits: measure_note-draw-line-long, for "longer, shorter (objects)"
+# waits: measure_hint-draw-line, for "mark (ruler)", "space (ruler)" and "centimetre (units)"
+# waits: measure_m, for "m (metre)"
+# waits: measure_m-cm, for "m (metre)" and "cm (centimetre)"
+# waits: measure_out-metres, for "metre (units)" and "centimetre (units)"
+# waits: measure_marks, for "mark (ruler)"
+# waits: measure_marks-cm, for "centimetre (units)"
+# waits: measure_marks-m, for "metre (units)"
+measure_kind-scarf: atkı
+measure_kind-door: kapı
+measure_kind-cloth: kumaş
+# waits: measure_tape-end, for "tape measure (tools)"
+measure_cloth-end: Kumaşın ucu
+# waits: measure_lead-tape, for "tape measure (tools)"
+# waits: measure_lead-tape-objects, for "tape measure (tools)" and "end (objects)"
+# waits: measure_lead-floor-tape, for "tape measure (tools)"
+# waits: measure_lead-pit, for "tape measure (tools)"
+measure_lead-stall: "Kumaşı topundan çekmek için ucunu sürükleyin."
+# waits: measure_lead-challenge-pull-tape, for "tape measure (tools)"
+# waits: measure_goal-pull-tape, for "tape measure (tools)"
+# waits: measure_note-pull-tape-short, for "tape measure (tools)"
+# waits: measure_note-pull-tape-long, for "tape measure (tools)"
+# waits: measure_hint-pull-tape-tens, for "metre (units)" and "centimetre (units)"
+# waits: measure_hint-pull-tape-ones, for "metre (units)" and "space (ruler)"
+# waits: measure_hint-pull-tape-both, for "metre (units)" and "centimetre (units)"
+# waits: measure_note-in-order-line, for "line up (objects)" and "start line (figure)"
+# waits: measure_note-in-order-order, for "in order of length (objects)"
+# waits: measure_note-fill-long, for "longer, shorter (objects)" and "fit (spaces)"
+# waits: measure_note-fill-short, for "fit (spaces)"
+# waits: measure_note-longer-by-off-one, for "units long (lengths)"
+# waits: measure_note-longer-by-off-other, for "units long (lengths)"
+measure_side-deep: "{thing} (önden arkaya)"
+measure_side-wide: "{thing} (koldan kola)"
+# waits: measure_about, for "cm (centimetre)" and "estimate (lengths)"
+# waits: measure_check-short, for "cm (centimetre)" and "longer, shorter (objects)"
+# waits: measure_check-long, for "cm (centimetre)" and "longer, shorter (objects)"
+# waits: measure_check-same, for "length (objects)"
+# waits: measure_out-estimate, for "estimate (lengths)"
+# waits: measure_out-check, for "estimate (lengths)"
+# waits: measure_out-stride, for "stride (walking)"
+# waits: measure_measure, for "measure (lengths)"
+# waits: measure_stride, for "stride (walking)"
+measure_kind-hand: el
+# waits: measure_lead-measure, for "measure (lengths)"
+# waits: measure_lead-estimate, for "estimate (lengths)" and "measure (lengths)"
+# waits: measure_lead-strides, for "stride (walking)" and "measure (lengths)"
+# waits: measure_lead-challenge-estimate-line, for "estimate (lengths)"
+# waits: measure_goal-estimate-line, for "cm (centimetre)"
+# waits: measure_note-estimate-line-short, for "cm (centimetre)" and "longer, shorter (objects)"
+# waits: measure_note-estimate-line-long, for "cm (centimetre)" and "longer, shorter (objects)"
+# waits: measure_hint-estimate-line-more-one, for "mark (ruler)"
+# waits: measure_hint-estimate-line-more-other, for "mark (ruler)"
+# waits: measure_hint-estimate-line-less-one, for "mark (ruler)"
+# waits: measure_hint-estimate-line-less-other, for "mark (ruler)"
+# waits: measure_about-m, for "m (metre)" and "estimate (lengths)"
+measure_a: "{thing}"
+# waits: measure_sort-reading-cm, for "centimetre (units)" and "unit (length)"
+# waits: measure_sort-reading-m, for "metre (units)" and "unit (length)"
+measure_out-sorted: Ayrılan
+# waits: measure_lead-sort, for "unit (length)"
+measure_kind-stamp: pul
+measure_kind-key: anahtar
+measure_kind-shoe: ayakkabı
+measure_kind-car: araba
+measure_kind-room: oda
+measure_kind-bus: otobüs
+measure_kind-pool: yüzme havuzu
+measure_board: Sıçrama tahtası
+measure_heel-mark: Topuk izi
+# waits: measure_note-draw-line-draw, for "ruler (tools)"
+# waits: measure_note-estimate-line-draw, for "strip (figure)"
+# waits: measure_hint-estimate-line-zero-one, for "mark (ruler)"
+# waits: measure_hint-estimate-line-zero-other, for "mark (ruler)"
+# waits: measure_lead-marks, for "mark (ruler)" and "centimetre (units)"
+measure_another-thing: "Başka bir {thing}"
+measure_of-thing: "{thing}, {part}"

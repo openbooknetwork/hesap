@@ -54,3 +54,20 @@ export function goalRow({ T, hint, another, motion, actions = [], quiet = false 
     reset() { done = false; hinted = false; hintBtn?.setAttribute('aria-expanded', 'false'); hintText.hidden = true; },
   };
 }
+
+// The Check of a challenge, one draw at a time. checkState gives a draw's state: checked once the reader presses
+// Check, and locked with the verdict that ends the draw. A goal checked once a draw says once: true, or final: true
+// where its Check also changes the figure, as an estimate's Check slides the ruler in.
+export const checkState = () => ({ checked: false, locked: null });
+// lock keeps the verdict r of a Check for a goal checked once a draw, until Another one. A prompt leaves the Check
+// open: a note the goal lists in prompts, such as one that asks the reader to pick a stick first. lock gives the
+// verdict to show.
+export function lock(goal, cs, r) {
+  if (cs?.checked && !cs.locked && (goal?.once || goal?.final) && !goal.prompts?.includes(r.note)) cs.locked = r;
+  return cs?.locked ?? r;
+}
+// frozen says whether a Check has ended the draw. A family's input handlers refuse every change while it holds, so
+// the verdict matches the figure.
+export const frozen = cs => !!cs?.locked;
+// restCheck rests the Check button while the draw is ended.
+export const restCheck = (btn, cs) => { if (btn) btn.disabled = frozen(cs); };

@@ -7,13 +7,14 @@ import order from './order.js';
 import add from './add.js';
 import bar from './bar.js';
 import baseTen from './base-ten.js';
+import share from './share.js';
 import { scenes } from '../../kit/scenes.js';
 
-const SCENES = { bonds, count, match, order, add, bar, 'base-ten': baseTen };
+const SCENES = { bonds, count, match, order, add, bar, 'base-ten': baseTen, share };
 
 // leadKey names the line under the story's title for a page: how its figure is moved. The base ten blocks and their
-// world looks are moved in their own ways, the bar model by its ends, and every other scene by its counters. A
-// challenge says how its goal is reached.
+// world looks are moved in their own ways, the bar model by its ends, the counters of a share onto plates, and every
+// other scene by its counters. A challenge says how its goal is reached.
 const BT_GOALS = { 'build-number': 'build', 'add-to-target': 'build', 'build-sum': 'build', 'show-with-ones': 'break', 'take-to-target': 'take', 'fill-order': 'shop' };
 export function leadKey(spec) {
   if (!spec) return 'lead';
@@ -23,6 +24,7 @@ export function leadKey(spec) {
     if (spec.take) return 'lead-bt-take';
     return spec.chart === false ? 'lead-bt-loose' : 'lead-bt-chart';
   }
+  if (spec.scene === 'share') return spec.challenge ? 'lead-share-challenge' : spec.look === 'chocolate' ? 'lead-share-chocolate' : 'lead-share';
   if (spec.scene === 'bar') return spec.challenge ? 'lead-bar-challenge' : 'lead-bar';
   return spec.challenge ? 'lead-challenge' : 'lead';
 }

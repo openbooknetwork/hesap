@@ -6,7 +6,7 @@ import { U, ROD, COLUMN, LOOSE, columnKey, cardsLabel, measuresOf, counts, textO
 import { starGlyph, sheetGlyph, rodGlyph, cubeGlyph, pencilGlyph, bundleGlyph, bundlePencil, roseGlyph, bunchGlyph, smallPencilGlyph, shelfPencilGlyph, packGlyph, packetGlyph, biscuitGlyph, card, CARD_GAP,
   SPOT_MIN, under, dot, dots, blocks, chart, supply, shelf, pile, outline, waiting as waitBlock, list as wayList, jar, bundles, table, NUM, PL } from './base-ten-figures.js';
 import { arrange } from './places.js';
-import { carry, press } from './move.js';
+import { carry, press } from '../../kit/move.js';
 import { driver } from './driver.js';
 import { svg as el, svgPoint } from '../../kit/dom.js';
 import { stepper, chip, button, row, check } from '../../kit/panel.js';

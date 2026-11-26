@@ -2,7 +2,7 @@
 // of two equal facts, keeps its place empty, so the block does not move when the numbers change.
 import { svg as el } from '../../kit/dom.js';
 import { writtenLine, widthOf, reading, FACTS, FACT_IDS, factsOf, shownFacts, sameFact } from '../../kit/written.js';
-import { press } from './move.js';
+import { press } from '../../kit/move.js';
 
 // A fact's box is this much wider than its widest line, and the boxes stand GAP apart.
 const FACT_W = widthOf('00 + 00 = 00') + 20, GAP = 10;

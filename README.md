@@ -39,6 +39,7 @@ Scenes come in families. Each family is a folder under `src/families/`. A page n
 | Family | Scenes |
 |---|---|
 | `counters` | `bonds`, `count` |
+| `measure` | `line-up` |
 
 `counters/bonds` shows a whole and its two parts: a part-whole diagram, one or two ten frames with counters of two
 colours, a cup that hides a part and a list of the splits found. Its `index.mjs` holds the schema of its fields,
@@ -47,6 +48,10 @@ with a comment on every field.
 `counters/count` counts objects one by one: apples, birds, cups, shells or counters that take the next number when
 tapped, a closed box to count on from, counters that leave a tray, a marker in rows of ten, a bus and a staircase.
 Its `count.mjs` holds the schema of its fields.
+
+`measure/line-up` draws things with a length to scale and lines them up at a start line: objects on a bench seen
+from above, dragged along their places or out of a tray, things standing on one floor, and a sofa and a doorway in
+two rooms. Its `line-up.mjs` holds the schema of its fields, and `figures.js` the drawings the family's scenes share.
 
 The tag `prototypes` holds 13 more families from the prototype stories: `geo`, `axes`, `graph`, `wave`, `linear`,
 `chance`, `machine`, `parts`, `grid`, `venn`, `balance`, `network` and `proof`. A family comes back from there with

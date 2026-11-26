@@ -7,7 +7,7 @@ import { counter, show, put, R, HIT } from './counter.js';
 import { frames } from './frame.js';
 import { arrange, nearest } from './places.js';
 import { parts, numerals, hands, splits, pins, park, trays, trayPile } from './figures.js';
-import { carry, press } from './move.js';
+import { carry, press } from '../../kit/move.js';
 import { driver } from './driver.js';
 import { svg as el, svgPoint } from '../../kit/dom.js';
 import { slider, stepper, chip, button, row, check } from '../../kit/panel.js';

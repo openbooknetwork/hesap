@@ -444,3 +444,29 @@ counters_note-take-to-target-rod-back-break: "The tens column has no ten to spar
 counters_note-take-to-target-cubes-back: "The ones column has too few cubes. Put cubes back from the pile."
 counters_note-take-to-target-rod-back: "The tens column has too few rods. Put a rod back from the pile."
 counters_bt-wait-name-empty: "{label}, empty"
+counters_lead-share: "Tap or drag the counters onto the plates."
+counters_share-plate: "Plate {k}"
+counters_share-ctl-n: Counters
+counters_share-whole: Counters
+counters_share-same: The plates hold
+counters_share-hold-same: the same number
+counters_share-hold-different: different numbers
+counters_share-over: Left over
+counters_share-plate-left: "Plate {k}, left"
+counters_share-plate-right: "Plate {k}, right"
+counters_share-wrapper: Wrapper
+counters_share-ctl-plates: Plates
+counters_share-halve: Halve each plate
+counters_share-unhalve: Take the small plates away
+counters_lead-share-chocolate: "Tap or drag the pieces onto the plates."
+counters_lead-share-challenge: "Share the counters onto plates to find the answer, set it, then press Check."
+counters_goal-fraction-of-set-half: "Find one half of the {n} counters, set your answer, then press Check."
+counters_goal-fraction-of-set-quarter: "Find one quarter of the {n} counters, set your answer, then press Check."
+counters_ctl-answer-half: "One half of {n} is"
+counters_ctl-answer-quarter: "One quarter of {n} is"
+counters_hint-fraction-of-set-half: "One half is one of 2 equal parts. Set out 2 plates, put the counters on them one at a time until the tray is empty, then count the counters on one plate."
+counters_hint-fraction-of-set-quarter: "One quarter is one of 4 equal parts. Set out 4 plates, put the counters on them one at a time until the tray is empty, then count the counters on one plate."
+counters_note-fraction-of-set-less-half: "One half of {n} is less than {a}. Share the {n} counters onto 2 plates and count the counters on one plate."
+counters_note-fraction-of-set-more-half: "One half of {n} is more than {a}. Share the {n} counters onto 2 plates and count the counters on one plate."
+counters_note-fraction-of-set-less-quarter: "One quarter of {n} is less than {a}. Share the {n} counters onto 4 plates and count the counters on one plate."
+counters_note-fraction-of-set-more-quarter: "One quarter of {n} is more than {a}. Share the {n} counters onto 4 plates and count the counters on one plate."

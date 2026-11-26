@@ -1,8 +1,8 @@
 // The Node half of the counters family. The bonds scene moves counters between parts and fills ten frames, the
 // count scene counts objects one by one, the match scene pairs two rows, the order scene compares numbers, the add
-// scene joins two groups and writes their sum, the bar scene draws a whole and its parts as a bar model, and the
-// base-ten scene counts rods of ten and single cubes. It checks a page's fields against its scene and says what each
-// link shows when the page opens.
+// scene joins two groups and writes their sum, the bar scene draws a whole and its parts as a bar model, the
+// base-ten scene counts rods of ten and single cubes, and the share scene shares counters onto plates. It checks a
+// page's fields against its scene and says what each link shows when the page opens.
 import { schema } from '@openbooknetwork/kitap';
 import { LOOKS, modeOf, capOf, opening, counts, measuresOf } from './model.js';
 import { GOALS, challengeStart } from './goals.js';
@@ -12,6 +12,7 @@ import order from './order.mjs';
 import add from './add.mjs';
 import bar from './bar.mjs';
 import baseTen from './base-ten.mjs';
+import share from './share.mjs';
 import { numbers } from '../../kit/format.js';
 import { list, challenge, drawn, value } from '../../node.mjs';
 
@@ -101,7 +102,7 @@ function startBonds(spec, lang, id) {
 
 // Each scene checks its own fields, so the family's schema lets every field through to the scene.
 const Fields = z.object({}).passthrough();
-const SCENES = { bonds: { read: readBonds, start: startBonds }, count, match, order, add, bar, 'base-ten': baseTen };
+const SCENES = { bonds: { read: readBonds, start: startBonds }, count, match, order, add, bar, 'base-ten': baseTen, share };
 const read = ({ scene, ...fields }, info, ctx) => SCENES[scene].read(fields, info, ctx);
 const start = (spec, lang, id) => SCENES[spec.scene].start(spec, lang, id);
 

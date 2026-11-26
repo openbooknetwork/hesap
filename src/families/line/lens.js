@@ -1,27 +1,20 @@
 // The lens: a window above the point that shows about a dozen gaps of the line around it at full size, for a line whose
-// gaps are too narrow to tell apart on the stage. It draws the marks, the labels and the arcs the line has there.
+// gaps are too narrow to tell apart on the stage. The kit gives the frame, and this file draws the marks, the labels
+// and the arcs the line has there.
 import { svg as el } from '../../kit/dom.js';
+import { lensFrame } from '../../kit/lens.js';
 import { arc, house, plaque } from './figures.js';
 
 const GAP = 21, SPAN = 16, H = 84, LINE = -56; // The lens's gap, its width in gaps, its height and the height of its line.
 export const LENS_H = H + 8; // The room the lens and its tip take above the point.
-let made = 0;
 
 // lens makes the window. Its group stands with the middle of its foot at 0, 0. draw shows the line around the place
 // c, counted in marks, on a line of n gaps. label gives the words of mark k, or null for a short mark, and arcs are
 // the jumps of the point.
 export function lens() {
-  const w = GAP * SPAN, id = `line-lens-${++made}`;
-  const inner = el('g', { 'clip-path': `url(#${id})` }), tip = el('path', { class: 'line-lens-tip', d: 'M -8 -1 L 0 8 L 8 -1 Z' });
-  const g = el('g', { class: 'line-lens', 'aria-hidden': 'true', display: 'none' }, [
-    el('defs', {}, [el('clipPath', { id }, [el('rect', { x: -w / 2, y: -H, width: w, height: H, rx: 10 })])]),
-    el('rect', { class: 'line-lens-box', x: -w / 2, y: -H, width: w, height: H, rx: 10 }), tip, inner,
-  ]);
+  const frame = lensFrame({ prefix: 'line', w: GAP * SPAN, h: H }), { inner, w } = frame;
   return {
-    el: g, w,
-    show(on) { g.setAttribute('display', on ? 'inline' : 'none'); },
-    // at moves the lens so that it stays on the stage, with its tip over the point at x.
-    at(x, y, lo, hi) { const cx = Math.max(lo + w / 2, Math.min(hi - w / 2, x)); g.setAttribute('transform', `translate(${cx} ${y})`); tip.setAttribute('transform', `translate(${x - cx} 0)`); },
+    el: frame.el, w, show: frame.show, at: frame.at,
     // On the street look the lens shows the houses with their door numbers in place of the marks.
     draw(c, n, label, arcs, street = false) {
       const x = k => (k - c) * GAP, lo = Math.max(0, Math.floor(c - SPAN / 2 - 1)), hi = Math.min(n, Math.ceil(c + SPAN / 2 + 1)), kids = [];

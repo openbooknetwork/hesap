@@ -56,6 +56,8 @@ function glyph(kind, r) {
   // their colour.
   if (kind === 'egg-brown' || kind === 'egg-white') return [el('ellipse', { class: 'counters-body', rx: r * 0.8, ry: r * 1.02 }),
     ...(kind === 'egg-brown' ? [[-0.35, -0.45], [0.3, -0.2], [-0.15, 0.25], [0.35, 0.5], [-0.42, 0.62], [0.05, -0.75]].map(([cx, cy]) => el('circle', { class: 'counters-speck', cx: cx * r, cy: cy * r, r: r * 0.09 })) : [])];
+  // A piece of chocolate: a square with the raised block of the mould on it.
+  if (kind === 'chocolate') return [el('rect', { class: 'counters-choc', x: -r, y: -r, width: 2 * r, height: 2 * r, rx: r * 0.14 }), el('rect', { class: 'counters-choc-top', x: -r * 0.66, y: -r * 0.66, width: r * 1.32, height: r * 1.32, rx: r * 0.1 })];
   if (kind === 'bead') return [el('circle', { class: 'counters-body', r }), el('circle', { class: 'counters-shine', r: r * 0.32, cx: -r * 0.35, cy: -r * 0.35 })];
   if (kind === 'car') {
     const w = r * 1.5, l = r * 2.5;

@@ -507,3 +507,24 @@
 .hesap-counters .counters-bt-faded{opacity:.3}
 .hesap-counters .counters-bt-note rect{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.5}
 .hesap-counters .counters-bt-spill{fill:var(--counters-gold-edge);font-weight:700}
+
+/* The share scene: the plates the counters are shared onto, their numbers, the arrow under the plate whose turn is
+   next, and the press areas over the tray and the plates. */
+.hesap-counters .counters-plate{fill:var(--counters-light);stroke:var(--ink-2);stroke-width:2}
+.hesap-counters .counters-plate-well{fill:none;stroke:var(--rule);stroke-width:2}
+.hesap-counters .counters-plate.counters-hot{stroke:var(--accent);stroke-width:4}
+.hesap-counters .counters-plate-num{font-size:max(16px,calc(14px / var(--counters-k,1)));font-weight:700;fill:var(--ink-2)}
+.hesap-counters .counters-turn-head{fill:var(--accent);stroke:none}
+.hesap-counters .counters-share-hit{fill:transparent;cursor:grab}
+.hesap-counters .counters-share-hit.drag{cursor:grabbing}
+.hesap-counters .counters-pair{pointer-events:none}
+.hesap-counters .counters-held{pointer-events:none}
+/* The chocolate bar of the share scene: its wrapper, the foil under the pieces, the empty place a piece leaves, and
+   the pieces. */
+.hesap-counters .counters-wrapper{fill:color-mix(in srgb,var(--hesap-red) 70%,var(--paper));stroke:var(--counters-wood-edge);stroke-width:2}
+.hesap-counters .counters-wrapper.counters-hot{stroke:var(--accent);stroke-width:4}
+.hesap-counters .counters-wrapper-end{fill:color-mix(in srgb,var(--hesap-red) 55%,var(--paper));stroke:var(--counters-wood-edge);stroke-width:2;stroke-linejoin:round}
+.hesap-counters .counters-foil{fill:var(--counters-metal);stroke:var(--ink-2);stroke-width:1}
+.hesap-counters .counters-piece-gone{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:4 3}
+.hesap-counters .counters-choc{fill:var(--counters-wood-dark);stroke:color-mix(in srgb,var(--counters-wood-dark) 70%,var(--counters-dark));stroke-width:1.5}
+.hesap-counters .counters-choc-top{fill:color-mix(in srgb,var(--counters-wood-dark) 85%,var(--paper));stroke:none}

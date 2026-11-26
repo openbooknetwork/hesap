@@ -1,0 +1,62 @@
+parts_lead: "Slide and turn the cut lines and watch the parts."
+parts_lead-fixed: "Look at the parts the cut lines make."
+parts_cut-line: Cut line
+parts_knob: Knob that turns the cut line
+parts_turn-over: Turn one part round
+parts_put-back: Put the part back
+parts_readout-parts: Parts
+parts_readout-equal: The parts are
+parts_value-equal: equal
+parts_value-unequal: unequal
+parts_lead-tap: "Tap the parts to shade them."
+parts_part: "Part {n}"
+parts_shape: Shape
+parts_shape-square: Square
+parts_shape-rectangle: Rectangle
+parts_shape-circle: Circle
+parts_shape-triangle: Triangle
+parts_readout-shaded: Shaded parts
+parts_readout-name: Shaded
+parts_readout-fraction: Shaded
+parts_readout-compare: "A's shading is"
+parts_readout-value-bigger: "bigger than B's"
+parts_readout-value-smaller: "smaller than B's"
+parts_readout-value-same: "the same size as B's"
+parts_value-bigger: bigger
+parts_value-smaller: smaller
+parts_value-same: the same size
+parts_lead-garden: "Slide and turn the fences and watch the plots."
+parts_lead-halve: "Press the button to cut each part in half."
+parts_halve: Cut each part in half
+parts_unhalve: Take the new cuts away
+parts_readout-parts-garden: Plots
+parts_readout-equal-garden: The plots are
+parts_thing-square: square
+parts_thing-rectangle: rectangle
+parts_thing-circle: circle
+parts_lead-challenge-cut-quarters: "Slide and turn the cuts until they make quarters, then press Check."
+parts_lead-challenge-shade-fraction: "Tap the parts to shade the fraction, then press Check."
+parts_goal-cut-quarters: "Slide and turn the two cuts until they cut the {shape} into quarters, then press Check."
+parts_note-cut-quarters-count: "The two cuts make {n} parts, and quarters are 4 equal parts."
+parts_note-cut-quarters-none: "The two cuts lie beside the {shape} and cut nothing. Quarters are 4 equal parts."
+parts_note-cut-quarters-left: "The 4 parts are not all the same size. One cut passes left of the middle, so slide it to the right."
+parts_note-cut-quarters-right: "The 4 parts are not all the same size. One cut passes right of the middle, so slide it to the left."
+parts_note-cut-quarters-above: "The 4 parts are not all the same size. One cut passes above the middle, so slide it down."
+parts_note-cut-quarters-below: "The 4 parts are not all the same size. One cut passes below the middle, so slide it up."
+parts_note-cut-quarters-angle: "The 4 parts are not all the same size. Both cuts go through the middle, so turn them until one goes up and down and one goes across."
+parts_hint-cut-quarters: "First slide each cut until it goes through the middle. Then turn one cut up and down and the other across, so that they make a cross."
+parts_goal-shade-fraction: "Shade {fraction} of the {shape}, then press Check."
+parts_note-shade-fraction-none: "Nothing is shaded yet. Tap the parts to shade {fraction} of the {shape}."
+parts_note-shade-fraction-less: "The {n} shaded parts cover less than {fraction} of the {shape}."
+parts_note-shade-fraction-less-one: "The 1 shaded part covers less than {fraction} of the {shape}."
+parts_note-shade-fraction-more: "The {n} shaded parts cover more than {fraction} of the {shape}."
+parts_note-shade-fraction-more-one: "The 1 shaded part covers more than {fraction} of the {shape}."
+parts_hint-shade-fraction-2-one-half: "2 equal parts make 2 halves, so one half is 1 part. Shade 1 part."
+parts_hint-shade-fraction-4-one-half: "4 equal parts make 4 quarters, so one quarter is 1 part. One half is two quarters, so shade 2 parts."
+parts_hint-shade-fraction-4-one-quarter: "4 equal parts make 4 quarters, so one quarter is 1 part. Shade 1 part."
+parts_hint-shade-fraction-4-three-quarters: "4 equal parts make 4 quarters, so one quarter is 1 part. Three quarters is 3 parts, so shade 3 parts."
+parts_hint-shade-fraction-8-one-half: "8 equal parts make 4 quarters, so one quarter is 2 parts. One half is two quarters, so shade 4 parts."
+parts_hint-shade-fraction-8-one-quarter: "8 equal parts make 4 quarters, so one quarter is 2 parts. Shade 2 parts."
+parts_hint-shade-fraction-8-three-quarters: "8 equal parts make 4 quarters, so one quarter is 2 parts. Shade 2 parts for each of 3 quarters, 6 parts in all."
+parts_lead-slide: "Slide the cut line and watch the parts."
+parts_lead-turn: "Turn the cut lines by their knobs and watch the parts."

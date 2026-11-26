@@ -11,9 +11,10 @@ before a commit. The book's `agents/story.md` says how a story is checked.
 - The core (`src/index.mjs`, `src/client.js`) finds the family of a page's scene, gives it a stage and a panel,
   shows the story's cover or the family's overview scene, and checks every link in the text.
 - The kit (`src/kit/`) holds what every family shares: `panel.js` (slider, chip, button, segment, stepper),
-  `goal.js` (the challenge line), `text.js` (live values and formulas in the text), `drag.js`, `motion.js`
-  (anime.js with a tracker), `play.js` (Start and a time slider), `format.js` (numbers per language), `scenes.js`
-  (one scene of a family on the stage at a time) and `dom.js`.
+  `goal.js` (the challenge line and the lock of its Check), `text.js` (live values and formulas in the text), `drag.js`, `move.js` (a drag
+  that tells a tap from a carry), `motion.js` (anime.js with a tracker), `play.js` (Start and a time slider),
+  `format.js` (numbers per language), `scenes.js` (one scene of a family on the stage at a time), `lens.js` (the frame
+  of a window that shows a close part of a figure at full size) and `dom.js`.
   A need that two families share goes into the kit.
 - A family's Node half exports `id`, `scenes`, `schema`, `read`, `start` and an optional `bundle`. Its browser half
   exports a function that takes the core's `api` and returns `show`, `hide`, `point`, `lang` and `theme`, and `lead`
@@ -52,6 +53,11 @@ before a commit. The book's `agents/story.md` says how a story is checked.
 - A reader cannot predict a challenge. The release spec asks for targets that the engine draws when the page opens
   and again on "Another one", from what the page declares. The prototypes still list fixed `targets`, and a new
   challenge is written to be drawn.
+- A goal checked once a draw says `once: true`, or `final: true` where its Check also changes the figure. The kit's
+  `goal.js` keeps its Check: `checkState()` for each draw, `lock(goal, cs, verdict)` after a Check, which keeps the
+  verdict until "Another one", `frozen(cs)` while it stands and `restCheck(button, cs)` to rest Check. A note the goal
+  lists in `prompts`, such as one that asks the reader to pick a stick first, leaves the Check open. A family's input
+  handlers refuse every change while `frozen(cs)` holds, so the verdict matches the figure.
 - Colour is a second cue. Two parts of a figure that a reader has to tell apart differ by position, shape or a
   written label as well, and every control and readout is named without a colour.
 - Colours are the theme's CSS tokens, so a theme switch needs no redraw. Kitap gives `--paper`, `--paper-2`, `--sea`,

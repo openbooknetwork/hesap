@@ -1,0 +1,197 @@
+measure_lead: "Drag or tap the objects and compare them."
+measure_lead-slide: "Drag the objects along their places and compare them."
+measure_lead-tray: "Drag the objects out of the tray into the places."
+measure_lead-floor: "Drag the things to other places on the floor."
+measure_lead-rooms: "Try to drag the sofa to the doorway."
+measure_lead-challenge: "Slide the objects to the start line and swap their places, then press Check."
+measure_start-line: Start line
+measure_shortest: Shortest
+measure_longest: Longest
+measure_tallest: Tallest
+measure_narrowest: Narrowest
+measure_widest: Widest
+measure_the: "the {thing}"
+measure_lettered: "{thing} {letter}"
+measure_kind-ribbon: ribbon
+measure_kind-pencil: pencil
+measure_kind-crayon: crayon
+measure_kind-stick: stick
+measure_kind-straw: straw
+measure_kind-snake: snake
+measure_kind-book: book
+measure_kind-box: box
+measure_kind-child: child
+measure_kind-plant: plant
+measure_kind-tower: tower
+measure_kind-bottle: bottle
+measure_kind-sofa: sofa
+measure_kinds-ribbon: ribbons
+measure_kinds-pencil: pencils
+measure_kinds-crayon: crayons
+measure_kinds-stick: sticks
+measure_kinds-straw: straws
+measure_kinds-snake: snakes
+measure_kinds-book: books
+measure_kinds-box: boxes
+measure_reading-longer: "{a} is longer than {b}."
+measure_reading-taller: "{a} is taller than {b}."
+measure_reading-wider: "{a} is wider than {b}."
+measure_reading-same-long: "{a} and {b} are the same length."
+measure_reading-same-tall: "{a} and {b} are the same height."
+measure_reading-same-wide: "{a} and {b} are the same width."
+measure_goal-in-order-shortest-first: "Put the {things} in order of length, from shortest to longest."
+measure_goal-in-order-longest-first: "Put the {things} in order of length, from longest to shortest."
+measure_hint-in-order-shortest-first: "First slide every {thing} to the start line. Then the {thing} whose other end reaches least far goes first."
+measure_hint-in-order-longest-first: "First slide every {thing} to the start line. Then the {thing} whose other end reaches furthest goes first."
+measure_lead-string: "Drag the ball of string onto a thing, stretch the string, then carry it to another thing."
+measure_lead-space: "Drag an object into the place between the posts."
+measure_lead-rooms-string: "Lay the string on the sofa, stretch it, then carry it to the doorway."
+measure_lead-challenge-fill: "Measure with the string, tap a stick to pick it, then press Check."
+measure_the-string: "the string"
+measure_ball: Ball of string
+measure_string-tip: Tip of the string
+measure_reading-fit-posts: "{a} fits between the posts."
+measure_reading-fill-posts: "{a} fits between the posts and fills the space exactly."
+measure_reading-not-fit-posts: "{a} does not fit between the posts."
+measure_reading-fit-doorway: "{a} fits through the doorway."
+measure_reading-fill-doorway: "{a} fits through the doorway and fills the space exactly."
+measure_reading-not-fit-doorway: "{a} does not fit through the doorway."
+measure_goal-fill: "Find the stick that fills the space between the posts exactly."
+measure_note-fill-pick: "Tap a stick to pick it."
+measure_hint-fill: "Stretch the string from one post to the other. Then lay it on each stick. The stick that fills the space exactly is the same length as the string."
+measure_lead-unit: "Tap the box of units or drag a unit onto an object, and count the units."
+measure_lead-unit-free: "Drag the units along the row until each one touches the one before it."
+measure_lead-hall: "Tap a rug to number the tiles under it, then drag it into the hall's strip in place 2."
+measure_lead-challenge-longer-by: "Line up the straw, lay clips past its end, pull the ribbon out, then press Check."
+measure_kind-rug: rug
+measure_ribbon-end: End of the ribbon
+measure_pile-clip: Box of clips
+measure_pile-pencil: Cup of pencils
+measure_unit: Unit
+measure_clear: Take the units back
+measure_out-clip: Clips
+measure_out-pencil: Pencils
+measure_out-gaps: Gaps
+measure_out-overlaps: Overlaps
+measure_out-difference: How much longer
+measure_reading-fit-hall: "{a} fits in the hall."
+measure_reading-fill-hall: "{a} fits in the hall and fills the space exactly."
+measure_reading-not-fit-hall: "{a} does not fit in the hall."
+measure_goal-longer-by-one: "Make the ribbon {n} clip longer than the straw."
+measure_goal-longer-by-other: "Make the ribbon {n} clips longer than the straw."
+measure_hint-longer-by-one: "First slide the straw to the start line. Then lay {n} clip from the other end of the straw, and pull the ribbon out to the end of the clip."
+measure_hint-longer-by-other: "First slide the straw to the start line. Then lay {n} clips from the other end of the straw, and pull the ribbon out to the end of the last clip."
+measure_string: String
+measure_lead-hand-spans: "Tap the hand or drag it onto the {thing}, and count the hand spans."
+measure_lead-label: "Tap the length written on the {thing} to write it in words."
+measure_cm: "{n} cm"
+measure_cm-long-one: "{n} centimetre"
+measure_cm-long-other: "{n} centimetres"
+measure_out-cube: Cubes
+measure_out-hand-span-a: Hand span A
+measure_out-hand-span-b: Hand span B
+measure_out-length: Length
+measure_clear-cube: Take the cubes back
+measure_clear-clip: Take the units back
+measure_pile-cube: Box of cubes
+measure_pile-hand-span-a: Hand A
+measure_pile-hand-span-b: Hand B
+measure_kind-board: board
+measure_kind-fingernail: fingernail
+measure_lead-ruler: "Drag the object along the ruler and read the numbers at its two ends."
+measure_lead-tray-ruler: "Drag the object out of the tray onto the ruler, then slide it along."
+measure_lead-tap: "Tap the ruler between the two ends to number the spaces one by one."
+measure_lead-draw: "Drag the pencil's tip along the ruler to draw a line."
+measure_lead-build: "Lay cubes along the {thing} and watch the marks they leave on the strip."
+measure_lead-challenge-draw-line: "Drag the pencil's tip along the ruler, then press Check."
+measure_kind-carrot: carrot
+measure_kind-spoon: spoon
+measure_kind-feather: feather
+measure_kind-leaf: leaf
+measure_out-left: Left end
+measure_out-right: Right end
+measure_out-spaces: Spaces
+measure_out-marks: Marks
+measure_nearly: "nearly {n}"
+measure_bit-more: "a bit more than {n}"
+measure_tap-spaces: Ruler, tap to number the next space
+measure_tap-marks: Ruler, tap to number the next mark
+measure_pencil: Pencil
+measure_goal-draw-line: "Draw a line {length} cm long from the mark at {at}."
+measure_note-draw-line-short: "Your line is {len} cm long, {d} cm short of {length} cm. Press Another one for a new line."
+measure_note-draw-line-long: "Your line is {len} cm long, {d} cm longer than {length} cm. Press Another one for a new line."
+measure_hint-draw-line: "First find the mark at {at}. Then count {length} spaces to the right, one for each centimetre, and stop at the mark you reach."
+measure_m: "{m} m"
+measure_m-cm: "{m} m {c} cm"
+measure_out-metres: Metres and centimetres
+measure_marks: Marks
+measure_marks-cm: Centimetres
+measure_marks-m: Metres
+measure_kind-scarf: scarf
+measure_kind-door: door
+measure_kind-cloth: cloth
+measure_tape-end: End of the tape
+measure_cloth-end: End of the cloth
+measure_lead-tape: "Drag the end of the tape out of its case and read the number at the mouth."
+measure_lead-tape-objects: "Drag the objects onto the tape and read the number at each right end."
+measure_lead-floor-tape: "Drag the end of the tape down to the floor."
+measure_lead-pit: "Drag the end of the tape over the sand to the edge of the board."
+measure_lead-stall: "Drag the end of the cloth to pull it off the roll."
+measure_lead-challenge-pull-tape: "Pull the end of the tape out or wind it back, then press Check."
+measure_goal-pull-tape: "Pull the tape out to {m}."
+measure_note-pull-tape-short: "The tape is out to {got}, {d} cm short of {m}. Press Another one for a new length."
+measure_note-pull-tape-long: "The tape is out to {got}, {d} cm past {m}. Press Another one for a new length."
+measure_hint-pull-tape-tens: "1 m is 100 cm, so {m} is 100 cm and {c} cm more. Count in tens past 100 to {n}."
+measure_hint-pull-tape-ones: "1 m is 100 cm, so {m} is 100 cm and {c} cm more. Count {c} spaces past 100, to {n}."
+measure_hint-pull-tape-both: "1 m is 100 cm, so {m} is 100 cm and {c} cm more. Count in tens past 100 to {tens}, then {ones} more."
+measure_note-in-order-line: "Line every {thing} up at the start line first."
+measure_note-in-order-order: "The {things} are not in order of length yet."
+measure_note-fill-long: "{name} is too long for the space. Press Another one for a new space."
+measure_note-fill-short: "{name} fits but leaves room between the posts. Press Another one for a new space."
+measure_note-longer-by-off-one: "The ribbon is {len} clip long, and it needs {want}, which is {straw} for the straw and {by} more. Press Another one for a new straw."
+measure_note-longer-by-off-other: "The ribbon is {len} clips long, and it needs {want}, which is {straw} for the straw and {by} more. Press Another one for a new straw."
+measure_side-deep: "{thing} from front to back"
+measure_side-wide: "{thing} from arm to arm"
+measure_about: "about {n} cm"
+measure_check-short: "{n} cm too short"
+measure_check-long: "{n} cm too long"
+measure_check-same: "the same as the length you measure"
+measure_out-estimate: Estimate
+measure_out-check: Your estimate
+measure_out-stride: Strides
+measure_measure: Measure
+measure_stride: Take a stride
+measure_kind-hand: hand
+measure_lead-measure: "Slide the objects along the strip, then press Measure."
+measure_lead-estimate: "Set your estimate, then press Measure."
+measure_lead-strides: "Take strides across the hall and count them, then press Measure."
+measure_lead-challenge-estimate-line: "Drag the pencil's tip to draw the line by eye, then press Check."
+measure_goal-estimate-line: "Draw a line about {length} cm long from 0."
+measure_note-estimate-line-short: "Your line is {len} cm long, {d} cm too short. Try another one."
+measure_note-estimate-line-long: "Your line is {len} cm long, {d} cm too long. Try another one."
+measure_hint-estimate-line-more-one: "{length} is {d} more than 10. Go past the mark at 10 by about {d} fingernail."
+measure_hint-estimate-line-more-other: "{length} is {d} more than 10. Go past the mark at 10 by about {d} fingernails."
+measure_hint-estimate-line-less-one: "{length} is {d} less than 10. Stop about {d} fingernail before the mark at 10."
+measure_hint-estimate-line-less-other: "{length} is {d} less than 10. Stop about {d} fingernails before the mark at 10."
+measure_about-m: "about {n} m"
+measure_a: "a {thing}"
+measure_sort-reading-cm: "{a} is {about} long, so centimetres are the better unit."
+measure_sort-reading-m: "{a} is {about} long, so metres are the better unit."
+measure_out-sorted: Sorted
+measure_lead-sort: "Drag each card into the bin of its better unit, or tap a card and then a bin."
+measure_kind-stamp: stamp
+measure_kind-key: key
+measure_kind-shoe: shoe
+measure_kind-car: car
+measure_kind-room: room
+measure_kind-bus: bus
+measure_kind-pool: swimming pool
+measure_board: Take-off board
+measure_heel-mark: Heel mark
+measure_note-draw-line-draw: "Drag the pencil's tip along the ruler to draw your line."
+measure_note-estimate-line-draw: "Drag the pencil's tip along the strip to draw your line."
+measure_hint-estimate-line-zero-one: "Draw the line about {length} fingernail past the 0 mark."
+measure_hint-estimate-line-zero-other: "Draw the line about {length} fingernails past the 0 mark."
+measure_lead-marks: "Switch the marks between centimetres and metres, and watch the number at the mouth of the case."
+measure_another-thing: "Another {thing}"
+measure_of-thing: "{thing}, {part}"

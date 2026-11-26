@@ -1,6 +1,6 @@
-// Carrying a counter from one place to another. A press that hardly moves is a tap, and Enter or Space on a focused
-// counter is a tap too, so every move works by touch, by mouse and by keys.
-import { drag } from '../../kit/drag.js';
+// Carrying a part of a figure from one place to another. A press that hardly moves is a tap, and Enter or Space on a
+// focused part is a tap too, so every move works by touch, by mouse and by keys.
+import { drag } from './drag.js';
 
 // A pointer that travels less than this many pixels makes a tap.
 const STILL = 6;

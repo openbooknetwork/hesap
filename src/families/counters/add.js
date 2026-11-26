@@ -16,7 +16,7 @@ import { counter, show, put, gone, R } from './counter.js';
 import { frames, CELL } from './frame.js';
 import { waitTray, die, DIE_SIZE, shelfWays, crate, JAR_HIT, seedTray, eggBox, domino, pitch, bench } from './add-figures.js';
 import { factsBlock } from './facts.js';
-import { carry, press } from './move.js';
+import { carry, press } from '../../kit/move.js';
 import { driver } from './driver.js';
 import { svg as el, svgPoint } from '../../kit/dom.js';
 import { stepper, chip, button, segment, row, check } from '../../kit/panel.js';

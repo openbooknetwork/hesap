@@ -444,3 +444,29 @@ counters_bakery-column-ones-second-only: "Bisküviler, fırından {b}"
 # waits: counters_note-take-to-target-cubes-back, for "column (place value chart)" and "rod, cube (base ten blocks)"
 # waits: counters_note-take-to-target-rod-back, for "column (place value chart)" and "rod, cube (base ten blocks)"
 counters_bt-wait-name-empty: "{label}, boş"
+# waits: counters_lead-share, for "plate (figure)" in the book's i18n/terms/tr.yaml
+# waits: counters_share-plate, for "plate (figure)"
+counters_share-ctl-n: Sayaçlar
+counters_share-whole: Sayaçlar
+# waits: counters_share-same, for "plate (figure)"
+counters_share-hold-same: aynı sayıda
+counters_share-hold-different: farklı sayıda
+# waits: counters_share-over, for "left over (groups)"
+# waits: counters_share-plate-left, for "plate (figure)"
+# waits: counters_share-plate-right, for "plate (figure)"
+counters_share-wrapper: Ambalaj
+# waits: counters_share-ctl-plates, for "plate (figure)"
+# waits: counters_share-halve, for "halve (shapes, sets)" and "plate (figure)"
+# waits: counters_share-unhalve, for "plate (figure)"
+# waits: counters_lead-share-chocolate, for "plate (figure)"
+# waits: counters_lead-share-challenge, for "plate (figure)"
+# waits: counters_goal-fraction-of-set-half, for "one half, halves (shapes, sets)"
+# waits: counters_goal-fraction-of-set-quarter, for "one quarter, quarters (shapes, sets)"
+# waits: counters_ctl-answer-half, for "half of, a quarter of (numbers)"
+# waits: counters_ctl-answer-quarter, for "half of, a quarter of (numbers)"
+# waits: counters_hint-fraction-of-set-half, for "one half, halves (shapes, sets)", "plate (figure)" and "tray (figure)"
+# waits: counters_hint-fraction-of-set-quarter, for "one quarter, quarters (shapes, sets)", "plate (figure)" and "tray (figure)"
+# waits: counters_note-fraction-of-set-less-half, for "half of, a quarter of (numbers)" and "plate (figure)"
+# waits: counters_note-fraction-of-set-more-half, for "half of, a quarter of (numbers)" and "plate (figure)"
+# waits: counters_note-fraction-of-set-less-quarter, for "half of, a quarter of (numbers)" and "plate (figure)"
+# waits: counters_note-fraction-of-set-more-quarter, for "half of, a quarter of (numbers)" and "plate (figure)"

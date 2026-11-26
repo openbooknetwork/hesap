@@ -1,0 +1,71 @@
+/* parts: every colour in the figure is a theme token, so a theme switch needs no redraw. The bread is mixed from the
+   gold hue and the paper. The crust's bark, the soil, the fence wood and the shadow of a knife's cut take hues no token gives. */
+.hesap-parts{--parts-soil:#7a4a26;--parts-wood:#5a3a1a;--parts-wood-dark:#3a2410;--parts-shadow:#000;--parts-bark:#6b3d12;--parts-crumb:color-mix(in srgb,var(--hesap-gold) 22%,light-dark(var(--paper),var(--ink)));--parts-crust:color-mix(in srgb,var(--hesap-gold) 62%,var(--parts-bark))}
+/* A finger on the figure drags a cut and leaves the page still. Chrome honours touch-action on the svg alone. */
+.hesap-parts .parts-svg{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;overflow:hidden;font-family:var(--body);-webkit-user-select:none;user-select:none}
+
+.hesap-parts .parts-shape{fill:var(--panel)}
+.hesap-parts .parts-edge{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;pointer-events:none}
+.hesap-parts .parts-part{fill:transparent;stroke:none}
+.hesap-parts .parts-part.parts-on{fill:var(--accent)}
+.hesap-parts .parts-part-hatch{pointer-events:none;opacity:.5}
+.hesap-parts .parts-hatch line{stroke:var(--ink);stroke-width:2}
+/* A link to the parts outlines the whole. */
+.hesap-parts .parts-hot .parts-edge{stroke:var(--accent);stroke-width:4.5}
+.hesap-parts .parts-hot .parts-crust{stroke:var(--accent);stroke-width:4}
+
+/* A part a tap shades, the dot at the middle of a whole, the letter that names it on a page with two wholes, and the
+   fraction or the words written beside it. A link to the shaded parts outlines them. */
+.hesap-parts .parts-tap{cursor:pointer;outline:none}
+/* A challenge checked once keeps its figure still until Another one. */
+.hesap-parts .parts-frozen .parts-tap,.hesap-parts .parts-frozen .parts-grip,.hesap-parts .parts-frozen .parts-knob{cursor:default}
+.hesap-parts .parts-tap:focus-visible{stroke:var(--accent);stroke-width:4;stroke-dasharray:6 4}
+.hesap-parts .parts-hot-on .parts-on{stroke:var(--ink);stroke-width:6;stroke-linejoin:round}
+.hesap-parts .parts-hot .parts-part{stroke:var(--accent);stroke-width:5;stroke-linejoin:round}
+.hesap-parts .parts-middle{fill:var(--ink);stroke:var(--paper);stroke-width:2;pointer-events:none}
+.hesap-parts .parts-letter{fill:var(--ink);font-weight:700;font-size:22px;pointer-events:none}
+.hesap-parts .parts-words{fill:var(--ink);font-weight:700;font-size:19px;dominant-baseline:central;pointer-events:none}
+.hesap-parts .parts-words-under{text-anchor:middle}
+
+/* The bread of the sandwich look. */
+.hesap-parts .parts-crust{fill:var(--parts-crust)}
+.hesap-parts .parts-crumb{fill:var(--parts-crumb)}
+.hesap-parts .parts-hole{fill:color-mix(in srgb,var(--parts-crust) 30%,var(--parts-crumb))}
+
+/* The garden bed: soil on grass, and the low wooden fences that split it into plots. */
+.hesap-parts .parts-grass{fill:color-mix(in srgb,var(--hesap-green) 55%,light-dark(var(--paper),var(--ink)))}
+.hesap-parts .parts-soil{fill:color-mix(in srgb,var(--parts-soil) 75%,light-dark(var(--paper),var(--ink)))}
+.hesap-parts .parts-furrow{stroke:color-mix(in srgb,var(--parts-soil) 55%,var(--parts-shadow));stroke-width:2;stroke-linecap:round;opacity:.45}
+.hesap-parts .parts-bed-edge{fill:none;stroke:color-mix(in srgb,var(--parts-soil) 50%,var(--parts-shadow));stroke-width:3;pointer-events:none}
+.hesap-parts .parts-hot .parts-bed-edge{stroke:var(--accent);stroke-width:5}
+.hesap-parts .parts-fence{stroke:color-mix(in srgb,var(--hesap-gold) 55%,var(--parts-wood));stroke-width:5;stroke-linecap:round;pointer-events:none}
+.hesap-parts .parts-fence-posts{stroke:color-mix(in srgb,var(--hesap-gold) 30%,var(--parts-wood-dark));stroke-width:10;stroke-dasharray:4 18;pointer-events:none}
+
+/* A cut line, its wide grip and the knobs at its ends. */
+.hesap-parts .parts-line{stroke:var(--ink);stroke-width:3;stroke-linecap:round;pointer-events:none}
+.hesap-parts .parts-knife-edge{stroke:color-mix(in srgb,var(--paper) 70%,var(--parts-crumb));stroke-width:9;stroke-linecap:round;pointer-events:none}
+.hesap-parts .parts-knife{stroke:color-mix(in srgb,var(--parts-crust) 55%,var(--parts-shadow));stroke-width:3.5;stroke-linecap:round;pointer-events:none}
+.hesap-parts .parts-grip{stroke:transparent;stroke-linecap:round;cursor:grab;outline:none}
+.hesap-parts .parts-cut-fixed .parts-grip{cursor:default}
+.hesap-parts .parts-grip:hover,.hesap-parts .parts-grip.drag{stroke:color-mix(in srgb,var(--accent) 14%,transparent)}
+.hesap-parts .parts-grip:focus-visible{stroke:color-mix(in srgb,var(--accent) 28%,transparent)}
+.hesap-parts .parts-grip.drag{cursor:grabbing}
+.hesap-parts .parts-knob{cursor:grab;outline:none}
+.hesap-parts .parts-knob-pad{fill:transparent}
+.hesap-parts .parts-knob-dot{fill:var(--paper);stroke:var(--ink);stroke-width:3}
+.hesap-parts .parts-knob:hover .parts-knob-dot,.hesap-parts .parts-knob.drag .parts-knob-dot{fill:var(--accent);stroke:var(--accent)}
+.hesap-parts .parts-knob:focus-visible .parts-knob-pad{fill:none;stroke:var(--accent);stroke-width:3}
+
+/* A part turned round: its own place dashed and empty, the part itself over the other part, and what sticks out past
+   it or what it leaves bare outlined and hatched. */
+.hesap-parts .parts-fit{pointer-events:none}
+.hesap-parts .parts-fit-place{fill:var(--paper);stroke:var(--ink-2);stroke-width:2;stroke-dasharray:6 5}
+.hesap-parts .parts-fit-part{fill:color-mix(in srgb,var(--accent) 45%,transparent);stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
+.hesap-parts .parts-fit-out,.hesap-parts .parts-fit-bare{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+
+@media (max-width:900px){
+  /* The figure stays clear of the text card. A tall panel, such as a challenge with its hint or a note open, scrolls,
+     so the figure keeps a size to work on. */
+  .hesap-parts .parts-svg{height:calc(100% - var(--hesap-peek,0px))}
+  .hesap-parts .hesap-panel{max-height:30vh;overflow-y:auto}
+}

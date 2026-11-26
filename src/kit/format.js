@@ -6,6 +6,9 @@ export function fill(s, vars) {
   if (vars === undefined || vars === null || s === undefined) return s;
   return typeof vars === 'object' ? s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m) : s.replace('{x}', () => vars);
 }
+// pluralOf gives the plural form a language takes for the count n, one or other in English, so a family picks the
+// string for "1 centimetre" or "9 centimetres".
+export const pluralOf = (lang, n) => new Intl.PluralRules(lang).select(n) === 'one' ? 'one' : 'other';
 export function numbers(lang) {
   const nf = (min, max) => new Intl.NumberFormat(lang, { minimumFractionDigits: min, maximumFractionDigits: max, useGrouping: false });
   const grouped = new Intl.NumberFormat(lang, { maximumFractionDigits: 0, useGrouping: 'min2' });

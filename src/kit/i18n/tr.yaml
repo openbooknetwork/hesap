@@ -20,6 +20,8 @@ hesap_written-plus: "{a} artı {b} eşittir {c}"
 hesap_written-minus: "{a} eksi {b} eşittir {c}"
 hesap_written-plus-open: "{a} artı {b}"
 hesap_written-minus-open: "{a} eksi {b}"
+# hesap_written-of, hesap_written-of-open and hesap_written-of-word wait for the words of "half of (numbers)" and "a quarter of (numbers)" in the book's i18n/terms/tr.yaml, and read English until then.
+# hesap_fraction-one-half, hesap_fraction-one-quarter, hesap_fraction-two-quarters, hesap_fraction-three-quarters and hesap_fraction-whole wait for the words of "one half, halves (shapes, sets)", "one quarter, quarters (shapes, sets)", "three quarters (shapes, sets)" and "whole, part (shapes, sets)", and read English until then.
 # hesap_facts waits for the word of "fact family (calculations)" in the book's i18n/terms/tr.yaml, and reads English until then.
 hesap_to-ten: 10'a tamamlayan
 hesap_take-to-ten: Ona kadar
