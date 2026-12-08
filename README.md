@@ -1,7 +1,9 @@
 # Hesap
 
 The maths engine of the Open Book Network. A page shows a figure the reader can move, with the numbers and
-formulas in the text following it. Hesap runs under [kitap](../kitap), which builds the book.
+formulas in the text following it.
+
+Hesap runs under [kitap](https://github.com/openbooknetwork/kitap), which builds the book.
 
 ## A page
 
@@ -119,5 +121,7 @@ line the book shows under the story's title. Styles sit in the family's `client.
 anime.js animates and KaTeX sets formulas. A family that draws with a library of its own names it in the engine's
 `client.imports`, so it loads with that family alone.
 
-Kitap serves hesap's browser modules from a folder named after hesap's version. A release raises the version in
+## Release
+
+Kitap serves hesap's browser modules from a folder named after hesap's version, so a release raises the version in
 `package.json`.
